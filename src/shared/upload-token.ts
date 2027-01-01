@@ -1,7 +1,7 @@
 /**
  * 上传停止/恢复令牌品牌构造器：把随机令牌字符串收窄为对应品牌。
  */
-import type { UploadResumeToken, UploadStopToken } from "../types.js";
+import type { UploadResumeToken, UploadStopToken } from "./brand-types.js";
 
 let __fly_exp_0;
 let __fly_exp_1;

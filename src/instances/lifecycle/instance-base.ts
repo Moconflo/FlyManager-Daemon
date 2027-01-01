@@ -14,7 +14,8 @@ import type {
 } from "../../types.js";
 import type { I18nextModule } from "../../module-shapes.js";
 import type { GlobalConfigurationInstance } from "../../platform/global-config.js";
-import type { HttpClientPort, InstanceUuid, RconClientFactoryPort } from "../../types.js";
+import type { HttpClientPort, RconClientFactoryPort } from "../../types.js";
+import type { InstanceUuid } from "../../shared/brand-types.js";
 
 /** 简单 options 参数（静默等）。 */
 export interface SilentOptions {

@@ -4,7 +4,7 @@ import __fly_ext_0 from "events";
  * 异步任务与任务中心（shared 模块）。
  */
 import type { EventEmitter as NodeEventEmitter } from "node:events";
-import type { TaskId } from "../types.js";
+import type { TaskId } from "./brand-types.js";
 
 const COMPLETED_TASK_RETENTION_MS = 900000;
 const MAX_COMPLETED_TASKS = 100;

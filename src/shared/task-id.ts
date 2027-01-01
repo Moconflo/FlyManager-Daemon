@@ -1,7 +1,7 @@
 /**
  * 异步任务 ID 品牌构造器：把生成的字符串收窄为 TaskId。
  */
-import type { TaskId } from "../types.js";
+import type { TaskId } from "./brand-types.js";
 
 let __fly_exp_0;
 {

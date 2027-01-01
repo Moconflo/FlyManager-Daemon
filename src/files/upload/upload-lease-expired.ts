@@ -36,7 +36,8 @@ interface FileManagerCtor {
 
 /** 上传写入器注册表（files/upload/upload-manager）。 */
 
-import type { AccessGrantUuid, UploadResumeToken, UploadStopToken, UploadWriterHandle } from "../../types.js";
+import type { UploadWriterHandle } from "../../types.js";
+import type { AccessGrantUuid, UploadResumeToken, UploadStopToken } from "../../shared/brand-types.js";
 import type { GlobalConfigurationInstance } from "../../platform/global-config.js";
 import type { UploadManagerInstance } from "./upload-manager.js";
 

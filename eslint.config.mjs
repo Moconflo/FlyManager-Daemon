@@ -92,6 +92,62 @@ export default tseslint.config(
       ],
     },
   },
+
+  {
+    // ESLint 边界门禁（与 dependency-cruiser/自研 arch:check 并行）：
+    // 领域层不得 import server；基础层不得反向依赖领域/接口（组合根另行豁免）。
+    files: [
+      "src/files/**/*.ts",
+      "src/instances/**/*.ts",
+      "src/containers/**/*.ts",
+      "src/proxies/**/*.ts",
+      "src/scheduling/**/*.ts",
+      "src/security/**/*.ts",
+    ],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["**/server/**"],
+              message: "领域层不得依赖 server/interface 层；请通过组合根注入或路由注册表。",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["src/shared/**/*.ts", "src/platform/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: [
+                "**/server/**",
+                "**/files/**",
+                "**/instances/**",
+                "**/containers/**",
+                "**/proxies/**",
+                "**/scheduling/**",
+                "**/security/**",
+              ],
+              message: "基础层不得反向依赖 domain/interface；组合根 daemon-bootstrap 除外。",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["src/platform/daemon-bootstrap.ts"],
+    rules: {
+      "no-restricted-imports": "off",
+    },
+  },
   {
     // 测试替身的运行时校验断言由 tsconfig 严格检查兜底，此规则不在测试中强制。
     files: ["src/tests/**/*.ts"],

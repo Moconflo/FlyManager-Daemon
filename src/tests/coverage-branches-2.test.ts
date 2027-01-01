@@ -8,14 +8,8 @@ import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } fr
 import { createRequire } from "node:module";
 import axiosModule from "axios";
 import * as path from "node:path";
-import type {
-  ProxyId,
-  ProxyRecord,
-  ProxyServiceConfig,
-  ProxyServiceStats,
-  ProxySourceType,
-  ProxyTaskRecord,
-} from "../types.js";
+import type { ProxyRecord, ProxyServiceConfig, ProxyServiceStats, ProxySourceType, ProxyTaskRecord } from "../types.js";
+import type { ProxyId } from "../shared/brand-types.js";
 import type { ProxyValidationResult } from "../shared/error-codes.js";
 
 const requireCjs = createRequire(path.join(process.cwd(), "package.json"));

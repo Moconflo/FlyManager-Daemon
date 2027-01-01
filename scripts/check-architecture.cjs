@@ -320,10 +320,10 @@ function checkSpecifiers(modules, edges, externals, deps) {
   }
   const typesText = fs.readFileSync(path.join(SRC, "types.ts"), "utf8");
   for (const match of typesText.matchAll(/^import[\s\S]*?from\s+"([^"]+)"/gm)) {
-    // 共享类型只允许依赖 node:* 类型；第三方 SDK 类型不得进入公共契约。
-    if (!match[1].startsWith("node:")) {
+    // 共享类型只允许依赖 node:* 类型或纯类型品牌模块；第三方 SDK 类型不得进入公共契约。
+    if (!match[1].startsWith("node:") && match[1] !== "./shared/brand-types.js") {
       fail(
-        `src/types.ts: 共享类型只允许依赖 node:* 类型或本地生成的模块契约（发现 "${match[1]}"）；第三方 SDK 类型不得进入公共契约`
+        `src/types.ts: 共享类型只允许依赖 node:* 类型或 brand-types 品牌模块（发现 "${match[1]}"）；第三方 SDK 类型不得进入公共契约`
       );
     }
   }

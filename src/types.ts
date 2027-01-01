@@ -13,6 +13,13 @@ import type * as NodeReadlineTypes from "node:readline";
 import type * as NodeStreamTypes from "node:stream";
 import type * as NodeStreamPromisesTypes from "node:stream/promises";
 import type * as NodeUtilTypes from "node:util";
+import type {
+  AccessGrantUuid,
+  InstanceUuid,
+  ProxyId,
+  UploadResumeToken,
+  UploadStopToken,
+} from "./shared/brand-types.js";
 
 /**
  * daemon TS 工程的共享类型。
@@ -462,28 +469,6 @@ export interface ClockPort {
 export interface RandomPort {
   uuid(): string;
 }
-
-/** 品牌类型工具：用名义标记区分语义不同但底层结构相同的值。 */
-export type Brand<T, Name extends string> = T & { readonly __brand: Name };
-
-/** 代理记录 ID：与实例 UUID、任务 ID 等字符串名义区分。 */
-export type ProxyId = Brand<string, "ProxyId">;
-
-/** 异步任务 ID：与代理记录 ID、实例 UUID 等字符串名义区分。 */
-export type TaskId = Brand<string, "TaskId">;
-
-/** 实例 UUID：与代理记录 ID、任务 ID 等字符串名义区分。 */
-export type InstanceUuid = Brand<string, "InstanceUuid">;
-
-/** 授权码 UUID：上传/下载/任务通行证的授权标识。 */
-export type AccessGrantUuid = Brand<string, "AccessGrantUuid">;
-
-/** 上传/下载会话 ID。 */
-export type SessionId = Brand<string, "SessionId">;
-
-/** 上传停止令牌 / 恢复令牌：两种用途分开建模，避免互相替换。 */
-export type UploadStopToken = Brand<string, "UploadStopToken">;
-export type UploadResumeToken = Brand<string, "UploadResumeToken">;
 
 /** `files/manager/file-archive-ops` 的 fs 最小面。 */
 export interface FileArchiveFsLike {

@@ -3,6 +3,8 @@
 # 用法：bash ci.sh  或  npm run ci
 set -euo pipefail
 cd "$(dirname "$0")"
+# 独立仓库以包根为运行时工作目录（上游发行版默认是 <app>/daemon）。
+export FLYMANAGER_CWD="${FLYMANAGER_CWD:-$(pwd)}"
 
 step() { printf "\n\033[1m[ci] %s\033[0m\n" "$*"; }
 

@@ -42,7 +42,7 @@ npm run ci
 
 ## 运行入口与契约
 
-- 运行时入口：编译后的 `dist/ts/runtime.js`。
+- 运行时入口：编译后的 `dist/ts/runtime.js`。独立仓库不在发行版的 `app/daemon` 目录布局中，直接启动时请设置 `FLYMANAGER_CWD=.`（`ci.sh` 已自动设置）。
 - 包只暴露根入口（`.`）与 `./package.json`；`package.json` 的 `./*: null` 明确拒绝内部子路径深导入。
 - 公共类型、带品牌类型的 ID、错误码与实例窄能力视图集中定义在 `src/types.ts`；公共声明由 `architecture/public-api.baseline.json` 快照与版本闸门保护。
 - 发布流程由 changeset 驱动：`npm run changeset` → `npm run release:prepare` → `npm run release:update`。

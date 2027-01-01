@@ -1,6 +1,7 @@
 /**
  * 任务通行证与登录会话（security 模块）。
  */
+import __fly_clock_0 from "../platform/clock.js";
 import type { SocketSession } from "../types.js";
 import type MaxStreamLeaseModule from "./max-stream-lease.js";
 
@@ -226,7 +227,7 @@ let __fly_exp_8;
     accessGrantUuid?: string
   ): StreamLeaseSession {
     const stream = ensureStreamSession(event);
-    instance.bindStreamLease(stream, instanceUuid, expiresAt, Date.now(), accessGrantUuid);
+    instance.bindStreamLease(stream, instanceUuid, expiresAt, __fly_clock_0.now(), accessGrantUuid);
     return stream;
   }
 

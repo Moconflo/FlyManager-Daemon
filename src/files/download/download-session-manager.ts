@@ -1,5 +1,5 @@
+import __fly_random_0 from "../../platform/random.js";
 import type { AccessGrantUuid, SessionId } from "../../types.js";
-import __fly_ext_0 from "node:crypto";
 /**
  * 下载会话管理（授权/取消/撤销）（files 模块）。
  */
@@ -45,8 +45,6 @@ let __fly_exp_0;
 {
   const AppError = __fly_dep_0.AppError;
 
-  const crypto = __fly_ext_0;
-
   function normalizeIdentity(value: SessionIdentityInput | null | undefined): SessionIdentity {
     const instanceUuid = String(value?.instanceUuid || "").trim();
     const accessGrantUuid = String(value?.accessGrantUuid || "").trim();
@@ -71,7 +69,7 @@ let __fly_exp_0;
     begin(value: SessionIdentityInput | null | undefined): DownloadSession {
       const options: DownloadSession = {
         ...normalizeIdentity(value),
-        sessionId: __fly_dep_2.asSessionId(crypto.randomUUID()),
+        sessionId: __fly_dep_2.asSessionId(__fly_random_0.uuid()),
       };
       this.sessions.set(options.sessionId, options);
       return options;

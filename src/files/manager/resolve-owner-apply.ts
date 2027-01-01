@@ -3,7 +3,8 @@
  */
 
 import type getLinuxSystemModule from "../../shared/get-linux-system.js";
-import type { FileOwner, InstanceOwnerTarget } from "../../types.js";
+import type { FileOwner } from "../../types.js";
+import type { InstanceOwnerTarget } from "../../shared/instance-targets.js";
 
 /** 属主解析目标的实例面（实际传入的实例对象）。 */
 type OwnerTarget = InstanceOwnerTarget;

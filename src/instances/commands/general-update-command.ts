@@ -1,7 +1,8 @@
 /**
  * 通用更新命令（instances 模块）。
  */
-import type { InstanceLike } from "../../types.js";
+import type { InstanceAsyncTaskStopTarget, InstanceRuntime } from "../../types.js";
+import type { InstanceGeneralUpdateTarget } from "../../shared/instance-targets.js";
 
 import __fly_dep_0 from "../../platform/i18next-translate.js";
 import __fly_dep_1 from "./update-action.js";
@@ -17,7 +18,7 @@ let __fly_exp_0;
   const STATUS = statusModule.default;
   const BaseCommand = __fly_dep_4.default;
 
-  function println(value: InstanceLike, key: string, options?: Record<string, unknown>): void {
+  function println(value: Pick<InstanceRuntime, "println">, key: string, options?: Record<string, unknown>): void {
     value.println(i18n.$t("TXT_CODE_general_update.update"), i18n.$t(key, options));
   }
 
@@ -28,13 +29,13 @@ let __fly_exp_0;
       super("GeneralUpdateCommand");
     }
 
-    stopped(value: InstanceLike): void {
+    stopped(value: InstanceGeneralUpdateTarget): void {
       value.setLock(false);
       value.asynchronousTask = undefined;
       value.status(STATUS.STATUS_STOP);
     }
 
-    override async exec(value: InstanceLike): Promise<void> {
+    override async exec(value: InstanceGeneralUpdateTarget): Promise<void> {
       if (value.status() !== STATUS.STATUS_STOP && value.status() !== STATUS.STATUS_BUSY) {
         return value.failure(new Error(i18n.$t("TXT_CODE_general_update.statusErr_notStop")));
       }
@@ -55,7 +56,7 @@ let __fly_exp_0;
       }
     }
 
-    override async stop(value: InstanceLike): Promise<void> {
+    override async stop(value: InstanceAsyncTaskStopTarget): Promise<void> {
       value.asynchronousTask = undefined;
       log.default.info(
         i18n.$t("TXT_CODE_general_update.terminateUpdate", {

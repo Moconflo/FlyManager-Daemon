@@ -1,5 +1,5 @@
-import __fly_ext_0 from "child_process";
-import __fly_ext_1 from "crypto";
+import __fly_random_0 from "../../platform/random.js";
+import __fly_process_0 from "../../platform/process.js";
 import __fly_ext_2 from "../../platform/file-system.js";
 import __fly_ext_3 from "i18next";
 import __fly_ext_4 from "path";
@@ -31,8 +31,7 @@ let __fly_exp_1;
     stderr: string;
   }
   __fly_exp_0 = __fly_exp_1 = undefined;
-  const childProcess = __fly_ext_0;
-  const crypto = __fly_ext_1;
+  const childProcess = __fly_process_0;
   const fsExtra = __fly_ext_2;
   const utils = __fly_dep_2;
   const i18next = __fly_ext_3 as unknown as I18nextModule;
@@ -323,7 +322,7 @@ let __fly_exp_1;
         options2,
         value23.allowDirectories === true
       );
-      const filePath8 = path.join(filePath7, ".flymanager-result-" + (0, crypto.randomUUID)() + ".zip");
+      const filePath8 = path.join(filePath7, ".flymanager-result-" + __fly_random_0.uuid() + ".zip");
       const result2 = await callback2(
         (function (archivePath2, items7, encoding2 = utf8) {
           if (items7.length === 0) {

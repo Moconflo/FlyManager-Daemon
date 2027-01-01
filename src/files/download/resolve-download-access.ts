@@ -17,6 +17,7 @@ interface LeaseStream {
   once(event: string, listener: (payload: unknown) => void): unknown;
 }
 
+import __fly_clock_0 from "../../platform/clock.js";
 import __fly_dep_0 from "../../shared/app-error.js";
 let __fly_exp_0;
 let __fly_exp_1;
@@ -33,7 +34,7 @@ let __fly_exp_1;
 
   __fly_exp_0 = function resolveDownloadAccessLeaseExpiresAt(
     value: { accessLeaseExpiresAt: unknown },
-    now: number = Date.now()
+    now: number = __fly_clock_0.now()
   ): number {
     if (!Number.isSafeInteger(now)) {
       throw new AppError("RESOLVE_DOWNLOAD_ACCESS_ERROR", "Download lease clock is invalid");
@@ -47,7 +48,7 @@ let __fly_exp_1;
     value: unknown,
     options: LeaseOptions = {}
   ): () => void {
-    const now = options.now?.() ?? Date.now();
+    const now = options.now?.() ?? __fly_clock_0.now();
     const expiresAt = asyncLeaseError("Download stream lease", now, value);
     const schedule = options.schedule ?? ((fn: () => void, delay: number) => setTimeout(fn, delay));
     const cancel = options.cancel ?? ((handle: TimerHandle) => clearTimeout(handle));

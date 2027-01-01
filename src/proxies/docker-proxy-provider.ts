@@ -1,3 +1,4 @@
+import __fly_clock_0 from "../platform/clock.js";
 import * as __fly_ext_0 from "zod";
 /**
  * 代理提供商接口交互（抓取/归一化/校验/释放/任务查询）。
@@ -6,16 +7,14 @@ import * as __fly_ext_0 from "zod";
  * config / axios / log / utils / AppError 与池容量常量，保持原错误码、归一化字段与校验
  * 顺序不变。服务类保留公开方法并委托到本模块。
  */
-import type {
-  AppErrorCode,
-  LoggerLike,
-  ProxyRecord,
-  ProxyServiceConfig,
-  ProxySourceType,
-  ProxyTaskRecord,
-  ProxyValidationRequest,
-  ProxyValidationResult,
-} from "../types.js";
+import type { AppErrorCode } from "../shared/error-codes.js";
+import type { LoggerLike } from "../types.js";
+import type { ProxyRecord } from "../types.js";
+import type { ProxyServiceConfig } from "../types.js";
+import type { ProxySourceType } from "../types.js";
+import type { ProxyTaskRecord } from "../types.js";
+import type { ProxyValidationRequest } from "../types.js";
+import type { ProxyValidationResult } from "../shared/error-codes.js";
 
 /** 代理提供商 `/query` 返回的单个代理项。 */
 interface ProxyProviderIp {
@@ -177,7 +176,7 @@ let __fly_exp_3;
         ? providerIps.slice(0, this.ctx.limits.maxPoolRecords)
         : [];
       const taskId = buildTaskId(providerPayload == null ? undefined : providerPayload.task_id, 128) || undefined;
-      const timestamp = Date.now();
+      const timestamp = __fly_clock_0.now();
       const newRecords: ProxyRecord[] = [];
       ipList.forEach((item3) => {
         const taskId2 = buildTaskId(item3 == null ? undefined : item3.server);
@@ -237,7 +236,7 @@ let __fly_exp_3;
         testUrl: process.env.FLYMANAGER_PROXY_VALIDATION_URL || "https://sw.glax.top/api/fangtian.php",
         timeoutMs: 8000,
       });
-      poolRecord.lastCheckedAt = Date.now();
+      poolRecord.lastCheckedAt = __fly_clock_0.now();
       if (validationResult.ok) {
         poolRecord.status = "available";
         poolRecord.consecutiveFailures = 0;

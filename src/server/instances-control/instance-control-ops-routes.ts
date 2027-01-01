@@ -97,6 +97,7 @@ interface OpsDeps {
   statusStop: number;
 }
 
+import __fly_clock_0 from "../../platform/clock.js";
 import __fly_dep_0 from "../../shared/app-error.js";
 let __fly_exp_0;
 {
@@ -236,7 +237,7 @@ let __fly_exp_0;
           await flag7.execPreset("stop");
         }
         flag7.config.isSuspended = true;
-        flag7.config.suspendedAt = Date.now();
+        flag7.config.suspendedAt = __fly_clock_0.now();
         flag7.config.suspendedBy = suspendedBy;
         flag7.config.suspendReason = suspendReason;
         await flag7.parameters(flag7.config);

@@ -1,3 +1,4 @@
+import __fly_clock_0 from "../platform/clock.js";
 import type MaxActiveMissionsModule from "../security/max-active-missions.js";
 
 interface StreamSocket {
@@ -108,7 +109,7 @@ let __fly_exp_0;
         streamLease2.leaseExpiryTimer = undefined;
       }
     }
-    function callback4(payload6: StreamSession, event: number = Date.now()) {
+    function callback4(payload6: StreamSession, event: number = __fly_clock_0.now()) {
       const streamInstance = callback(payload6);
       const removeExpiredStreamLeases = (0, instance2.removeExpiredStreamLeases)(streamInstance, event);
       for (const item of removeExpiredStreamLeases) {
@@ -139,7 +140,7 @@ let __fly_exp_0;
         callback5(item23);
         return;
       }
-      const max = Math.max(0, getNextStreamLeaseExpiresAt - Date.now());
+      const max = Math.max(0, getNextStreamLeaseExpiresAt - __fly_clock_0.now());
       streamLease.leaseExpiryTimer = setTimeout(() => {
         streamLease.leaseExpiryTimer = undefined;
         callback4(item23);

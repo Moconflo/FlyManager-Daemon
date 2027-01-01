@@ -1,6 +1,7 @@
+import __fly_random_0 from "../../platform/random.js";
+import __fly_clock_0 from "../../platform/clock.js";
 import __fly_ext_0 from "crypto";
 import __fly_ext_1 from "path";
-import * as __fly_ext_2 from "uuid";
 
 import type { UploadWriterHandle } from "../../types.js";
 
@@ -29,7 +30,6 @@ let __fly_exp_7;
       undefined;
   const crypto = __fly_ext_0;
   const path = __fly_ext_1;
-  const uuid = __fly_ext_2;
   const log = __fly_dep_1;
   function normalizeUploadPath(filePath: string): string {
     const filePath2 = path.resolve(filePath);
@@ -126,7 +126,7 @@ let __fly_exp_7;
       if (count5 > MAX_ACTIVE_UPLOAD_RESERVED_BYTES - num2) {
         throw new AppError("UPLOAD_MANAGER_ERROR", "Access denied: Node active upload reserved bytes limit exceeded");
       }
-      const v4 = (0, uuid.v4)();
+      const v4 = __fly_random_0.uuid();
       stat.id = v4;
       this.uploads.set(v4, stat);
       return v4;
@@ -217,7 +217,7 @@ let __fly_exp_7;
       }
       return items;
     }
-    collectExpiredUploadKeys(count3: number = Date.now()): string[] {
+    collectExpiredUploadKeys(count3: number = __fly_clock_0.now()): string[] {
       const items2: string[] = [];
       for (const [item6, item7] of this.uploads.entries()) {
         if (!item7.isLeaseActive(count3) || count3 - item7.lastUpdate > UploadManager.timeout) {

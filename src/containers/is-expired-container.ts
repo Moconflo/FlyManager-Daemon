@@ -49,6 +49,7 @@ interface KillSummary {
   errors: string[];
 }
 
+import __fly_clock_0 from "../platform/clock.js";
 import __fly_dep_0 from "../shared/error-shape.js";
 import __fly_dep_1 from "../shared/app-error.js";
 import __fly_dep_2 from "./max-builder-progress.js";
@@ -73,7 +74,7 @@ let __fly_exp_4;
 
   const isExpiredDockerInstance = function isExpiredDockerInstance(
     value: ManagedInstance,
-    now: number = Date.now()
+    now: number = __fly_clock_0.now()
   ): boolean {
     if (value.config?.processType !== "docker") {
       return false;
@@ -119,7 +120,7 @@ let __fly_exp_4;
   __fly_exp_2 = function buildDockerContainerRecoveryPlan<T extends ManagedInstance>(
     instances: T[],
     containers: DockerContainerInfo[],
-    now: number = Date.now()
+    now: number = __fly_clock_0.now()
   ): RecoveryPlanEntry<T>[] {
     const byUuid = new Map<string, T>(instances.map((item): [string, T] => [item.instanceUuid, item]));
     const byInstance = new Map<string, DockerContainerInfo>();

@@ -1,3 +1,4 @@
+import __fly_clock_0 from "./clock.js";
 import __fly_ext_0 from "./file-system.js";
 import __fly_ext_1 from "path";
 import type { FsExtraModule } from "../module-shapes.js";
@@ -192,7 +193,7 @@ let __fly_exp_1;
     makeAtomicTempPath(value11: string) {
       const filePath5 = path.dirname(value11);
       const basename = path.basename(value11);
-      const text = process.pid + "." + Date.now() + "." + Math.random().toString(16).slice(2);
+      const text = process.pid + "." + __fly_clock_0.now() + "." + Math.random().toString(16).slice(2);
       return path.join(filePath5, basename + "." + text + ".tmp");
     }
     openAtomicTempFileSync(count2: string): { fd: number; tmpPath: string } {
@@ -261,7 +262,9 @@ let __fly_exp_1;
       }
     }
     makeBackupPath(count3: string) {
-      return count3 + "." + process.pid + "." + Date.now() + "." + Math.random().toString(16).slice(2) + ".bak";
+      return (
+        count3 + "." + process.pid + "." + __fly_clock_0.now() + "." + Math.random().toString(16).slice(2) + ".bak"
+      );
     }
     getTargetNameFromBackupName(pattern: string) {
       const pattern2 = /\.\d+\.\d+\.[0-9a-f]+\.bak$/i;

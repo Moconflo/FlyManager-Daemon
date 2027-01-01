@@ -1,19 +1,19 @@
 # daemon 架构说明（ADR）
 
-> **2027-01-01 状态更新**：daemon 已完成原生 ESM 全量迁移，架构门禁已改为解析 ESM 依赖图、补自测并完成共享状态收缩（InstanceTasks 已 DI）；最新事实见文末 **ADR-033 / ADR-034 / ADR-035 / ADR-036 / ADR-037 / ADR-038 / ADR-039 / ADR-040 / ADR-041 / ADR-042 / ADR-043 / ADR-044 / ADR-045 / ADR-046 / ADR-047 / ADR-048 / ADR-049 / ADR-050 / ADR-051 / ADR-052 / ADR-053 / ADR-054 / ADR-055 / ADR-056 / ADR-057 / ADR-058 / ADR-059 / ADR-060 / ADR-061 / ADR-062 / ADR-063 / ADR-064 / ADR-065 / ADR-066 / ADR-067 / ADR-068 / ADR-069 / ADR-070**（InstanceTasks、globalConfiguration、UploadManager 及其他默认导出单例均已 DI；ADR-041 增加包公共入口与公共 API 类型快照门禁；ADR-042/043 把入站路由全部迁到 interface 层；ADR-044 增加出站 HTTP 端口与 axios 适配器；ADR-045 关闭共享契约的开放索引签名；ADR-046 增加进程采样端口与 pidusage 适配器；ADR-047 增加 RCON 端口与 rcon-srcds 适配器；ADR-048 增加 Docker 客户端适配器与 dockerode 隔离；ADR-049 增加 fs-extra 适配器；ADR-050/051 引入 InstanceLike 窄能力视图；ADR-052 把 TS 工程拆为 core/domain/interface/bootstrap/runtime 子项目；ADR-053 增加发布版本闸门；ADR-054 把 InstanceLike 拆为组合接口；ADR-055 引入 ProxyId 品牌类型并发布 4.12.0；ADR-056 加入 changeset 驱动的版本发布流程；ADR-057 收窄 Docker 运行能力并发布 4.13.0；ADR-058 引入 TaskId 品牌类型并发布 4.14.0；ADR-059 引入 InstanceUuid 品牌类型并发布 4.15.0；ADR-060 引入上传停止/恢复令牌品牌并发布 4.16.0；ADR-061 收紧 processType 与启动命令能力并发布 4.17.0；ADR-062 增加进程命令窄视图并发布 4.18.0；ADR-063 增加 Docker 启动/过期检查窄视图并发布 4.19.0；ADR-064 引入 AccessGrantUuid 品牌并发布 4.20.0；ADR-065 引入 SessionId 品牌并发布 4.21.0；ADR-066 增加调度分发/重启轮询窄视图并发布 4.22.0；ADR-067 显式拒绝包内部子路径并发布 4.23.0；ADR-068 共享镜像更新结果联合并发布 4.24.0；ADR-069 统一缺失服务配置错误并发布 4.25.0；ADR-070 增加查询路由窄视图并发布 4.26.0）。此前 ADR/章节中关于 factory `export default factory`、`ModuleFactory`、`WebpackRequire`、`ModuleContracts` 生成契约、`shared/cjs-interop`、webpack factory bundle 的描述属于迁移前历史，已被 ADR-033 取代；当前模块数 **168**（原生 ESM 迁移后新增 `platform/http-client`、`platform/process-usage`、`platform/rcon-client`、`platform/docker-client`、`platform/file-system` 适配器与 `proxies/proxy-id`、`shared/task-id`、`shared/instance-uuid`、`shared/upload-token`、`shared/access-grant-uuid`、`shared/session-id` 品牌构造器），905 测试，本地 CI 11/11 通过，共享可变状态基线 **0**；公共入口由 `package.json exports` 固化，类型声明由公共 API 快照门禁冻结。
+> **2027-01-01 状态更新**：daemon 已完成原生 ESM 全量迁移，架构门禁已改为解析 ESM 依赖图、补自测并完成共享状态收缩（InstanceTasks 已 DI）；最新事实见文末 **ADR-033 / ADR-034 / ADR-035 / ADR-036 / ADR-037 / ADR-038 / ADR-039 / ADR-040 / ADR-041 / ADR-042 / ADR-043 / ADR-044 / ADR-045 / ADR-046 / ADR-047 / ADR-048 / ADR-049 / ADR-050 / ADR-051 / ADR-052 / ADR-053 / ADR-054 / ADR-055 / ADR-056 / ADR-057 / ADR-058 / ADR-059 / ADR-060 / ADR-061 / ADR-062 / ADR-063 / ADR-064 / ADR-065 / ADR-066 / ADR-067 / ADR-068 / ADR-069 / ADR-070 / ADR-071 / ADR-072 / ADR-073 / ADR-074**（InstanceTasks、globalConfiguration、UploadManager 及其他默认导出单例均已 DI；ADR-041 增加包公共入口与公共 API 类型快照门禁；ADR-042/043 把入站路由全部迁到 interface 层；ADR-044 增加出站 HTTP 端口与 axios 适配器；ADR-045 关闭共享契约的开放索引签名；ADR-046 增加进程采样端口与 pidusage 适配器；ADR-047 增加 RCON 端口与 rcon-srcds 适配器；ADR-048 增加 Docker 客户端适配器与 dockerode 隔离；ADR-049 增加 fs-extra 适配器；ADR-050/051 引入 InstanceLike 窄能力视图；ADR-052 把 TS 工程拆为 core/domain/interface/bootstrap/runtime 子项目；ADR-053 增加发布版本闸门；ADR-054 把 InstanceLike 拆为组合接口；ADR-055 引入 ProxyId 品牌类型并发布 4.12.0；ADR-056 加入 changeset 驱动的版本发布流程；ADR-057 收窄 Docker 运行能力并发布 4.13.0；ADR-058 引入 TaskId 品牌类型并发布 4.14.0；ADR-059 引入 InstanceUuid 品牌类型并发布 4.15.0；ADR-060 引入上传停止/恢复令牌品牌并发布 4.16.0；ADR-061 收紧 processType 与启动命令能力并发布 4.17.0；ADR-062 增加进程命令窄视图并发布 4.18.0；ADR-063 增加 Docker 启动/过期检查窄视图并发布 4.19.0；ADR-064 引入 AccessGrantUuid 品牌并发布 4.20.0；ADR-065 引入 SessionId 品牌并发布 4.21.0；ADR-066 增加调度分发/重启轮询窄视图并发布 4.22.0；ADR-067 显式拒绝包内部子路径并发布 4.23.0；ADR-068 共享镜像更新结果联合并发布 4.24.0；ADR-069 统一缺失服务配置错误并发布 4.25.0；ADR-070 增加查询路由窄视图并发布 4.26.0；ADR-071 接入 dependency-cruiser 独立依赖门禁并发布 4.27.0；ADR-072 拆分窄视图并迁移剩余命令消费方、发布 4.28.0；ADR-073 拆出错误码/代理验证联合并发布 4.29.0；ADR-074 抽离时钟/随机/子进程端口并发布 4.30.0）。此前 ADR/章节中关于 factory `export default factory`、`ModuleFactory`、`WebpackRequire`、`ModuleContracts` 生成契约、`shared/cjs-interop`、webpack factory bundle 的描述属于迁移前历史，已被 ADR-033 取代；当前模块数 **174**（原生 ESM 迁移后新增 `platform/http-client`、`platform/process-usage`、`platform/rcon-client`、`platform/docker-client`、`platform/file-system` 适配器与 `proxies/proxy-id`、`shared/task-id`、`shared/instance-uuid`、`shared/upload-token`、`shared/access-grant-uuid`、`shared/session-id` 品牌构造器），905 测试，本地 CI 11/11 通过，共享可变状态基线 **0**；公共入口由 `package.json exports` 固化，类型声明由公共 API 快照门禁冻结。
 
-> 适用范围：`daemon/`（daemon 4.26.0）。本文记录业务模块边界、依赖方向、契约与校验、共享状态、错误处理、
+> 适用范围：`daemon/`（daemon 4.30.0）。本文记录业务模块边界、依赖方向、契约与校验、共享状态、错误处理、
 > 测试与发布纪律，以及这些约束如何被 CI 强制执行。可执行实现见 `scripts/check-architecture.cjs`。
 
 ## 1. 业务模块与目录结构
 
-- `src/` 按**业务能力**组织为 9 个目录，共 **168 个模块**：
+- `src/` 按**业务能力**组织为 9 个目录，共 **174 个模块**：
   - **领域能力**：`instances`（41 个模块；子域 `lifecycle` 22 / `commands` 11 / `pty` 4 / `output` 2 / `query` 2）、
     `files`（27 个模块；子域 `manager` 11 / `archive` 3 / `upload` 5 / `download` 8）、
     `containers`（11 个）、`proxies`（5 个，含 ProxyId 品牌构造器）、`scheduling`（3 个）、`security`（9 个）。
   - **接口层**：`server`（19 个：Koa 应用、router registry、文件/实例入站路由、鉴权/passport/stream、proxies/scheduling socket、docker module、代理配置、输出日志缓冲；负责协议入口与入站适配器）。
-  - **平台基础设施**：`platform`（24 个；新增 `platform/http-client` 出站 HTTP 适配器、`platform/process-usage` 进程采样适配器、`platform/rcon-client` RCON 适配器、`platform/docker-client` Docker 客户端适配器、`platform/file-system` 文件系统适配器）。
-  - **共享内核**：`shared`（29 个：通用数据结构、协议与响应基础、错误脱敏/错误码、运行时指标、工具与类型守卫、TaskId/InstanceUuid/上传令牌/授权码/会话 ID 品牌构造器等）。
+  - **平台基础设施**：`platform`（27 个；新增 `platform/clock` 时钟端口、`platform/random` 随机标识端口、`platform/process` 子进程端口；以及 `platform/http-client` 出站 HTTP 适配器、`platform/process-usage` 进程采样适配器、`platform/rcon-client` RCON 适配器、`platform/docker-client` Docker 客户端适配器、`platform/file-system` 文件系统适配器）。
+  - **共享内核**：`shared`（32 个：通用数据结构、协议与响应基础、错误脱敏/错误码、运行时指标、工具与类型守卫、TaskId/InstanceUuid/上传令牌/授权码/会话 ID 品牌构造器、`instance-targets` 窄视图、`error-codes` 错误码/代理验证联合、`assert-never` 穷尽检查等）。
   - 根文件：`types.ts`（公共类型契约）、`module-shapes.ts`（第三方 SDK 形状别名）、`runtime.ts`（入口/测试隔离加载器）、`config.ts`、`external-modules.d.ts`。
 - 源码使用**原生 ESM**：相对 `.js` specifier，解析后必须落在业务模块入口或 `types`/`module-shapes`（只允许 type-only import）；
   `runtime.ts` 以业务模块 specifier 解析 `dist/ts`，供入口与隔离测试加载器使用。
@@ -52,7 +52,7 @@
 7. **R7 共享可变状态**：导出的构造型单例必须在 `architecture/state.baseline.json` 登记；新增单例需评审。
 8. **R8 模块行数预算**：业务模块不得超过 1,000 行（`scripts/check-architecture.cjs` 直接计数并失败）；超过时按职责拆分，见 ADR-013。
 
-当前门禁结果（2027-01-01）：168 个模块、586 条运行时依赖 / 636 条含类型依赖；基础层反向依赖 0（组合根除外）；适配器归属合规；
+当前门禁结果（2027-01-02）：174 个模块、634 条运行时依赖 / 712 条含类型依赖；基础层反向依赖 0（组合根除外）；适配器归属合规；
 循环依赖 **0 组**；共享单例 **0 个**（核心共享服务由组合根持有）；模块行数 ≤ 1,000（最大 `files/manager/file-manager` 798 行）；空 catch 审计 43 处且均已标注 best-effort。
 
 ## 3. 关键架构决策（ADR）
@@ -443,16 +443,16 @@
 
 | 原则 | 状态 | 当前依据 |
 |---|---|---|
-| 1 高内聚低耦合 | 🟡 部分 | 168 模块、9 类/11 子域；循环 0；门禁含基础层/接口层/适配器/reexport/单例；package exports 仅根入口/./package.json，并以 ./*: null 显式拒绝内部子路径（ADR-067）；仍单包、无子包发布边界；全部入站路由已迁 server；外部 SDK 均已适配器化；模块内部仍有未导出缓存 |
-| 2 单一职责与组合 | 🟡 部分 | 模块和子域已拆分；`types.ts` 982 行/109 导出/78 可选属性/0 开放索引签名（ADR-045/046/047）；InstanceLike 拆为 Identity/Runtime/InjectedServices 组合接口，17 个窄视图（文件/属主/资源统计/镜像拉取/调度/启动策略/Docker 启动/挂接/接管/Docker 实例启动/过期检查/通用启动/进程命令/调度分发/重启轮询/下载/实例查询）基于组件定义（ADR-050/051/054/057/061/062/063/066/070）；ProxyId、TaskId、InstanceUuid、AccessGrantUuid、SessionId、上传停止/恢复令牌品牌已实际使用（ADR-055/058/059/060/064/065）；ProxyRecord.status、InstanceConfig.processType 收紧为字面量联合（ADR-057/061）；共享可辨识联合含 ProxyValidationResult、InstanceImageUpdateResult（ADR-068）；77 个 class/42 处 extends；可辨识联合仅局部使用 |
-| 3 依赖倒置与可测试性 | 🟡 部分 | 有 Project References、SDK 形状隔离、905 离线测试；外部 SDK 均已适配器化（axios/pidusage/rcon/dockerode/fs-extra），时间/随机源未抽象，测试主要靠模块替换 |
-| 4 契约先行与边界校验 | 🟡 部分 | 共享类型集中；zod 用于 6 个边界模块；显式 any 0；类型断言 270（手写 `as` 189）；`ProxyId`/`TaskId`/`InstanceUuid`/`AccessGrantUuid`/`SessionId`/上传停止/恢复令牌已使用 Brand，其余 ID 未迁移；有公共 API 类型快照门禁，但字段级运行时校验仍不完整 |
+| 1 高内聚低耦合 | 🟡 部分 | 174 模块、9 类/11 子域；循环 0；门禁含基础层/接口层/适配器/reexport/单例；package exports 仅根入口/./package.json，并以 ./*: null 显式拒绝内部子路径（ADR-067）；仍单包、无子包发布边界；全部入站路由已迁 server；外部 SDK 均已适配器化；模块内部仍有未导出缓存 |
+| 2 单一职责与组合 | 🟡 部分 | 模块和子域已拆分；`types.ts` 790 行/92 导出/78 可选属性/0 开放索引签名（ADR-045/046/047）；InstanceLike 拆为 Identity/Runtime/InjectedServices 组合接口，25 个窄视图（24 个拆至 `shared/instance-targets`，通用 async-task stop 视图保留在 types）基于组件定义（ADR-050/051/054/057/061/062/063/066/070/072）；kill/update/install/pty/general-update/quick-install 等命令消费方已迁移，完整 InstanceLike 只剩 InstanceBase（实现）与 InstanceTasks（管理器）；ProxyId、TaskId、InstanceUuid、AccessGrantUuid、SessionId、上传停止/恢复令牌品牌已实际使用（ADR-055/058/059/060/064/065）；ProxyRecord.status、InstanceConfig.processType 收紧为字面量联合（ADR-057/061）；共享可辨识联合含 ProxyValidationResult、InstanceImageUpdateResult（ADR-068/073）；ClockPort/RandomPort 端口接口已加入（ADR-074）；错误码与代理验证联合已拆至 shared/error-codes，视图拆至 shared/instance-targets；77 个 class/42 处 extends；可辨识联合仅局部使用 |
+| 3 依赖倒置与可测试性 | 🟡 部分 | 有 Project References、SDK 形状隔离、905 离线测试；外部 SDK 均已适配器化（axios/pidusage/rcon/dockerode/fs-extra），时间/随机/子进程已收口到 `platform/clock`、`platform/random`、`platform/process` 端口适配器；Node fs/net/dns 仍由适配器与平台模块直接使用，测试主要靠模块替换 |
+| 4 契约先行与边界校验 | 🟡 部分 | 共享类型集中；zod 用于 7 个边界模块（新增下载任务参数）；显式 any 0；类型断言 258（手写 `as` 191）；`ProxyId`/`TaskId`/`InstanceUuid`/`AccessGrantUuid`/`SessionId`/上传停止/恢复令牌已使用 Brand，其余 ID 未迁移；有公共 API 类型快照门禁，但字段级运行时校验仍不完整 |
 | 5 避免过度抽象 | ✅ 基本 | 公共类型简单，无复杂类型体操；主要问题是公共类型集中与个别大类型 |
-| 6 错误处理与状态表达 | 🟡 较完整 | AppError/错误码为主；缺失服务配置的 33 处普通 Error 已统一为 `SERVICE_NOT_CONFIGURED` AppError（ADR-069）；43 个空 catch 均已标注；剩余 38 处普通 Error 主要是流销毁、子进程/第三方包装等基础设施错误；尚无统一 Result/assertNever，状态字段仍偏宽 |
-| 7 架构约束自动化 | ✅ 基本 | 自研 AST 门禁 + 自测；循环/共享状态/适配器/命名导出/行数/类型断言/空 catch/公共 API 快照均进 CI（11 步）；未使用 dependency-cruiser（自研等价规则） |
-| 8 可演化性与发布纪律 | 🟡 部分 | ADR 记录充分；版本 4.26.0；公共 API 类型快照 + 发布版本闸门（ADR-053）；changeset 驱动 `release:prepare` 自动提升版本/消费变更集（ADR-056），bump 级别由变更集作者选择；Node 边界显式拒绝内部子路径（ADR-067），但仍为单包、无子包发布；旧文档快照需标注为历史 |
+| 6 错误处理与状态表达 | 🟡 较完整 | AppError/错误码为主；缺失服务配置的 33 处普通 Error 已统一为 `SERVICE_NOT_CONFIGURED` AppError（ADR-069）；43 个空 catch 均已标注；剩余 38 处普通 Error 主要是流销毁、子进程/第三方包装等基础设施错误；`assert-never` 助手已引入并用于代理协议分派（ADR-074），尚无统一 Result，状态字段仍偏宽 |
+| 7 架构约束自动化 | ✅ 基本 | 自研 AST 门禁 + 自测；dependency-cruiser 独立复核循环/层级边界并进 CI；新增 Date.now/uuid/child_process 归属与直接调用门禁；循环/共享状态/适配器/命名导出/行数/类型断言/空 catch/公共 API 快照均进 CI（11 步）；dependency-cruiser 与自研门禁并行运行 |
+| 8 可演化性与发布纪律 | 🟡 部分 | ADR 记录充分；版本 4.30.0；公共 API 类型快照 + 发布版本闸门（ADR-053）；changeset 驱动 `release:prepare` 自动提升版本/消费变更集（ADR-056），bump 级别由变更集作者选择；Node 边界显式拒绝内部子路径（ADR-067），但仍为单包、无子包发布；旧文档快照需标注为历史 |
 
-当前量化：模块 **168**、运行时/含类型依赖 **586/636**、循环 **0**、共享单例 **0**（门禁口径）、测试 **905/64 文件**、覆盖率 **87.91/83.78/83.74/88.36**、类型断言 **270**（手写 `as` **189**）、空 catch **43**、门禁自测 **10/10**、本地 CI **11/11**、公共 API 快照 **172 个声明文件**、剩余普通 Error **38**。
+当前量化：模块 **174**、运行时/含类型依赖 **634/712**、循环 **0**、共享单例 **0**（门禁口径）、测试 **905/64 文件**、覆盖率 **87.91/83.78/83.74/88.36**、类型断言 **258**（手写 `as` **191**）、空 catch **43**、门禁自测 **10/10**、本地 CI **11/11**、公共 API 快照 **178 个声明文件**、剩余普通 Error **38**。
 
 ## 6. 度量（2026-12-16 历史快照，已过时）
 
@@ -933,3 +933,52 @@ npm run test:e2e                    # 真实 Docker/代理/网络/负载 E2E（�
 - **模块/契约**：模块数保持 168；公共 API 快照仍 172 个声明文件（声明内容变化）；`types.ts` 当前 982 行/109 导出/78 可选属性/0 开放索引；类型断言保持 270。
 - **验证**：本地 `npm run ci` 11/11；905 测试/64 文件；`[arch]` 168 模块、586/636 依赖、循环 0、共享状态 0；公共 API 快照 172 个声明文件；`[api:selftest]` 5/5；`[release:selftest]` 11/11；`[boundary]` 通过；类型断言 270。
 - **未做**：更大范围可辨识联合；单包拆分子包/workspace；kill/update/install/pty 等完整能力调用方仍直接依赖 InstanceLike。
+
+---
+
+### ADR-071 dependency-cruiser 独立依赖门禁与 daemon 4.27.0（2027-01-02）
+
+- **第二道门禁**：新增 `.dependency-cruiser.cjs`，独立复核：
+  - `no-circular`：运行时模块循环依赖 0；
+  - `domain-no-interface`：领域层不得依赖 `src/server/`；
+  - `foundation-no-upper`：`shared`/`platform` 不得反向依赖 domain/interface，组合根 `platform/daemon-bootstrap` 例外。
+- **范围**：只分析参与架构门禁的 9 个业务模块目录，跳过 `types.ts`、测试与 `node_modules`；与自研 `arch:check` 的 AST 门禁互为补充而不是替代。
+- **CI**：`npm run deps:check` 接入 `ci.sh` 第 2 步，CI 仍 11 步；dependency-cruiser 作为 devDependency 锁定在 `package-lock.json`。
+- **发布**：changeset（minor）经 `release:prepare` 将 daemon 从 4.26.0 提升到 4.27.0；API 基线更新后 `release:update` 登记发布基线与摘要；changeset 已消费。
+- **验证**：`deps:check` 通过（169 模块 / 653 依赖，0 违规）；本地 `npm run ci` 11/11；905 测试/64 文件；公共 API 快照 172 个声明文件；`[arch]` 168 模块、586/636 依赖、循环 0、共享状态 0；类型断言 270。
+- **未做**：真正的 workspace/子包发布边界（当前仍为单包）；核心时间/随机/Node IO 端口；可辨识联合系统化。
+
+---
+
+### ADR-072 窄视图拆分与命令消费方收窄、daemon 4.28.0（2027-01-02）
+
+- **窄视图外移**：`InstanceLike` 的 24 个消费者视图从 `types.ts` 拆到 `shared/instance-targets.ts`；仅 `InstanceAsyncTaskStopTarget` 因被 `InstanceAsyncTask` 契约直接引用而留在 `types.ts`。新模块只做类型组合，不引入运行时依赖。
+- **命令消费方迁移**：新增 `InstanceAsyncTaskStopTarget`、`InstanceKillTarget`、`InstancePtyTarget`、`InstanceStartCommandTarget`、`InstanceUpdateTarget`、`InstanceGeneralUpdateTarget`、`InstanceQuickInstallTarget`、`InstanceInstallTarget`；迁移 kill/update/install/general-update/quick-install/pty/startup-error-assert 与 Docker 接管/启动子类。完整 `InstanceLike` 消费方只剩 `instance-base`（实例实现）与 `instance-tasks`（实例管理器）。
+- **规模变化**：`types.ts` 982 行/109 导出 → 919 行/93 导出；`shared/instance-targets.ts` 129 行/24 导出；业务模块 168 → 169；窄视图累计 25 个；公共 API 快照 172 → 173 个声明文件；`dependency-cruiser` 复核 170 模块/676 依赖。
+- **发布**：changeset（minor）经 `release:prepare` 将 daemon 从 4.27.0 提升到 4.28.0；API 基线更新后 `release:update` 登记发布基线与摘要；changeset 已消费。
+- **验证**：本地 `npm run ci` 11/11；905 测试/64 文件；`[arch]` 169 模块、586/659 依赖、循环 0、共享状态 0；`[api]` 173 个声明文件；`[release]` 4.28.0；`[boundary]` 通过；类型断言 270。
+- **未做**：可辨识联合仍以结果类型为主；`types.ts` 仍承载大量公共契约；时间/随机/Node IO 端口与运行时校验覆盖仍待第三十二批。
+
+---
+
+### ADR-073 错误码/代理验证联合拆分与 daemon 4.29.0（2027-01-02）
+
+- **公共契约拆分**：`AppErrorCode`、`ErrorCode`、`ProxyValidationResult` 从 `types.ts` 移至 `shared/error-codes.ts`；`types.ts` 继续保留其他公共类型。新的错误码/结果模块只做类型声明，不引入运行时依赖。
+- **消费者**：`shared/app-error`、`proxies/docker-proxy-service`、`proxies/proxy-validator`、`proxies/docker-proxy-provider` 与一个覆盖率测试改为从 `shared/error-codes` 导入；`types.ts` 不再导入任何本地模块，满足既有的“公共类型只允许 node:* 类型”规则。
+- **规模变化**：`types.ts` 919 → 780 行、93 → 90 导出；业务模块 169 → 170；公共 API 快照 173 → 174 个声明文件；`dependency-cruiser` 复核 171 模块/681 依赖。
+- **发布**：changeset（minor）经 `release:prepare` 将 daemon 从 4.28.0 提升到 4.29.0；API 基线更新后 `release:update` 登记发布基线与摘要；changeset 已消费。
+- **验证**：905 测试/64 文件；`[arch]` 170 模块、586/664 依赖、循环 0、共享状态 0；`[api]` 174 个声明文件；`[release]` 4.29.0；`[boundary]` 通过；类型断言 270。
+- **未做**：可辨识联合仍以结果类型为主；时间/随机/Node IO 端口与运行时校验覆盖仍待第三十三批。
+
+---
+
+### ADR-074 时钟/随机/子进程端口适配器与 daemon 4.30.0（2027-01-02）
+
+- **时间端口**：新增 `platform/clock`（`ClockPort`）适配器，所有 `Date.now()` 读取收口到该模块；架构门禁禁止其他模块直接调用 `Date.now()`。
+- **随机端口**：新增 `platform/random`（`RandomPort`）适配器，UUID 与 `crypto.randomUUID` 生成统一经该模块；`uuid` 运行时导入仅允许出现在 `platform/random`。
+- **进程 IO 端口**：新增 `platform/process` 适配器，业务模块不再直接 import `child_process`；`child_process` 运行时导入仅允许出现在该适配器。
+- **错误/契约**：新增 `shared/assert-never` 穷尽检查助手并在代理协议分派中使用；下载任务参数改为 zod 校验（`instanceUuid`/`fileName` 必填，其余字段保持原归一化语义）；类型断言 270 → 258（`as` 203 → 191，手写 189 → 177），并收紧断言基线。
+- **规模变化**：业务模块 170 → 174（新增 clock/random/process/assert-never）；`shared` 32、`platform` 27；公共 API 快照 174 → 178 个声明文件；`types.ts` 780 → 790 行（新增 ClockPort/RandomPort 接口）；`dependency-cruiser` 复核 175 模块/729 依赖。
+- **发布**：changeset（minor）经 `release:prepare` 将 daemon 从 4.29.0 提升到 4.30.0；API 基线更新后 `release:update` 登记发布基线与摘要；changeset 已消费。
+- **验证**：本地 `npm run ci` 11/11；905 测试/64 文件；`[arch]` 174 模块、634/712 依赖、循环 0、共享状态 0；`[api]` 178 个声明文件；`[release]` 4.30.0；`[boundary]` 通过；类型断言 258。
+- **未做/边界**：时间/随机/子进程仍是模块级端口适配器而非逐类构造器注入；Node fs/net/dns 尚未全面端口化；`assertNever` 仅用于协议分派，尚未覆盖所有联合分支；Result 风格未统一。

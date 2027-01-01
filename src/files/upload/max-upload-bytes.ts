@@ -1,3 +1,4 @@
+import __fly_clock_0 from "../../platform/clock.js";
 import __fly_ext_0 from "crypto";
 import __fly_ext_1 from "fs";
 /**
@@ -43,7 +44,7 @@ let __fly_exp_8;
 
   __fly_exp_5 = function resolveUploadWriterLeaseExpiresAt(
     value: { missionExpiresAt?: unknown; accessLeaseExpiresAt?: unknown; instanceEndAt?: unknown },
-    now: number = Date.now()
+    now: number = __fly_clock_0.now()
   ): number {
     const missionExpiresAt = Number(value.missionExpiresAt);
     const accessLeaseExpiresAt = Number(value.accessLeaseExpiresAt);

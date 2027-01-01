@@ -1,23 +1,19 @@
-import __fly_ext_0 from "child_process";
+import __fly_process_0 from "../../platform/process.js";
 import __fly_ext_1 from "iconv-lite";
 /**
  * 实例更新动作（本地/docker）（instances 模块）。
  */
 import type { ChildProcess, SpawnOptions } from "node:child_process";
 
-import type { InstanceLike } from "../../types.js";
+import type { InstanceUpdateTarget } from "../../shared/instance-targets.js";
 
 interface IconvLike {
   decode(buffer: Buffer, encoding: string): string;
 }
 
-interface NodeChildProcessModule {
-  spawn(command: string, args: readonly string[], options: SpawnOptions): ChildProcess;
-}
-
 interface DockerContainerSetup {
   start(): Promise<unknown>;
-  attach(instance: InstanceLike): Promise<unknown>;
+  attach(instance: InstanceUpdateTarget): Promise<unknown>;
   wait(): Promise<unknown>;
   stop(): Promise<unknown>;
 }
@@ -47,7 +43,7 @@ let __fly_exp_0;
 {
   const AppError = __fly_dep_0.AppError;
 
-  const childProcess = __fly_ext_0 as unknown as NodeChildProcessModule;
+  const childProcess = __fly_process_0;
   const iconv = __fly_ext_1 as unknown as IconvLike;
   const utils = __fly_dep_2;
   const commandModule = __fly_dep_3;
@@ -62,12 +58,12 @@ let __fly_exp_0;
   const logSanitize = __fly_dep_10;
 
   class InstanceUpdateAction extends AsyncTask {
-    instance: InstanceLike;
+    instance: InstanceUpdateTarget;
     containerWrapper: DockerContainerSetup | undefined;
     pid: number | undefined;
     process: ChildProcessWithPipes | undefined;
 
-    constructor(value: InstanceLike) {
+    constructor(value: InstanceUpdateTarget) {
       super();
       this.instance = value;
     }

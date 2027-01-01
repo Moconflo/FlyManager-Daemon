@@ -31,6 +31,8 @@ fs.symlinkSync(path.join(realDist, ...targetSpec.split("/")) + ".js", targetFile
 const fileSystemAdapter = path.join(fixtureRoot, "platform", "file-system.js");
 fs.mkdirSync(path.dirname(fileSystemAdapter), { recursive: true });
 fs.symlinkSync(path.join(realDist, "platform", "file-system.js"), fileSystemAdapter);
+const processAdapter = path.join(fixtureRoot, "platform", "process.js");
+fs.symlinkSync(path.join(realDist, "platform", "process.js"), processAdapter);
 
 writeModule(
   "instances/lifecycle/startup-error-assert",

@@ -2,7 +2,8 @@ import __fly_ext_0 from "i18next";
 /**
  * 镜像名校验/检查与镜像拉取命令（containers 模块）。
  */
-import type { InstanceImagePullTarget } from "../types.js";
+import type { InstanceAsyncTaskStopTarget } from "../types.js";
+import type { InstanceImagePullTarget } from "../shared/instance-targets.js";
 
 import __fly_dep_0 from "../shared/app-error.js";
 import __fly_dep_1 from "./max-builder-progress.js";
@@ -49,7 +50,7 @@ let __fly_exp_2;
       this.imageOverride = imageOverride;
     }
 
-    stopped(value: InstanceImagePullTarget): void {
+    stopped(value: Pick<InstanceImagePullTarget, "asynchronousTask">): void {
       this.stopFlag = true;
       value.asynchronousTask = undefined;
     }
@@ -102,7 +103,7 @@ let __fly_exp_2;
       }
     }
 
-    override async stop(value: InstanceImagePullTarget): Promise<void> {
+    override async stop(value: InstanceAsyncTaskStopTarget): Promise<void> {
       this.stopped(value);
     }
   }

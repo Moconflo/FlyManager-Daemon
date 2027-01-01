@@ -1,11 +1,11 @@
 {
   "note": "类型断言基线：非测试源码中的 as / ! / <T> 断言总数（scripts/check-casts.cjs --update 维护）。只允许持平或下降；新增后需评审。",
-  "total": 270,
-  "asAssertions": 203,
+  "total": 258,
+  "asAssertions": 191,
   "nonNullAssertions": 67,
   "asRequireBoundary": 0,
   "asModuleInterop": 8,
   "asExportsConstant": 0,
   "asConstAssertions": 6,
-  "asHandwritten": 189
+  "asHandwritten": 177
 }

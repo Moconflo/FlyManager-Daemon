@@ -1,4 +1,5 @@
-import __fly_ext_0 from "crypto";
+import __fly_random_0 from "../../platform/random.js";
+import __fly_clock_0 from "../../platform/clock.js";
 import __fly_ext_1 from "events";
 import __fly_ext_2 from "i18next";
 import __fly_ext_3 from "path";
@@ -100,7 +101,6 @@ let __fly_exp_4;
   const cloneJson = __fly_dep_0.cloneJson;
 
   const AppError = __fly_dep_1.AppError;
-  const crypto = __fly_ext_0;
   const EventEmitter = __fly_ext_1;
   const i18next = __fly_ext_2 as unknown as I18nextModule;
   const utils = __fly_dep_2;
@@ -245,7 +245,7 @@ let __fly_exp_4;
       this.startCount = 0;
       this.textOps = new instanceTextOpsModule.InstanceTextOps({
         absoluteCwdPath: () => this.absoluteCwdPath(),
-        randomUuid: () => (0, crypto.randomUUID)(),
+        randomUuid: () => __fly_random_0.uuid(),
         getInstanceUuid: () => this.instanceUuid,
         getConfig: () => this.config,
         getSteamCmdPath: () => paths.STEAM_CMD_PATH,
@@ -502,7 +502,7 @@ let __fly_exp_4;
     }
     started(process2: InstanceProcess) {
       this.isTerminalLineStart = true;
-      this.config.lastDatetime = Date.now();
+      this.config.lastDatetime = __fly_clock_0.now();
       const oe = this.config.terminalOption.pty ? "utf-8" : this.config.oe;
       process2.on("data", (payload: unknown) => {
         this.pushOutput((0, decodeProcessOutput.decodeProcessOutput)(payload, oe));

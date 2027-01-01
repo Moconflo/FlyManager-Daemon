@@ -1,3 +1,4 @@
+import __fly_clock_0 from "./clock.js";
 import __fly_ext_0 from "log4js";
 import __fly_ext_1 from "node:path";
 /**
@@ -47,12 +48,12 @@ let __fly_exp_8;
    * 进程内滚动错误计数（P1-B）：
    * - errorMetrics.timestamps 只保留最近 ERROR_WINDOW_MS 内 log.error 的时间戳，用于窗口计数；
    * - errorMetrics.total 为进程启动以来累计值。
-   * 时间参数可注入（毫秒时间戳），便于确定性测试；默认 Date.now()。
+   * 时间参数可注入（毫秒时间戳），便于确定性测试；默认 __fly_clock_0.now()。
    */
   const errorMetrics: { timestamps: number[]; total: number } = { timestamps: [], total: 0 };
 
   function resolveErrorClock(atMs?: number): number {
-    return typeof atMs === "number" && Number.isFinite(atMs) ? atMs : Date.now();
+    return typeof atMs === "number" && Number.isFinite(atMs) ? atMs : __fly_clock_0.now();
   }
 
   function pruneErrorWindow(nowMs: number): void {

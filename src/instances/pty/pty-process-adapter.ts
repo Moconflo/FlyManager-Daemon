@@ -1,13 +1,14 @@
-import __fly_ext_0 from "child_process";
+import __fly_random_0 from "../../platform/random.js";
+import __fly_clock_0 from "../../platform/clock.js";
+import __fly_process_0 from "../../platform/process.js";
 import __fly_ext_1 from "events";
 import __fly_ext_2 from "../../platform/file-system.js";
 import __fly_ext_3 from "os";
 import __fly_ext_4 from "path";
 import __fly_ext_5 from "readline";
-import * as __fly_ext_6 from "uuid";
 import type { ChildProcess } from "node:child_process";
 import type * as NodeFsType from "node:fs";
-import type { InstanceLike } from "../../types.js";
+import type { InstancePtyTarget } from "../../shared/instance-targets.js";
 import type { FsExtraModule } from "../../module-shapes.js";
 
 /** `shared/get-linux-system` 在本模块用到的面。 */
@@ -41,14 +42,13 @@ let __fly_exp_1;
   const rawErrorCode = __fly_dep_1.rawErrorCode;
   const AppError = __fly_dep_2.AppError;
   __fly_exp_0 = undefined;
-  const childProcess = __fly_ext_0;
+  const childProcess = __fly_process_0;
   const EventEmitter = __fly_ext_1;
   const fsExtra = __fly_ext_2 as unknown as FsExtraModule;
   const utils = __fly_dep_3;
   const os = __fly_ext_3;
   const path = __fly_ext_4;
   const readline = __fly_ext_5;
-  const uuid = __fly_ext_6;
   const paths = __fly_dep_4;
   const i18n = __fly_dep_5;
   const log = __fly_dep_6;
@@ -135,12 +135,12 @@ let __fly_exp_1;
       }
     }
     async openNamedPipe(value5: string | number): Promise<number> {
-      const text = Date.now() + 3000;
+      const text = __fly_clock_0.now() + 3000;
       while (true) {
         try {
           return await fsExtra.open(this.pipeName, value5);
         } catch (err2) {
-          if (!["ENOENT", "ENXIO", "EBUSY"].includes(String(rawErrorCode(err2))) || Date.now() >= text) {
+          if (!["ENOENT", "ENXIO", "EBUSY"].includes(String(rawErrorCode(err2))) || __fly_clock_0.now() >= text) {
             throw err2;
           }
           await new Promise<void>((resolved: () => void) => setTimeout(resolved, 25));
@@ -280,7 +280,7 @@ let __fly_exp_1;
         setTimeout2 = setTimeout(() => handler(0), 3000);
       });
     }
-    override async createProcess(value17: InstanceLike): Promise<void> {
+    override async createProcess(value17: InstancePtyTarget): Promise<void> {
       this.assertStartable(value17);
       this.ensureWorkingDirectory(value17);
       log.default.info(
@@ -342,12 +342,12 @@ let __fly_exp_1;
       value17.println("INFO", (0, i18n.$t)("TXT_CODE_pty_start.startEmulatedTerminal"));
       value17.println("INFO", (0, i18n.$t)("TXT_CODE_b50ffba8"));
     }
-    assertStartable(value22: InstanceLike) {
+    assertStartable(value22: InstancePtyTarget) {
       if (!value22.config.startCommand || !value22.hasCwdPath() || !value22.config.ie || !value22.config.oe) {
         throw new Utils((0, i18n.$t)("TXT_CODE_pty_start.cmdErr"));
       }
     }
-    ensureWorkingDirectory(value23: InstanceLike) {
+    ensureWorkingDirectory(value23: InstancePtyTarget) {
       const targetPath = value23.absoluteCwdPath();
       if (!fsExtra.existsSync(targetPath)) {
         fsExtra.mkdirpSync(targetPath);
@@ -356,7 +356,7 @@ let __fly_exp_1;
         throw new Utils((0, i18n.$t)("TXT_CODE_pty_start.mustAbsolutePath"));
       }
     }
-    async redirectWhenPtyUnavailable(value24: InstanceLike): Promise<boolean> {
+    async redirectWhenPtyUnavailable(value24: InstancePtyTarget): Promise<boolean> {
       return (
         !!fsExtra.existsSync(paths.PTY_PATH) ||
         (value24.println("ERROR", (0, i18n.$t)("TXT_CODE_pty_start.startErr")),
@@ -366,7 +366,7 @@ let __fly_exp_1;
         false)
       );
     }
-    ptyCommandList(value25: InstanceLike) {
+    ptyCommandList(value25: InstancePtyTarget) {
       const textParams = value25.parseTextParams(value25.config.startCommand);
       if (os.platform() === "win32") {
         return [textParams];
@@ -376,7 +376,7 @@ let __fly_exp_1;
     }
     createPipeName(stat3: RunAsUserParams) {
       let getuid;
-      const v4 = (0, uuid.v4)();
+      const v4 = __fly_random_0.uuid();
       if (os.platform() === "win32") {
         return "\\\\.\\pipe\\flymanager-" + v4;
       }
@@ -424,7 +424,7 @@ let __fly_exp_1;
         throw new Utils("PTY isolation requires protected per-user pipe directories");
       }
     }
-    ptyParameters(value30: InstanceLike, value31: string[], value32: string) {
+    ptyParameters(value30: InstancePtyTarget, value31: string[], value32: string) {
       return [
         "-size",
         value30.config.terminalOption.ptyWindowCol + "," + value30.config.terminalOption.ptyWindowRow,
@@ -438,7 +438,7 @@ let __fly_exp_1;
         JSON.stringify(value31),
       ];
     }
-    writeStartLog(value33: InstanceLike, value34: string[], value35: string[], value36: { runAsName?: unknown }) {
+    writeStartLog(value33: InstancePtyTarget, value34: string[], value35: string[], value36: { runAsName?: unknown }) {
       log.default.info("----------------");
       log.default.info(
         (0, i18n.$t)("TXT_CODE_pty_start.sourceRequest", {
@@ -477,7 +477,7 @@ let __fly_exp_1;
       );
       log.default.info("----------------");
     }
-    printRunAsHint(value37: InstanceLike, value38: { isEnableRunAs?: boolean; runAsName?: unknown }) {
+    printRunAsHint(value37: InstancePtyTarget, value38: { isEnableRunAs?: boolean; runAsName?: unknown }) {
       if (value38.isEnableRunAs) {
         value37.println(
           "INFO",
@@ -487,7 +487,7 @@ let __fly_exp_1;
         );
       }
     }
-    spawnPty(value39: InstanceLike, value40: string[], value41: RunAsUserParams) {
+    spawnPty(value39: InstancePtyTarget, value40: string[], value41: RunAsUserParams) {
       return (0, childProcess.spawn)(paths.PTY_PATH, value40, {
         ...value41,
         cwd: path.dirname(paths.PTY_PATH),

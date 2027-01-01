@@ -1,5 +1,6 @@
+import __fly_random_0 from "../../platform/random.js";
+import __fly_clock_0 from "../../platform/clock.js";
 import type { AccessGrantUuid, SessionId } from "../../types.js";
-import __fly_ext_0 from "node:crypto";
 /**
  * 上传会话管理（租约/取消/撤销）（files 模块）。
  */
@@ -40,8 +41,6 @@ let __fly_exp_0;
 {
   const AppError = __fly_dep_0.AppError;
 
-  const crypto = __fly_ext_0;
-
   function destroyStreams(source: DestroyableStream | undefined, destination: DestroyableStream | undefined): void {
     if (destination && !destination.destroyed) {
       destination.destroy();
@@ -64,14 +63,14 @@ let __fly_exp_0;
         throw new AppError("UPLOAD_SESSION_MANAGER_ERROR", "Upload session instance identity is incomplete");
       }
       const expiresAt = Number(expiresAtValue);
-      const now = Date.now();
+      const now = __fly_clock_0.now();
       if (!Number.isSafeInteger(expiresAt) || expiresAt <= now) {
         throw new AppError("UPLOAD_SESSION_MANAGER_ERROR", "Access denied: Upload session lease expired");
       }
       const session: UploadSession = {
         instanceUuid,
         accessGrantUuid,
-        sessionId: __fly_dep_2.asSessionId(crypto.randomUUID()),
+        sessionId: __fly_dep_2.asSessionId(__fly_random_0.uuid()),
       };
       const timer = setTimeout(() => this.cancel(session), Math.min(expiresAt - now, 2147483647));
       timer.unref?.();

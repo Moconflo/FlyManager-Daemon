@@ -13,6 +13,7 @@ interface StreamLeaseSession {
   check?: boolean;
 }
 
+import __fly_clock_0 from "../platform/clock.js";
 import __fly_dep_0 from "../shared/app-error.js";
 let __fly_exp_0;
 let __fly_exp_1;
@@ -27,7 +28,7 @@ let __fly_exp_9;
 {
   const AppError = __fly_dep_0.AppError;
 
-  function normalizeExpiry(input: unknown, now: number = Date.now()): number {
+  function normalizeExpiry(input: unknown, now: number = __fly_clock_0.now()): number {
     if (typeof input !== "number" || !Number.isFinite(input) || input <= now) {
       throw new AppError("MAX_STREAM_LEASE_ERROR", "Stream lease expiry is invalid or expired");
     }
@@ -68,7 +69,7 @@ let __fly_exp_9;
   function hasActiveLease(
     session: StreamLeaseSession | undefined,
     instanceUuid: string,
-    now: number = Date.now()
+    now: number = __fly_clock_0.now()
   ): boolean {
     if (!session) {
       return false;
@@ -109,7 +110,7 @@ let __fly_exp_9;
     session: StreamLeaseSession,
     instanceUuid: string,
     expiresAt: unknown,
-    now: number = Date.now(),
+    now: number = __fly_clock_0.now(),
     accessGrantUuid?: string
   ): number {
     const uuid = String(instanceUuid || "").trim();
@@ -149,7 +150,7 @@ let __fly_exp_9;
   __fly_exp_8 = unbindLease;
   __fly_exp_9 = function removeExpiredStreamLeases(
     session: StreamLeaseSession | undefined,
-    now: number = Date.now()
+    now: number = __fly_clock_0.now()
   ): string[] {
     if (!session) {
       return [];

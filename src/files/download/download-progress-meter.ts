@@ -1,6 +1,7 @@
 /**
  * 下载进度计与下载文件名解析（files 模块）。
  */
+import __fly_clock_0 from "../../platform/clock.js";
 
 interface DownloadSnapshot {
   percentage: number;
@@ -22,7 +23,7 @@ class DownloadProgressMeter {
   reportedAt = 0;
   sampledAt: number;
 
-  constructor(sampledAt: number = Date.now()) {
+  constructor(sampledAt: number = __fly_clock_0.now()) {
     this.sampledAt = sampledAt;
   }
 
@@ -31,7 +32,7 @@ class DownloadProgressMeter {
     this.snapshot.totalBytes = Number.isFinite(total) && total > 0 ? total : 0;
   }
 
-  addChunk(value: number, sampledAt: number = Date.now()): void {
+  addChunk(value: number, sampledAt: number = __fly_clock_0.now()): void {
     this.snapshot.downloadedBytes += Math.max(0, value);
     this.updatePercentage();
     const elapsed = sampledAt - this.sampledAt;
@@ -44,7 +45,7 @@ class DownloadProgressMeter {
     }
   }
 
-  shouldReport(reportedAt: number = Date.now(), interval = 1000): boolean {
+  shouldReport(reportedAt: number = __fly_clock_0.now(), interval = 1000): boolean {
     if (!(reportedAt - this.reportedAt < interval)) {
       this.reportedAt = reportedAt;
       return !0;

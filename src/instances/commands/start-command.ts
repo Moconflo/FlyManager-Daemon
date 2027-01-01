@@ -1,4 +1,4 @@
-import __fly_ext_0 from "child_process";
+import __fly_process_0 from "../../platform/process.js";
 import __fly_ext_1 from "events";
 import __fly_ext_2 from "../../platform/file-system.js";
 import __fly_ext_3 from "os";
@@ -6,7 +6,7 @@ import __fly_ext_3 from "os";
  * 普通实例启动命令（instances 模块）。
  */
 import type { ChildProcess } from "node:child_process";
-import type { InstanceStartTarget } from "../../types.js";
+import type { InstanceStartTarget } from "../../shared/instance-targets.js";
 import type { FsExtraModule } from "../../module-shapes.js";
 import type { SpawnOptions } from "node:child_process";
 
@@ -29,7 +29,7 @@ type RunAsParams = Awaited<ReturnType<typeof __fly_dep_5.getRunAsUserParams>>;
 
 let __fly_exp_0;
 {
-  const childProcess = __fly_ext_0;
+  const childProcess = __fly_process_0;
   const EventEmitter = __fly_ext_1;
   const fsExtra = __fly_ext_2 as unknown as FsExtraModule;
   const utils = __fly_dep_0;

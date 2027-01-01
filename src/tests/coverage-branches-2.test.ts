@@ -15,8 +15,8 @@ import type {
   ProxyServiceStats,
   ProxySourceType,
   ProxyTaskRecord,
-  ProxyValidationResult,
 } from "../types.js";
+import type { ProxyValidationResult } from "../shared/error-codes.js";
 
 const requireCjs = createRequire(path.join(process.cwd(), "package.json"));
 const runtime = requireCjs("./dist/ts/runtime.js") as {

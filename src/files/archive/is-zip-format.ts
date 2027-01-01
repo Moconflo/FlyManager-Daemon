@@ -1,4 +1,4 @@
-import __fly_ext_0 from "child_process";
+import __fly_process_0 from "../../platform/process.js";
 import __fly_ext_1 from "fs";
 import __fly_ext_2 from "fs/promises";
 import __fly_ext_3 from "path";
@@ -6,7 +6,6 @@ import __fly_ext_4 from "util";
 /**
  * 压缩包格式/分卷判断与 7z 状态检查（files 模块）。
  */
-import type * as NodeChildProcessType from "node:child_process";
 
 import type * as NodeUtilType from "node:util";
 
@@ -22,7 +21,7 @@ let __fly_exp_3;
 {
   const errorMessageModule = __fly_dep_1;
   const errorMessage = errorMessageModule.errorMessage;
-  const childProcess = __fly_ext_0 as unknown as { execFile: typeof NodeChildProcessType.execFile };
+  const childProcess = __fly_process_0;
   const fs = __fly_ext_1;
   const fsPromises = __fly_ext_2;
   const path = __fly_ext_3;

@@ -4,6 +4,7 @@
  * 从 `instances/lifecycle/instance-base` 抽出的重启保护逻辑；实例通过上下文注入
  * 配置存储/输出/全局配置，保持原有公开方法行为不变。
  */
+import __fly_clock_0 from "../../platform/clock.js";
 import type { InstanceConfig, RestartProtectionConfig, RestartProtectionOverrides } from "../../types.js";
 
 interface RestartProtectionContext {
@@ -66,7 +67,7 @@ let __fly_exp_7;
     if (restartProtection2.protectionTriggered) {
       return true;
     }
-    const timestamp = Date.now();
+    const timestamp = __fly_clock_0.now();
     const value34 = restartProtectionConfig.timeWindowMinutes * 60 * 1000;
     restartProtection2.restartHistory = restartProtection2.restartHistory.filter(
       (item4) => timestamp - item4 < value34
@@ -78,7 +79,7 @@ let __fly_exp_7;
     const restartProtection3 = ctx.config.eventTask.restartProtection;
     const restartProtectionConfig2 = getRestartProtectionConfig(ctx);
     restartProtection3.protectionTriggered = true;
-    restartProtection3.triggeredAt = Date.now();
+    restartProtection3.triggeredAt = __fly_clock_0.now();
     const restartStopMessage2 = getRestartStopMessage(ctx);
     ctx.println("WARNING", "=== 重启保护已启动 ===");
     ctx.println("WARNING", restartStopMessage2);
@@ -106,7 +107,7 @@ let __fly_exp_7;
           restartProtection4.restartHistory.length - ctx.maxHistoryEntries + 1
         );
       }
-      restartProtection4.restartHistory.push(Date.now());
+      restartProtection4.restartHistory.push(__fly_clock_0.now());
       restartProtection4.totalRestarts = Math.min(Number.MAX_SAFE_INTEGER, restartProtection4.totalRestarts + 1);
       ctx.storeConfig();
     }
@@ -164,7 +165,7 @@ let __fly_exp_7;
     initRestartProtection(ctx);
     const restartProtection6 = ctx.config.eventTask.restartProtection;
     const restartProtectionConfig4 = getRestartProtectionConfig(ctx, value48);
-    const timestamp2 = Date.now();
+    const timestamp2 = __fly_clock_0.now();
     const value51 = restartProtectionConfig4.timeWindowMinutes * 60 * 1000;
     const restartHistoryFiltered = restartProtection6.restartHistory.filter((item5) => timestamp2 - item5 < value51);
     return {

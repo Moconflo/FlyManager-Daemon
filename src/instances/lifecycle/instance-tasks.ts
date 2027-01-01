@@ -1,8 +1,8 @@
+import __fly_random_0 from "../../platform/random.js";
 import __fly_ext_0 from "events";
 import __fly_ext_1 from "../../platform/file-system.js";
 import __fly_ext_2 from "os";
 import __fly_ext_3 from "path";
-import * as __fly_ext_4 from "uuid";
 import type { InstanceConfig, InstanceLike } from "../../types.js";
 import type { GlobalConfigurationInstance } from "../../platform/global-config.js";
 import type { HttpClientPort, RconClientFactoryPort } from "../../types.js";
@@ -96,7 +96,6 @@ let __fly_exp_1;
   const streamListenerModule = __fly_dep_2;
   const os = __fly_ext_2;
   const path = __fly_ext_3;
-  const uuid = __fly_ext_4;
   const mod6701 = __fly_dep_3;
   const mod6808 = __fly_dep_4;
   const instanceBase = __fly_dep_6;
@@ -313,7 +312,7 @@ let __fly_exp_1;
         });
     }
     createInstance(value5: Partial<InstanceConfig> | Record<string, unknown>, value6: boolean = true, value7?: string) {
-      const replaced = value7 || (0, uuid.v4)().replace(/-/gim, "");
+      const replaced = value7 || __fly_random_0.uuid().replace(/-/gim, "");
       // 创建时请求值必须覆盖默认配置（parameters 的 configureEntityParams 是 target 优先）。
       const mergedConfig = mergeCreationConfig(new docker.default(), value5);
       const instance7 = new instanceBase.default(

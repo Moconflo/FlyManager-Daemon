@@ -453,6 +453,16 @@ export interface ProxyRecord {
   lastUsedAt?: number | undefined;
 }
 
+/** 时钟端口：业务模块通过它读取当前时间。 */
+export interface ClockPort {
+  now(): number;
+}
+
+/** 随机标识端口：UUID/会话标识统一从该端口生成。 */
+export interface RandomPort {
+  uuid(): string;
+}
+
 /** 品牌类型工具：用名义标记区分语义不同但底层结构相同的值。 */
 export type Brand<T, Name extends string> = T & { readonly __brand: Name };
 
@@ -474,142 +484,6 @@ export type SessionId = Brand<string, "SessionId">;
 /** 上传停止令牌 / 恢复令牌：两种用途分开建模，避免互相替换。 */
 export type UploadStopToken = Brand<string, "UploadStopToken">;
 export type UploadResumeToken = Brand<string, "UploadResumeToken">;
-
-/** 统一错误码字面量联合（`shared/app-error` 的 `AppError.code` 取值域）。 */
-export type AppErrorCode =
-  | "UPLOAD_INVALID_LEASE"
-  | "UPLOAD_LEASE_EXPIRED"
-  | "UPLOAD_INVALID_NAME"
-  | "UPLOAD_MISSING_CAPABILITY"
-  | "UPLOAD_ACCESS_REVOKED"
-  | "UPLOAD_NAME_EXISTS"
-  | "UPLOAD_INVALID_DESTINATION"
-  | "UPLOAD_NOT_OPENED"
-  | "UPLOAD_SHORT_READ"
-  | "UPLOAD_WRITE_FAILED"
-  | "PROXY_INVALID_ENDPOINT"
-  | "PROXY_CONNECT_TIMEOUT"
-  | "PROXY_SOCKS5_RESPONSE_TIMEOUT"
-  | "PROXY_SOCKS4_CONNECT_FAILED"
-  | "PROXY_SOCKS4_RESPONSE_TIMEOUT"
-  | "PROXY_SOCKS5_AUTH_METHOD_UNSUPPORTED"
-  | "PROXY_SOCKS5_CREDENTIALS_TOO_LONG"
-  | "PROXY_SOCKS5_AUTH_FAILED"
-  | "PROXY_TARGET_HOST_TOO_LONG"
-  | "PROXY_SOCKS5_CONNECT_FAILED"
-  | "PROXY_HTTP_CONNECT_FAILED"
-  | "PROXY_HTTP_RESPONSE_TIMEOUT"
-  | "INSTANCE_GLOBAL_CONFIG_INVALID"
-  | "INSTANCE_UUID_EMPTY"
-  | "INSTANCE_ALREADY_EXISTS"
-  | "INSTANCE_NOT_STOPPED"
-  | "INSTANCE_NOT_IN_MEMORY"
-  | "INSTANCE_NOT_FOUND"
-  | "SCHEDULE_INVALID_DELAY"
-  | "SCHEDULE_INVALID_INPUT"
-  | "SCHEDULE_INVALID_INSTANCE_UUID"
-  | "SCHEDULE_INVALID_NAME"
-  | "SCHEDULE_INVALID_TIME"
-  | "SCHEDULE_INVALID_TYPE"
-  | "SCHEDULE_INVALID_COUNT"
-  | "SCHEDULE_INVALID_ACTIONS"
-  | "SCHEDULE_INVALID_ACTION"
-  | "SCHEDULE_ACTION_TOO_LARGE"
-  | "SCHEDULE_EXEC_LIMIT"
-  | "SCHEDULE_LIMIT_EXCEEDED"
-  | "SCHEDULE_DUPLICATE"
-  | "SCHEDULE_INVALID_INTERVAL"
-  | "SCHEDULE_INVALID_TIME_FORMAT"
-  | "SCHEDULE_CREATE_FAILED"
-  | "FILE_INVALID_REQUEST"
-  | "FILE_NO_FILE"
-  | "FILE_TASK_NOT_FOUND"
-  | "FILE_INSTANCE_NOT_FOUND"
-  | "FILE_NAME_INVALID"
-  | "FILE_DESTINATION_INVALID"
-  | "FILE_FORBIDDEN_DOWNLOAD"
-  | "FILE_EMPTY_UPLOAD"
-  | "FILE_STOP_TOKEN_INVALID"
-  | "FILE_WRITER_RENEWAL_REJECTED"
-  | "FILE_ACCESS_GRANT_MISMATCH"
-  | "FILE_UPLOAD_TOKEN_INVALID"
-  | "PROXY_PROVIDER_RESPONSE_INVALID"
-  | "PROXY_PROVIDER_KEY_EMPTY"
-  | "PROXY_PROVIDER_EMPTY_RESPONSE"
-  | "PROXY_PROVIDER_ERROR"
-  | "PROXY_PROVIDER_NO_IPS"
-  | "PROXY_PROVIDER_REQUEST_FAILED"
-  | "PROXY_VALIDATION_ALL_FAILED"
-  | "PROXY_POOL_EMPTY"
-  | "PROXY_POOL_REFRESH_FAILED"
-  | "PROXY_EXTERNAL_CONNECT_FAILED"
-  | "PROXY_TUNNEL_ADDRESS_MISSING"
-  | "PROXY_TLS_CONNECT_FAILED"
-  | "PROXY_TLS_CONNECT_TIMEOUT"
-  | "CHECK_NAME_IMAGE_ERROR"
-  | "DOCKER_MODULE_ERROR"
-  | "DOCKER_PROCESS_ADAPTERS_ERROR"
-  | "TENANT_PROXY_CREDENTIALS_ERROR"
-  | "FILE_EVENTS_ERROR"
-  | "IS_UPLOAD_REQUEST_ERROR"
-  | "POLARIS_PREPARE_PUBLISH_ERROR"
-  | "ARCHIVE_CODEC_ERROR"
-  | "DNS_MAX_PUBLIC_ERROR"
-  | "DOWNLOAD_SESSION_MANAGER_ERROR"
-  | "RESOLVE_DOWNLOAD_ACCESS_ERROR"
-  | "FILE_ARCHIVE_OPS_ERROR"
-  | "FILE_DELETE_OPS_ERROR"
-  | "FILE_FORBIDDEN_OPS_ERROR"
-  | "FILE_MANAGER_ERROR"
-  | "WINDOWS_GET_MANAGER_ERROR"
-  | "MAX_TRACKED_UPLOAD_ERROR"
-  | "MAX_UPLOAD_BYTES_ERROR"
-  | "UPLOAD_MANAGER_ERROR"
-  | "UPLOAD_SESSION_MANAGER_ERROR"
-  | "INSTALL_COMMAND_ERROR"
-  | "RCON_SEND_COMMAND_ERROR"
-  | "RESTART_POLL_INTERVAL_ERROR"
-  | "UPDATE_ACTION_ERROR"
-  | "INSTANCE_CONTROL_OPS_ROUTES_ERROR"
-  | "INSTANCE_CONTROL_QUERY_ROUTES_ERROR"
-  | "INSTANCE_CONTROL_ROUTES_ERROR"
-  | "INSTANCE_BASE_ERROR"
-  | "INSTANCE_ISOLATION_ERROR"
-  | "PRESET_COMMAND_MANAGER_ERROR"
-  | "START_ERROR_PROCESS_ERROR"
-  | "STARTUP_ERROR_ASSERT_ERROR"
-  | "MAX_STREAM_LISTENER_ERROR"
-  | "OUTPUT_LOG_STORE_ERROR"
-  | "PTY_PROCESS_ADAPTER_ERROR"
-  | "BUILD_MISSING_DEPENDENCY_ERROR"
-  | "I18N_DICTIONARY_ERROR"
-  | "JSON_YML_TOML_ERROR"
-  | "PREPARE_PRIVATE_LOG_ERROR"
-  | "TEXT_STORAGE_ERROR"
-  | "DOCKER_PROXY_PROVIDER_ERROR"
-  | "SOCKET_ERROR"
-  | "RUNTIME_ERROR"
-  | "MAX_QUICK_INSTALL_ERROR"
-  | "STEAM_CMD_ERROR"
-  | "AUTH_MIDDLEWARE_ERROR"
-  | "DAEMON_ADMIN_CAPABILITY_ERROR"
-  | "DNS_PRIVATE_CONTROL_ERROR"
-  | "MAX_ACTIVE_MISSIONS_ERROR"
-  | "MAX_STREAM_LEASE_ERROR"
-  | "PQC_CRYPTO_ERROR"
-  | "STREAM_ROUTES_ERROR"
-  | "URL_DNS_ERROR"
-  | "CIRCULAR_BUFFER_ERROR"
-  | "COMMAND_STRING_TO_ERROR"
-  | "COMPLETED_TASK_RETENTION_ERROR"
-  | "GET_LINUX_SYSTEM_ERROR"
-  | "HANDLE_READ_BOUNDED_ERROR"
-  | "IS_EMPTY_TO_ERROR"
-  | "READ_BOUNDED_DESCRIPTOR_ERROR"
-  | "SERVICE_NOT_CONFIGURED";
-
-/** 品牌化错误码：`AppError.code` 使用该类型，避免与普通字符串在类型层混用。 */
-export type ErrorCode = AppErrorCode;
 
 /** `files/manager/file-archive-ops` 的 fs 最小面。 */
 export interface FileArchiveFsLike {
@@ -659,10 +533,6 @@ export interface FileArchiveOpsLike {
   zip(value: string, items: string[], code?: string): Promise<unknown>;
 }
 
-/** 代理可用性探测结果（可辨识联合：`ok` 为判别字段；失败时可带统一错误码）。 */
-export type ProxyValidationResult =
-  { ok: true; reason?: never; code?: never } | { ok: false; reason?: string; code?: AppErrorCode };
-
 /** 实例镜像更新检查结果（可辨识联合：状态决定是否携带镜像 ID）。 */
 export type InstanceImageUpdateResult =
   | { status: "not_applicable" | "unknown" }
@@ -704,9 +574,13 @@ export interface InstanceLifeCycleTaskManager {
   clearLifeCycleTask(): void;
 }
 
+/** 异步任务停止所需的最小实例面（kill 与异步任务停止共用）。 */
+export type InstanceAsyncTaskStopTarget = Pick<InstanceIdentity, "instanceUuid" | "status"> &
+  Pick<InstanceRuntime, "asynchronousTask" | "setLock" | "println">;
+
 /** 实例正在进行的异步任务（安装/更新/启动错误恢复等）。 */
 export interface InstanceAsyncTask {
-  stop(value: InstanceLike): Promise<unknown>;
+  stop(value: InstanceAsyncTaskStopTarget): Promise<unknown>;
   start?(): Promise<unknown>;
   wait?(): Promise<unknown>;
 }
@@ -912,78 +786,3 @@ export interface RconClientPort {
 export interface RconClientFactoryPort {
   create(options: RconClientOptions): RconClientPort;
 }
-
-/** InstanceLike 的窄能力视图：文件管理器只需要身份、配置与工作目录。 */
-export type InstanceFileTarget = Pick<InstanceIdentity, "instanceUuid" | "config"> &
-  Pick<InstanceRuntime, "absoluteCwdPath">;
-
-/** InstanceLike 的窄能力视图：文件属主解析只需要身份与配置。 */
-export type InstanceOwnerTarget = Pick<InstanceIdentity, "instanceUuid" | "config">;
-
-/** InstanceLike 的窄能力视图：容器资源统计只需要配置与运行信息。 */
-export type InstanceStatsTarget = Pick<InstanceIdentity, "config" | "info">;
-
-/** InstanceLike 的窄能力视图：镜像拉取命令只需要配置、启动计数、输出和异步任务引用。 */
-export type InstanceImagePullTarget = Pick<InstanceIdentity, "config" | "startCount"> &
-  Pick<InstanceRuntime, "println" | "asynchronousTask">;
-
-/** InstanceLike 的窄能力视图：调度动作只需要执行预设与查询状态。 */
-export type InstanceScheduleTarget = Pick<InstanceRuntime, "execPreset"> & Pick<InstanceIdentity, "status">;
-
-/** InstanceLike 的窄能力视图：启动策略校验只需要配置、身份与工作目录。 */
-export type InstanceStartupPolicyTarget = Pick<InstanceIdentity, "config" | "instanceUuid"> &
-  Pick<InstanceRuntime, "absoluteCwdPath">;
-
-/** InstanceLike 的窄能力视图：Docker 启动配置与进程适配只需要这些成员。 */
-export type InstanceDockerSetupTarget = Pick<InstanceIdentity, "instanceUuid" | "config" | "info"> &
-  Pick<InstanceRuntime, "absoluteCwdPath" | "forceExec" | "parseTextParams" | "println"> &
-  Pick<InstanceInjectedServices, "dockerProxyService">;
-
-/** InstanceLike 的窄能力视图：Docker 进程输出挂接只需要配置与 print。 */
-export type InstanceDockerAttachTarget = Pick<InstanceIdentity, "config"> & Pick<InstanceRuntime, "print">;
-
-/** InstanceLike 的窄能力视图：容器接管启动需要 Docker 启动面加上状态/锁定/错误处理。 */
-export type InstanceDockerTakeoverTarget = InstanceDockerSetupTarget &
-  Pick<InstanceIdentity, "status"> &
-  Pick<InstanceRuntime, "setLock" | "failure" | "releaseResources" | "started">;
-
-/** InstanceLike 的窄能力视图：通用启动命令只需要配置、工作目录、环境与启动输出。 */
-export type InstanceStartTarget = Pick<InstanceIdentity, "instanceUuid" | "config"> &
-  Pick<InstanceRuntime, "absoluteCwdPath" | "hasCwdPath" | "generateEnv" | "parseTextParams" | "println" | "started">;
-
-/** InstanceLike 的窄能力视图：进程命令只处理进程、配置、换行与失败上报。 */
-export type InstanceProcessCommandTarget = Pick<InstanceIdentity, "config"> &
-  Pick<InstanceRuntime, "process" | "getCrlfValue" | "failure">;
-
-/** InstanceLike 的窄能力视图：Docker 实例启动需要 Docker 启动面 + 工作目录校验/started。 */
-export type InstanceDockerStartTarget = InstanceDockerSetupTarget & Pick<InstanceRuntime, "hasCwdPath" | "started">;
-
-/** InstanceLike 的窄能力视图：到期检查定时器只需要配置、预设执行与输出。 */
-export type InstanceExpirationTarget = Pick<InstanceIdentity, "config"> &
-  Pick<InstanceRuntime, "execPreset" | "println">;
-
-/** InstanceLike 的窄能力视图：调度分发只需要预设管理、生命周期任务注册与 RCON 工厂。 */
-export type InstanceDispatchTarget = Pick<InstanceIdentity, "config"> &
-  Pick<InstanceRuntime, "setPreset" | "clearPreset" | "lifeCycleTaskManager"> &
-  Pick<InstanceInjectedServices, "rconClientFactory">;
-
-/** InstanceLike 的窄能力视图：重启轮询只需要状态、锁定、输出、预设、隔离身份与失败处理。 */
-export type InstanceRestartTarget = Pick<InstanceIdentity, "instanceUuid" | "config" | "status" | "startCount"> &
-  Pick<InstanceRuntime, "absoluteCwdPath" | "execPreset" | "failure" | "ignoreEventTaskOnce" | "println" | "setLock">;
-
-/** InstanceLike 的窄能力视图：下载路由只需要配置（到期时间）与工作目录。 */
-export type InstanceDownloadTarget = Pick<InstanceIdentity, "config"> & Pick<InstanceRuntime, "absoluteCwdPath">;
-
-/** InstanceLike 的窄能力视图：实例查询路由只需要展示/排序/强制执行所需字段。 */
-export type InstanceQueryTarget = Pick<
-  InstanceIdentity,
-  | "instanceUuid"
-  | "config"
-  | "info"
-  | "instanceStatus"
-  | "status"
-  | "startCount"
-  | "autoRestartCount"
-  | "startTimestamp"
-> &
-  Pick<InstanceRuntime, "process" | "forceExec">;

@@ -1,7 +1,8 @@
 /**
  * 实例到期检查定时器（instances 模块）。
  */
-import type { InstanceExpirationTarget } from "../../types.js";
+import __fly_clock_0 from "../../platform/clock.js";
+import type { InstanceExpirationTarget } from "../../shared/instance-targets.js";
 
 import __fly_dep_0 from "../../shared/app-error.js";
 let __fly_exp_0;
@@ -61,7 +62,7 @@ let __fly_exp_0;
         this.task = null;
         return;
       }
-      const wait = delay ?? Math.max(0, Math.min(endTime - Date.now(), 2147483647));
+      const wait = delay ?? Math.max(0, Math.min(endTime - __fly_clock_0.now(), 2147483647));
       const timer = setTimeout(() => {
         if (this.task === timer) {
           this.task = null;
@@ -86,7 +87,7 @@ let __fly_exp_0;
         this.scheduleNextCheck(value, undefined, expiringGeneration);
         return;
       }
-      if (endTime > Date.now()) {
+      if (endTime > __fly_clock_0.now()) {
         this.scheduleNextCheck(value, undefined, expiringGeneration);
         return;
       }

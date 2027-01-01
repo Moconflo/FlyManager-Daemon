@@ -1,13 +1,14 @@
+import __fly_random_0 from "../platform/random.js";
 import __fly_ext_0 from "../platform/file-system.js";
 import __fly_ext_1 from "i18next";
 import __fly_ext_2 from "path";
 import __fly_ext_3 from "stream";
-import * as __fly_ext_4 from "uuid";
 /**
  * 快速安装任务（下载/解压/应用配置/更新）（scheduling 模块）。
  */
 import type { Readable, Writable } from "node:stream";
-import type { InstanceBaseStatic, InstanceConfig, InstanceLike, LoggerLike } from "../types.js";
+import type { InstanceBaseStatic, InstanceConfig, LoggerLike } from "../types.js";
+import type { InstanceQuickInstallTarget } from "../shared/instance-targets.js";
 import type { FsExtraModule, I18nextModule } from "../module-shapes.js";
 
 import type * as NodeStreamType from "node:stream";
@@ -90,7 +91,6 @@ let __fly_exp_3;
   const i18next = __fly_ext_1 as unknown as I18nextModule;
   const path = __fly_ext_2;
   const stream = __fly_ext_3 as unknown as typeof NodeStreamType;
-  const uuid = __fly_ext_4;
   const statusModule = __fly_dep_2;
   const STATUS: InstanceBaseStatic = statusModule.default;
   const dockerModule = __fly_dep_3;
@@ -116,7 +116,7 @@ let __fly_exp_3;
     targetLink: string | undefined;
     buildParams: QuickInstallBuildParams;
     allowedSensitiveFields: string[];
-    instance: InstanceLike;
+    instance: InstanceQuickInstallTarget;
     isInitInstance: boolean;
     TMP_ZIP_NAME = "mcsm_install_package.zip";
     ZIP_CONFIG_JSON = "mcsystem-config.json";
@@ -135,7 +135,7 @@ let __fly_exp_3;
       instanceName: string,
       targetLink: string | undefined,
       buildParams: unknown,
-      instanceRef?: InstanceLike,
+      instanceRef?: InstanceQuickInstallTarget,
       allowedSensitiveFields: string[] = [],
       instanceTasks?: InstanceTasksInstance
     ) {
@@ -149,12 +149,14 @@ let __fly_exp_3;
       this.downloadProgress = this.progressMeter.snapshot;
       this.isInitInstance = !instanceRef;
       this.instance = instanceRef ?? this.createInstance(instanceName);
-      this.taskId = __fly_dep_15.asTaskId(QuickInstallTask.TYPE + "-" + this.instance.instanceUuid + "-" + uuid.v4());
+      this.taskId = __fly_dep_15.asTaskId(
+        QuickInstallTask.TYPE + "-" + this.instance.instanceUuid + "-" + __fly_random_0.uuid()
+      );
       this.type = QuickInstallTask.TYPE;
       this.extName = path.extname(this.targetLink ?? "") || ".zip";
     }
 
-    createInstance(nickname: string): InstanceLike {
+    createInstance(nickname: string): InstanceQuickInstallTarget {
       const instance = new DockerConfig();
       Object.assign(instance, { nickname, stopCommand: "^c", cwd: "" });
       if (!this.instanceTasks)

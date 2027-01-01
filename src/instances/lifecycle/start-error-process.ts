@@ -1,4 +1,4 @@
-import __fly_ext_0 from "child_process";
+import __fly_process_0 from "../../platform/process.js";
 import __fly_ext_1 from "events";
 import __fly_ext_2 from "iconv-lite";
 import __fly_ext_3 from "os";
@@ -16,11 +16,6 @@ interface ProcessErrMsg {
   timeoutErr: string;
   exitErr: string;
   startErr: string;
-}
-
-interface NodeChildProcessModule {
-  execFileSync(file: string, args: readonly string[]): Buffer | string;
-  spawn(command: string, args: readonly string[], options: SpawnOptions): ChildProcess;
 }
 
 interface IconvLike {
@@ -41,7 +36,7 @@ let __fly_exp_2;
 {
   const AppError = __fly_dep_0.AppError;
 
-  const childProcess = __fly_ext_0 as unknown as NodeChildProcessModule;
+  const childProcess = __fly_process_0;
   const EventEmitter = __fly_ext_1;
   const iconv = __fly_ext_2 as unknown as IconvLike;
   const os = __fly_ext_3 as unknown as OsLike;

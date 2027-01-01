@@ -1,6 +1,6 @@
 {
   "name": "flymanager-daemon",
-  "version": "4.26.0",
+  "version": "4.30.0",
   "license": "Apache-2.0",
   "exports": {
     ".": {
@@ -54,6 +54,7 @@
     "build:ts:clean": "npm run clean && npm run build:ts",
     "lint": "eslint .",
     "arch:check": "node scripts/check-architecture.cjs",
+    "deps:check": "depcruise src --config .dependency-cruiser.cjs --output-type err",
     "arch:selftest": "node scripts/check-architecture-selftest.cjs",
     "api:check": "node scripts/check-public-api.cjs",
     "api:selftest": "node scripts/check-public-api-selftest.cjs",
@@ -87,6 +88,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "dependency-cruiser": "^18.9.1",
     "eslint": "^9.39.5",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",

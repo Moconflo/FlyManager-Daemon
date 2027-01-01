@@ -1,5 +1,6 @@
+import __fly_random_0 from "../../platform/random.js";
+import __fly_clock_0 from "../../platform/clock.js";
 import __fly_ext_0 from "@koa/router";
-import __fly_ext_1 from "crypto";
 import __fly_ext_2 from "../../platform/file-system.js";
 import __fly_ext_3 from "path";
 import __fly_ext_4 from "stream/promises";
@@ -109,7 +110,6 @@ let __fly_exp_1;
     end: number;
   }
   const koaRouter = __fly_ext_0 as KoaRouterConstructor;
-  const crypto = __fly_ext_1;
   const fsExtra = __fly_ext_2;
   const path = __fly_ext_3;
   const streamPromises = __fly_ext_4;
@@ -281,7 +281,7 @@ let __fly_exp_1;
       status: status,
       message: (0, utils.sanitizeClientErrorPayload)(event, items),
       data: (0, utils.sanitizeClientErrorPayload)(event2, items),
-      time: Date.now(),
+      time: __fly_clock_0.now(),
       ...(code ? { code: code } : {}),
     };
   }
@@ -575,8 +575,8 @@ let __fly_exp_1;
               getGlobalConfiguration(),
               getUploadManager()
             );
-            writer2.stopToken = __fly_dep_21.asUploadStopToken((0, crypto.randomUUID)());
-            writer2.resumeToken = __fly_dep_21.asUploadResumeToken((0, crypto.randomUUID)());
+            writer2.stopToken = __fly_dep_21.asUploadStopToken(__fly_random_0.uuid());
+            writer2.resumeToken = __fly_dep_21.asUploadResumeToken(__fly_random_0.uuid());
             getUploadSessions().assertActive(uploadSession2);
             const id2 = getUploadManager().add(writer2);
             try {

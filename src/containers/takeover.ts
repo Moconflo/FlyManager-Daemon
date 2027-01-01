@@ -1,7 +1,9 @@
 /**
  * 接管已有容器启动实例（containers 模块）。
  */
-import type { InstanceBaseStatic, InstanceDockerTakeoverTarget } from "../types.js";
+import __fly_clock_0 from "../platform/clock.js";
+import type { InstanceBaseStatic } from "../types.js";
+import type { InstanceDockerTakeoverTarget } from "../shared/instance-targets.js";
 
 /** 接管容器 inspect 信息中本模块用到的字段。 */
 interface DockerContainerInfo {
@@ -42,7 +44,7 @@ let __fly_exp_0;
         return;
       }
       try {
-        await baseModule.assertInstanceStartupAllowed(ctx, Date.now());
+        await baseModule.assertInstanceStartupAllowed(ctx, __fly_clock_0.now());
         ctx.setLock(true);
         ctx.status(statusDefault().STATUS_STARTING);
         await this.createProcess(ctx);

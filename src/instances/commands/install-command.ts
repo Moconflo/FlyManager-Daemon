@@ -3,7 +3,8 @@ import __fly_ext_1 from "path";
 /**
  * 通用安装命令（instances 模块）。
  */
-import type { InstanceBaseStatic, InstanceLike } from "../../types.js";
+import type { InstanceAsyncTaskStopTarget, InstanceBaseStatic } from "../../types.js";
+import type { InstanceInstallTarget, InstanceQuickInstallTarget } from "../../shared/instance-targets.js";
 import type { FsExtraModule } from "../../module-shapes.js";
 
 import __fly_dep_0 from "../../shared/app-error.js";
@@ -35,7 +36,7 @@ export type QuickInstallTaskCtor = new (
   nickname: string,
   targetLink: string | undefined,
   setupInfo: unknown,
-  value: InstanceLike
+  value: InstanceQuickInstallTarget
 ) => QuickInstallTaskHandle;
 
 let __fly_exp_0;
@@ -63,20 +64,20 @@ let __fly_exp_1;
       super("GeneralInstallCommand");
     }
 
-    restoreStoppedState(value: InstanceLike): void {
+    restoreStoppedState(value: InstanceAsyncTaskStopTarget): void {
       value.asynchronousTask = undefined;
       value.setLock(false);
       value.status(statusDefault().STATUS_STOP);
     }
 
-    failInstall(value: InstanceLike, err: Error): never {
-      // InstanceLike.failure 声明为 never；通过 unknown 返回的包装保留“替身不抛错时也终止流程”的防御。
+    failInstall(value: InstanceInstallTarget, err: Error): never {
+      // InstanceInstallTarget.failure 声明为 never；通过 unknown 返回的包装保留“替身不抛错时也终止流程”的防御。
       const reportFailure: (failure: Error) => unknown = (failure) => value.failure(failure);
       reportFailure(err);
       throw err;
     }
 
-    ensureInstallSlot(value: InstanceLike): void {
+    ensureInstallSlot(value: InstanceInstallTarget): void {
       if (value.status() !== statusDefault().STATUS_STOP) {
         this.failInstall(value, new Error(i18n.$t("TXT_CODE_general_update.statusErr_notStop")));
       }
@@ -92,18 +93,18 @@ let __fly_exp_1;
       return value;
     }
 
-    async validateInstallSource(value: InstanceLike, params: InstallParams): Promise<void> {
+    async validateInstallSource(value: InstanceInstallTarget, params: InstallParams): Promise<void> {
       if (params.targetLink && !(await network.checkSafeUrl(params.targetLink))) {
         this.failInstall(value, new Error(i18n.$t("TXT_CODE_3fe1b194")));
       }
     }
 
-    markInstallRunning(value: InstanceLike): void {
+    markInstallRunning(value: InstanceInstallTarget): void {
       value.setLock(true);
       value.status(statusDefault().STATUS_BUSY);
     }
 
-    async assertInstallIsolation(value: InstanceLike): Promise<void> {
+    async assertInstallIsolation(value: InstanceInstallTarget): Promise<void> {
       if (value.instanceUuid === "global0001") {
         throw new AppError("INSTALL_COMMAND_ERROR", "Global instance installation is disabled");
       }
@@ -118,7 +119,7 @@ let __fly_exp_1;
       return normalize(first) === normalize(second);
     }
 
-    async prepareWorkspace(value: InstanceLike): Promise<void> {
+    async prepareWorkspace(value: InstanceInstallTarget): Promise<void> {
       value.println(i18n.$t("TXT_CODE_1704ea49"), i18n.$t("TXT_CODE_cbc235ad"));
       if (!value.hasCwdPath()) {
         throw new AppError("INSTALL_COMMAND_ERROR", "Instance workspace does not exist");
@@ -142,12 +143,12 @@ let __fly_exp_1;
       await this.assertInstallIsolation(value);
     }
 
-    openInstallTask(value: InstanceLike, params: InstallParams): QuickInstallTaskHandle {
+    openInstallTask(value: InstanceInstallTarget, params: InstallParams): QuickInstallTaskHandle {
       if (!QuickInstallTaskCtor) throw new AppError("INSTALL_COMMAND_ERROR", "Quick install task is not configured");
       return new QuickInstallTaskCtor(value.config.nickname, params.targetLink, params.setupInfo, value);
     }
 
-    async runInstallTask(value: InstanceLike, params: InstallParams): Promise<void> {
+    async runInstallTask(value: InstanceInstallTarget, params: InstallParams): Promise<void> {
       value.println(i18n.$t("TXT_CODE_1704ea49"), i18n.$t("TXT_CODE_906c5d6a"));
       const installTask = this.openInstallTask(value, params);
       this.installTask = installTask;
@@ -157,11 +158,11 @@ let __fly_exp_1;
       await installTask.wait();
     }
 
-    printInstallError(value: InstanceLike, err: unknown): void {
+    printInstallError(value: InstanceInstallTarget, err: unknown): void {
       value.println(i18n.$t("TXT_CODE_general_update.update"), i18n.$t("TXT_CODE_general_update.error", { err }));
     }
 
-    override async exec(value: InstanceLike, params: InstallParams): Promise<unknown> {
+    override async exec(value: InstanceInstallTarget, params: InstallParams): Promise<unknown> {
       this.ensureInstallSlot(value);
       const installParams = this.assertInstallParams(params);
       await this.validateInstallSource(value, installParams);
@@ -178,7 +179,7 @@ let __fly_exp_1;
       return undefined;
     }
 
-    override async stop(value: InstanceLike): Promise<void> {
+    override async stop(value: InstanceAsyncTaskStopTarget): Promise<void> {
       value.println(i18n.$t("TXT_CODE_general_update.update"), i18n.$t("TXT_CODE_general_update.killProcess"));
       this.restoreStoppedState(value);
       await this.installTask?.stop();

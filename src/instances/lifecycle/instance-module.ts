@@ -1,3 +1,4 @@
+import __fly_clock_0 from "../../platform/clock.js";
 import __fly_ext_0 from "os";
 /**
  * 实例默认配置（instances 模块）。
@@ -35,8 +36,8 @@ let __fly_exp_3;
     cwd = ".";
     ie = "utf-8";
     oe = "utf-8";
-    createDatetime = Date.now();
-    lastDatetime = Date.now();
+    createDatetime = __fly_clock_0.now();
+    lastDatetime = __fly_clock_0.now();
     type: string = TYPE_UNIVERSAL;
     tag: string[] = [];
     endTime = 0;

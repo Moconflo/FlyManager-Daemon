@@ -61,6 +61,8 @@ const ADAPTER_CONFINEMENT = {
   yaml: ["platform"],
   properties: ["platform"],
   pidusage: ["platform/process-usage"],
+  uuid: ["platform/random"],
+  child_process: ["platform/process"],
 };
 
 const FOUNDATION = new Set(
@@ -285,6 +287,13 @@ function checkSpecifiers(modules, edges, externals, deps) {
       if (target === COMPOSITION_ROOT) {
         fail(`${id} -> ${COMPOSITION_ROOT}: 组合根只能由运行时入口加载`);
       }
+    }
+  }
+
+  // 规则 3b：时间读取统一走 platform/clock 端口适配器，禁止业务模块直接调用 Date.now()。
+  for (const [id, { text }] of modules) {
+    if (id !== "platform/clock" && /\bDate\.now\s*\(/.test(text)) {
+      fail(`${id}: 禁止直接调用 Date.now()；请使用 platform/clock 端口适配器`);
     }
   }
 

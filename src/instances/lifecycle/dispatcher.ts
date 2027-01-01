@@ -1,7 +1,7 @@
 /**
  * 实例功能分发器（FunctionDispatcher）（instances 模块）。
  */
-import type { InstanceDispatchTarget } from "../../types.js";
+import type { InstanceDispatchTarget } from "../../shared/instance-targets.js";
 
 import __fly_dep_0 from "../../containers/cpu-max-stats.js";
 import __fly_dep_1 from "../commands/ctrl-is-exit.js";

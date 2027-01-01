@@ -1,9 +1,8 @@
-import __fly_ext_0 from "child_process";
+import __fly_process_0 from "../platform/process.js";
 import __fly_ext_1 from "util";
 /**
  * getLinuxSystemId / getRunAsUserParams（shared 模块）。
  */
-import type * as NodeChildProcessType from "node:child_process";
 import type * as NodeUtilType from "node:util";
 
 interface LinuxSystemId {
@@ -42,7 +41,7 @@ let __fly_exp_1;
   }
 
   const util = __fly_ext_1 as unknown as { promisify: typeof NodeUtilType.promisify };
-  const childProcess = __fly_ext_0 as unknown as { execFile: typeof NodeChildProcessType.execFile };
+  const childProcess = __fly_process_0;
   const promisify = util.promisify(childProcess.execFile);
 
   function execId(flag: string, user: string): Promise<{ stdout: string; stderr: string }> {

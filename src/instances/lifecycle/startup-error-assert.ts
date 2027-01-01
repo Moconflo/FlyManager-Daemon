@@ -1,7 +1,9 @@
 /**
  * 实例启动隔离与启动流程（instances 模块）。
  */
-import type { InstanceBaseStatic, InstanceLike, InstanceStartupPolicyTarget } from "../../types.js";
+import __fly_clock_0 from "../../platform/clock.js";
+import type { InstanceBaseStatic } from "../../types.js";
+import type { InstanceStartCommandTarget, InstanceStartupPolicyTarget } from "../../shared/instance-targets.js";
 
 class StartupError extends Error {
   constructor(message: unknown) {
@@ -30,7 +32,7 @@ let __fly_exp_2;
 
   async function assertInstanceStartupAllowed(
     value: InstanceStartupPolicyTarget,
-    now: number = Date.now()
+    now: number = __fly_clock_0.now()
   ): Promise<void> {
     if (value.config.polarisReviewHold) {
       throw new StartupError("Polaris plugin review is required before this instance can run");
@@ -76,11 +78,11 @@ let __fly_exp_2;
      * 基类默认实现：由子类以 override 方法覆盖。
      * 保留原“基类未提供 createProcess 时抛 TypeError”的运行时行为。
      */
-    async createProcess(_value: InstanceLike): Promise<void> {
+    async createProcess(_value: InstanceStartCommandTarget): Promise<void> {
       throw new TypeError("this.createProcess is not a function");
     }
 
-    override async exec(value: InstanceLike): Promise<void> {
+    override async exec(value: InstanceStartCommandTarget): Promise<void> {
       if (!this.canStart(value)) {
         return value.failure(new StartupError(i18n.$t("TXT_CODE_start.instanceNotDown")));
       }
@@ -101,22 +103,22 @@ let __fly_exp_2;
       }
     }
 
-    canStart(value: InstanceLike): boolean {
+    canStart(value: InstanceStartCommandTarget): boolean {
       return value.status() === statusDefault().STATUS_STOP;
     }
 
-    prepareStartupState(value: InstanceLike): void {
+    prepareStartupState(value: InstanceStartCommandTarget): void {
       value.setLock(true);
       value.status(statusDefault().STATUS_STARTING);
       value.startCount += 1;
-      value.startTimestamp = Date.now();
+      value.startTimestamp = __fly_clock_0.now();
     }
 
-    async assertStartIsAllowed(value: InstanceLike): Promise<void> {
+    async assertStartIsAllowed(value: InstanceStartCommandTarget): Promise<void> {
       await assertInstanceStartupAllowed(value, value.startTimestamp);
     }
 
-    abortStartup(value: InstanceLike, err: unknown): void {
+    abortStartup(value: InstanceStartCommandTarget, err: unknown): void {
       void value.execPreset("kill");
       value.releaseResources();
       value.status(statusDefault().STATUS_STOP);

@@ -1,7 +1,9 @@
 /**
  * 容器资源统计采样（CPU/内存/网络）（containers 模块）。
  */
-import type { InstanceRuntime, InstanceStatsTarget } from "../types.js";
+import __fly_clock_0 from "../platform/clock.js";
+import type { InstanceRuntime } from "../types.js";
+import type { InstanceStatsTarget } from "../shared/instance-targets.js";
 
 const MAX_DOCKER_STATS_SAMPLE_SERIES = 16;
 const DOCKER_STATS_INTERVAL_MS = 5000;
@@ -80,7 +82,7 @@ let __fly_exp_6;
     sample(
       key: string,
       counters: Record<string, number | undefined>,
-      timestamp: number = Date.now()
+      timestamp: number = __fly_clock_0.now()
     ): Record<string, number> {
       const rates: Record<string, number> = {};
       const previous = this.samples.get(key);
@@ -220,7 +222,12 @@ let __fly_exp_6;
         } catch {
           // best-effort: 统计采集失败不阻断
         }
-        const idleResult = idle.accumulateIdleMs(network.rxBytes, network.txBytes, this.zeroNetSince, Date.now());
+        const idleResult = idle.accumulateIdleMs(
+          network.rxBytes,
+          network.txBytes,
+          this.zeroNetSince,
+          __fly_clock_0.now()
+        );
         this.zeroNetSince = idleResult.zeroSince;
         ctx.info = { ...ctx.info, ...buildDockerStatsSnapshot(stats, network, idleResult.idleNetMs) };
       } catch {

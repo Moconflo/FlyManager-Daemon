@@ -1,10 +1,12 @@
+import assertNeverModule from "../shared/assert-never.js";
 import __fly_ext_0 from "node:net";
 import __fly_ext_1 from "node:tls";
 /**
  * 代理可用性探测（SOCKS5 / TCP 直连），由 proxy-service 调用；测试可注入替身。
  */
 import type { Socket } from "node:net";
-import type { ProxyValidationRequest, ProxyValidationResult } from "../types.js";
+import type { ProxyProtocol, ProxyValidationRequest } from "../types.js";
+import type { ProxyValidationResult } from "../shared/error-codes.js";
 
 import __fly_dep_0 from "../shared/app-error.js";
 
@@ -285,17 +287,26 @@ let __fly_exp_1;
       throw err;
     }
   }
+  const PROXY_PROTOCOLS: readonly ProxyProtocol[] = ["http", "https", "socks4", "socks5"];
+  function isProxyProtocol(value: string): value is ProxyProtocol {
+    return PROXY_PROTOCOLS.some((protocol) => protocol === value);
+  }
   async function testProxyServer(proxyConfig: ProxyValidationRequest): Promise<ProxyValidationResult> {
     try {
       const protocol = String(proxyConfig.protocol || "").toLowerCase();
-      if (protocol === "http") {
-        return await testHttpProxy(proxyConfig);
-      }
-      if (protocol === "https") {
-        return await testHttpsProxy(proxyConfig);
-      }
-      if (protocol === "socks4") {
-        return await testSocks4Proxy(proxyConfig);
+      if (isProxyProtocol(protocol)) {
+        switch (protocol) {
+          case "http":
+            return await testHttpProxy(proxyConfig);
+          case "https":
+            return await testHttpsProxy(proxyConfig);
+          case "socks4":
+            return await testSocks4Proxy(proxyConfig);
+          case "socks5":
+            break;
+          default:
+            return assertNeverModule.assertNever(protocol);
+        }
       }
       if (protocol === "socks5") {
         return await (async function (testRequest: ProxyValidationRequest): Promise<ProxyValidationResult> {

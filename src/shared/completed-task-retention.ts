@@ -1,3 +1,4 @@
+import __fly_clock_0 from "../platform/clock.js";
 import __fly_ext_0 from "events";
 /**
  * 异步任务与任务中心（shared 模块）。
@@ -158,7 +159,7 @@ let __fly_exp_4;
         }
       }
     }
-    static pruneCompletedTasks(now: number = Date.now()): void {
+    static pruneCompletedTasks(now: number = __fly_clock_0.now()): void {
       for (let index = TaskCenter.tasks.length - 1; index >= 0; index -= 1) {
         const task = TaskCenter.tasks[index]!;
         if (isRunning(task)) {
@@ -181,7 +182,7 @@ let __fly_exp_4;
     }
     static markCompleted(task: AsyncTask): void {
       if (!TaskCenter.completedAt.has(task)) {
-        TaskCenter.completedAt.set(task, Date.now());
+        TaskCenter.completedAt.set(task, __fly_clock_0.now());
       }
       TaskCenter.pruneCompletedTasks();
     }

@@ -1,7 +1,9 @@
 /**
  * 通用重启命令（instances 模块）。
  */
-import type { InstanceBaseStatic, InstanceRestartTarget } from "../../types.js";
+import __fly_clock_0 from "../../platform/clock.js";
+import type { InstanceBaseStatic } from "../../types.js";
+import type { InstanceRestartTarget } from "../../shared/instance-targets.js";
 
 import __fly_dep_0 from "../../shared/app-error.js";
 import __fly_dep_1 from "../../platform/i18next-translate.js";
@@ -69,7 +71,7 @@ let __fly_exp_3;
     }
 
     waitForStopAndStart(value: InstanceRestartTarget, startCount: number): void {
-      const deadline = Date.now() + RESTART_WAIT_TIMEOUT_MS;
+      const deadline = __fly_clock_0.now() + RESTART_WAIT_TIMEOUT_MS;
       const fail = (err: unknown): void => {
         const error = err instanceof Error ? err : new Error(String(err));
         value.setLock(false);
@@ -88,7 +90,7 @@ let __fly_exp_3;
       const attempt = async (): Promise<void> => {
         try {
           if (!assertRestartable(value, startCount)) {
-            if (Date.now() >= deadline) {
+            if (__fly_clock_0.now() >= deadline) {
               throw new AppError(
                 "RESTART_POLL_INTERVAL_ERROR",
                 "Restart timed out while waiting for the instance to stop"
@@ -103,7 +105,7 @@ let __fly_exp_3;
             timer.unref?.();
           });
           if (!assertRestartable(value, startCount)) {
-            if (Date.now() >= deadline) {
+            if (__fly_clock_0.now() >= deadline) {
               throw new AppError(
                 "RESTART_POLL_INTERVAL_ERROR",
                 "Restart timed out while waiting for the instance to stop"

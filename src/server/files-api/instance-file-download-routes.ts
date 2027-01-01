@@ -5,7 +5,9 @@
  * 任务通行证、票据监视器、下载会话、文件管理器、错误回调等依赖，保持原有路由路径、
  * 注册顺序、错误码与响应行为不变。
  */
-import type { AppErrorCode, InstanceDownloadTarget } from "../../types.js";
+import * as zod from "zod";
+import type { AppErrorCode } from "../../shared/error-codes.js";
+import type { InstanceDownloadTarget } from "../../shared/instance-targets.js";
 import type maxActiveMissionsModule from "../../security/max-active-missions.js";
 import type downloadTicketMonitorModule from "../../files/download/download-ticket-monitor.js";
 import type downloadSessionManagerModule from "../../files/download/download-session-manager.js";
@@ -84,23 +86,30 @@ interface DownloadRoutesDeps {
 
 let __fly_exp_0;
 {
-  const asRecord = __fly_dep_0.asRecord;
   const asString = __fly_dep_0.asString;
-  /** 任务登记参数来自客户端；读取前校验必需字段并按真实实现类型收窄。 */
+  const downloadMissionParameterSchema = zod.z
+    .object({
+      instanceUuid: zod.z.string().min(1),
+      fileName: zod.z.string().min(1),
+      accessGrantUuid: zod.z.unknown().optional(),
+      accessLeaseExpiresAt: zod.z.unknown().optional(),
+      allowBackupReadonlyAfterInstanceEnd: zod.z.unknown().optional(),
+    })
+    .passthrough();
+  /** 任务登记参数来自客户端；zod 校验必需字段后再按真实实现类型收窄。 */
   function readDownloadMission(
     mission: DownloadMissionRecord,
     AppError: DownloadRoutesDeps["AppError"]
   ): DownloadMission {
-    const parameter = asRecord(mission.parameter);
-    const instanceUuid = asString(parameter.instanceUuid);
-    const fileName = asString(parameter.fileName);
-    if (!instanceUuid || !fileName) {
+    const parsed = downloadMissionParameterSchema.safeParse(mission.parameter);
+    if (!parsed.success) {
       throw new AppError("FILE_TASK_NOT_FOUND", "Access denied: No task found");
     }
+    const parameter = parsed.data;
     return {
       parameter: {
-        instanceUuid,
-        fileName,
+        instanceUuid: parameter.instanceUuid,
+        fileName: parameter.fileName,
         accessGrantUuid: asString(parameter.accessGrantUuid),
         accessLeaseExpiresAt: parameter.accessLeaseExpiresAt,
         allowBackupReadonlyAfterInstanceEnd: parameter.allowBackupReadonlyAfterInstanceEnd,

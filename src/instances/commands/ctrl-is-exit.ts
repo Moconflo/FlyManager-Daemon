@@ -2,7 +2,7 @@ import __fly_ext_0 from "iconv-lite";
 /**
  * 发送命令（含 ^C 退出处理）（instances 模块）。
  */
-import type { InstanceProcessCommandTarget } from "../../types.js";
+import type { InstanceProcessCommandTarget } from "../../shared/instance-targets.js";
 
 const CTRL_C = "\u0003";
 

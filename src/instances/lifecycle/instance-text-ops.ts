@@ -4,6 +4,7 @@
  * 通过上下文注入实例状态读取、随机 UUID、SteamCMD 路径与全局配置读取方法，
  * 保持原占位符替换顺序、关键字匹配/冷却逻辑与错误行为不变。
  */
+import __fly_clock_0 from "../../platform/clock.js";
 import type { InstanceConfig, TerminalKeywordTrigger } from "../../types.js";
 
 interface InstanceTextOpsContext {
@@ -129,7 +130,7 @@ let __fly_exp_0;
       const stripped = (function (value) {
         return value.replace(/\x1b\[[0-?]*[ -/]*[@-~]/g, "");
       })(text);
-      const timestamp = Date.now();
+      const timestamp = __fly_clock_0.now();
       const outputs: string[] = [];
       const keywordTriggerLastHit = this.ctx.getKeywordTriggerLastHit();
       items.forEach((item: TerminalKeywordTrigger, index) => {

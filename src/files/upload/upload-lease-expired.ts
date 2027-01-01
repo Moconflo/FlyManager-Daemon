@@ -1,3 +1,4 @@
+import __fly_clock_0 from "../../platform/clock.js";
 import __fly_ext_0 from "crypto";
 import __fly_ext_1 from "../../platform/file-system.js";
 import __fly_ext_2 from "path";
@@ -62,7 +63,7 @@ let __fly_exp_2;
   const file = __fly_dep_5;
   const file2 = __fly_dep_6;
 
-  function normalizeLease(value: unknown, now: number = Date.now()): number {
+  function normalizeLease(value: unknown, now: number = __fly_clock_0.now()): number {
     const expiry = Number(value);
     if (!Number.isSafeInteger(expiry) || expiry <= 0) {
       throw new AppError("UPLOAD_INVALID_LEASE", "Access denied: Invalid upload mission lease");
@@ -98,7 +99,7 @@ let __fly_exp_2;
     uploadManager: UploadManagerInstance;
     leaseExpiryCleanup: Promise<void> | null = null;
     received: Array<{ start: number; end: number }> = [];
-    lastUpdate = Date.now();
+    lastUpdate = __fly_clock_0.now();
     missionCapabilityHash: Buffer;
     leaseExpiresAtValue: number;
     id: string | undefined;
@@ -147,11 +148,11 @@ let __fly_exp_2;
       return this.leaseExpiresAtValue;
     }
 
-    isLeaseActive(now: number = Date.now()): boolean {
+    isLeaseActive(now: number = __fly_clock_0.now()): boolean {
       return !this.accessGrantRevoked && now < this.leaseExpiresAtValue;
     }
 
-    async assertActiveLease(now: number = Date.now()): Promise<void> {
+    async assertActiveLease(now: number = __fly_clock_0.now()): Promise<void> {
       if (!this.isLeaseActive(now)) {
         this.leaseExpiryCleanup ||= this.stop().catch((err: unknown) => {
           log.default.warn(
@@ -167,7 +168,7 @@ let __fly_exp_2;
     }
 
     async renewLease(value: unknown): Promise<void> {
-      const now = Date.now();
+      const now = __fly_clock_0.now();
       await this.assertActiveLease(now);
       this.leaseExpiresAtValue = normalizeLease(value, now);
     }
@@ -239,7 +240,7 @@ let __fly_exp_2;
       await this.assertActiveLease();
       file.assertValidUploadChunk(this.size, offset, chunk.length);
       file2.assertUploadRangeCapacity(this.received, offset, offset + chunk.length);
-      this.lastUpdate = Date.now();
+      this.lastUpdate = __fly_clock_0.now();
       if (this.handle === null) throw new AppError("UPLOAD_NOT_OPENED", "File is not opened");
       await this.assertActiveLease();
       await this.handle.write(chunk, 0, chunk.length, offset);
@@ -317,7 +318,7 @@ let __fly_exp_2;
       await this.assertActiveLease();
       const range = file.assertValidUploadChunk(this.size, offset, length);
       file2.assertUploadRangeCapacity(this.received, range.offset, range.offset + range.length);
-      this.lastUpdate = Date.now();
+      this.lastUpdate = __fly_clock_0.now();
       if (this.handle === null) throw new AppError("UPLOAD_NOT_OPENED", "File is not opened");
       const buffer = Buffer.alloc(Math.min(65536, range.length));
       let readTotal = 0;

@@ -4,7 +4,8 @@ import __fly_ext_1 from "os";
 /**
  * 文件管理器获取（实例/可写/Windows 磁盘）（files 模块）。
  */
-import type { FileOwner, InstanceFileTarget } from "../../types.js";
+import type { FileOwner } from "../../types.js";
+import type { InstanceFileTarget } from "../../shared/instance-targets.js";
 import type { GlobalConfigurationInstance } from "../../platform/global-config.js";
 
 /** file-manager 的实际构造器/实例类型（不再维护最小面）。 */

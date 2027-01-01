@@ -1,7 +1,8 @@
 /**
  * 强制结束实例（KillCommand）（instances 模块）。
  */
-import type { InstanceLike } from "../../types.js";
+import __fly_clock_0 from "../../platform/clock.js";
+import type { InstanceKillTarget } from "../../shared/instance-targets.js";
 
 import __fly_dep_0 from "../../shared/sleep-format-time.js";
 import __fly_dep_1 from "../lifecycle/instance-status.js";
@@ -15,7 +16,7 @@ let __fly_exp_0;
   const BaseCommand = __fly_dep_2.default;
   const docker = __fly_dep_3;
 
-  async function killDockerIfNeeded(value: InstanceLike): Promise<void> {
+  async function killDockerIfNeeded(value: InstanceKillTarget): Promise<void> {
     if (value.config.processType === "docker") {
       await docker.killDockerContainersForInstance(value);
     }
@@ -26,9 +27,9 @@ let __fly_exp_0;
       super("KillCommand");
     }
 
-    override async exec(value: InstanceLike): Promise<void> {
+    override async exec(value: InstanceKillTarget): Promise<void> {
       if (value.status() !== STATUS.STATUS_STOP) {
-        const remaining = value.startTimestamp + 6000 - Date.now();
+        const remaining = value.startTimestamp + 6000 - __fly_clock_0.now();
         if (value.startTimestamp && remaining > 0) {
           await sleepModule.sleep(remaining);
         }

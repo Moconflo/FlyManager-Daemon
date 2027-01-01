@@ -1,4 +1,4 @@
-import * as __fly_ext_0 from "uuid";
+import __fly_random_0 from "./random.js";
 import * as __fly_ext_1 from "zod";
 /**
  * 全局配置默认值/归一化/持久化（platform 模块）。
@@ -120,8 +120,6 @@ let __fly_exp_15;
   const asUnknownArray = __fly_dep_0.asUnknownArray;
   const asRecord = __fly_dep_0.asRecord;
   const cloneJson = __fly_dep_0.cloneJson;
-
-  const uuid = __fly_ext_0 as unknown as { v4(): string };
   interface ZodSchemaLike {
     safeParse(input: unknown): { success: boolean; data?: Record<string, unknown> };
   }
@@ -170,8 +168,8 @@ let __fly_exp_15;
   __fly_exp_11 = MAX_RESTARTS_PER_WINDOW;
 
   function generateKey(): string {
-    const raw = "" + uuid.v4().replace(/-/gim, "");
-    return raw.slice(0, raw.length / 2 - 1) + "" + uuid.v4().replace(/-/gim, "");
+    const raw = "" + __fly_random_0.uuid().replace(/-/gim, "");
+    return raw.slice(0, raw.length / 2 - 1) + "" + __fly_random_0.uuid().replace(/-/gim, "");
   }
 
   function isConfigLike(value: unknown): value is Config {

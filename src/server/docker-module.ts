@@ -1,6 +1,6 @@
+import __fly_random_0 from "../platform/random.js";
 import __fly_ext_0 from "../platform/file-system.js";
 import __fly_ext_1 from "path";
-import * as __fly_ext_2 from "uuid";
 /**
  * 环境（镜像/容器/网络）路由（containers 模块）。
  */
@@ -70,7 +70,6 @@ let __fly_exp_0;
 
     const fsExtra = __fly_ext_0 as unknown as FsExtraLike;
     const path = __fly_ext_1;
-    const uuid = __fly_ext_2 as unknown as { v4(): string };
     const logModule = __fly_dep_5;
     const log = logModule;
     const logSanitize = __fly_dep_6;
@@ -118,7 +117,7 @@ let __fly_exp_0;
         const name = ack.name;
         const tag = ack.tag;
         const workspace = (() => {
-          const id = uuid.v4();
+          const id = __fly_random_0.uuid();
           const tmpRoot = path.normalize(path.join(process.cwd(), "tmp"));
           const dir = path.normalize(path.join(tmpRoot, id));
           fsExtra.mkdirSync(tmpRoot, { recursive: true, mode: 448 });

@@ -1,14 +1,14 @@
 import __fly_clock_0 from "../platform/clock.js";
 import type { HttpClientPort } from "../types.js";
 import type { InstanceConfig } from "../types.js";
-import type { ProxyId } from "../shared/brand-types.js";
+import type { ProxyId } from "@flymanager/contracts/brand-types";
 import type { ProxyRecord } from "../types.js";
 import type { ProxyRecordStatus } from "../types.js";
 import type { ProxyServiceStats } from "../types.js";
 import type { ProxySourceType } from "../types.js";
 import type { ProxyTaskRecord } from "../types.js";
 import type { ProxyValidationRequest } from "../types.js";
-import type { ProxyValidationResult } from "../shared/error-codes.js";
+import type { ProxyValidationResult } from "@flymanager/contracts/error-codes";
 
 /** 对外状态里的记录快照（面板展示用，字段与内部记录不同）。 */
 interface ProxyStatusRecord {

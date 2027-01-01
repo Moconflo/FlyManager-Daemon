@@ -9,8 +9,8 @@ import { createRequire } from "node:module";
 import axiosModule from "axios";
 import * as path from "node:path";
 import type { ProxyRecord, ProxyServiceConfig, ProxyServiceStats, ProxySourceType, ProxyTaskRecord } from "../types.js";
-import type { ProxyId } from "../shared/brand-types.js";
-import type { ProxyValidationResult } from "../shared/error-codes.js";
+import type { ProxyId } from "@flymanager/contracts/brand-types";
+import type { ProxyValidationResult } from "@flymanager/contracts/error-codes";
 
 const requireCjs = createRequire(path.join(process.cwd(), "package.json"));
 const runtime = requireCjs("./dist/ts/runtime.js") as {

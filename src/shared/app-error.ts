@@ -5,8 +5,8 @@
  * （不改变既有客户端错误消息与 `Error` 字符串形态）。`name` 保持 "Error"，`toString()`
  * 与普通 Error 一致，调用方按 `code` 区分错误类别。
  */
-import type { AppErrorCode } from "./error-codes.js";
-import type { ErrorCode } from "./error-codes.js";
+import type { AppErrorCode } from "@flymanager/contracts/error-codes";
+import type { ErrorCode } from "@flymanager/contracts/error-codes";
 
 import __fly_dep_0 from "./runtime-metrics.js";
 let __fly_exp_0;

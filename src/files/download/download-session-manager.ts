@@ -1,5 +1,5 @@
 import __fly_random_0 from "../../platform/random.js";
-import type { AccessGrantUuid, SessionId } from "../../shared/brand-types.js";
+import type { AccessGrantUuid, SessionId } from "@flymanager/contracts/brand-types";
 /**
  * 下载会话管理（授权/取消/撤销）（files 模块）。
  */

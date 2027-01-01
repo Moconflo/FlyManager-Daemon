@@ -1,7 +1,7 @@
 /**
  * 代理记录 ID 品牌构造器：把外部/持久化的字符串收窄为 ProxyId。
  */
-import type { ProxyId } from "../shared/brand-types.js";
+import type { ProxyId } from "@flymanager/contracts/brand-types";
 
 let __fly_exp_0;
 {

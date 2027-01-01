@@ -1,7 +1,7 @@
 /**
  * 授权码 UUID 品牌构造器：把归一化后的授权码字符串收窄为 AccessGrantUuid。
  */
-import type { AccessGrantUuid } from "./brand-types.js";
+import type { AccessGrantUuid } from "@flymanager/contracts/brand-types";
 
 let __fly_exp_0;
 {

@@ -7,14 +7,14 @@ import * as __fly_ext_0 from "zod";
  * config / axios / log / utils / AppError 与池容量常量，保持原错误码、归一化字段与校验
  * 顺序不变。服务类保留公开方法并委托到本模块。
  */
-import type { AppErrorCode } from "../shared/error-codes.js";
+import type { AppErrorCode } from "@flymanager/contracts/error-codes";
 import type { LoggerLike } from "../types.js";
 import type { ProxyRecord } from "../types.js";
 import type { ProxyServiceConfig } from "../types.js";
 import type { ProxySourceType } from "../types.js";
 import type { ProxyTaskRecord } from "../types.js";
 import type { ProxyValidationRequest } from "../types.js";
-import type { ProxyValidationResult } from "../shared/error-codes.js";
+import type { ProxyValidationResult } from "@flymanager/contracts/error-codes";
 
 /** 代理提供商 `/query` 返回的单个代理项。 */
 interface ProxyProviderIp {

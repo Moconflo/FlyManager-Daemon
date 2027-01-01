@@ -15,7 +15,7 @@ import type {
 import type { I18nextModule } from "../../module-shapes.js";
 import type { GlobalConfigurationInstance } from "../../platform/global-config.js";
 import type { HttpClientPort, RconClientFactoryPort } from "../../types.js";
-import type { InstanceUuid } from "../../shared/brand-types.js";
+import type { InstanceUuid } from "@flymanager/contracts/brand-types";
 
 /** 简单 options 参数（静默等）。 */
 export interface SilentOptions {

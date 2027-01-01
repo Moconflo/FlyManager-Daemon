@@ -21,6 +21,7 @@ const path = require("node:path");
 const ROOT_ARG = process.argv.find((arg) => arg.startsWith("--root="));
 const ROOT = ROOT_ARG ? path.resolve(ROOT_ARG.slice("--root=".length)) : path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist", "ts");
+const CONTRACTS_DIST = path.join(ROOT, "packages", "contracts", "dist");
 const BASELINE_FILE = path.join(ROOT, "architecture", "public-api.baseline.json");
 const UPDATE = process.argv.includes("--update");
 
@@ -81,22 +82,39 @@ for (const [key, target] of [
     }
   }
 }
-const declarations = walkDeclarations(DIST)
-  .map((file) => {
-    const rel = path.relative(DIST, file).replace(/\\/g, "/");
-    // 忽略构建目录里已删除模块残留的旧 .d.ts：只对仍有对应源文件的声明做契约快照。
-    const base = rel.replace(/\.d\.ts$/, "");
-    if (
-      !fs.existsSync(path.join(ROOT, "src", base + ".ts")) &&
-      !fs.existsSync(path.join(ROOT, "src", base + ".d.ts"))
-    ) {
-      return null;
-    }
-    const text = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
-    return [rel, sha256(text)];
-  })
-  .filter(Boolean)
-  .sort(([a], [b]) => a.localeCompare(b));
+function daemonDeclarations() {
+  return walkDeclarations(DIST)
+    .map((file) => {
+      const rel = path.relative(DIST, file).replace(/\\/g, "/");
+      // 忽略构建目录里已删除模块残留的旧 .d.ts：只对仍有对应源文件的声明做契约快照。
+      const base = rel.replace(/\.d\.ts$/, "");
+      if (
+        !fs.existsSync(path.join(ROOT, "src", base + ".ts")) &&
+        !fs.existsSync(path.join(ROOT, "src", base + ".d.ts"))
+      ) {
+        return null;
+      }
+      const text = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+      return [rel, sha256(text)];
+    })
+    .filter(Boolean);
+}
+
+function contractsDeclarations() {
+  return walkDeclarations(CONTRACTS_DIST)
+    .map((file) => {
+      const rel = path.relative(CONTRACTS_DIST, file).replace(/\\/g, "/");
+      const base = rel.replace(/\.d\.ts$/, "");
+      if (!fs.existsSync(path.join(ROOT, "packages", "contracts", "src", base + ".ts"))) {
+        return null;
+      }
+      const text = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+      return ["contracts/" + rel, sha256(text)];
+    })
+    .filter(Boolean);
+}
+
+const declarations = [...daemonDeclarations(), ...contractsDeclarations()].sort(([a], [b]) => a.localeCompare(b));
 
 if (declarations.length === 0) {
   console.error("[api] FAIL: dist/ts 下没有 .d.ts；请先运行 npm run build:ts");

@@ -253,7 +253,8 @@ function parseGraph(modules, deps) {
     visit(sf);
 
     for (const spec of ext) {
-      if (!isBuiltin(spec) && !deps.has(spec)) {
+      const declared = deps.has(spec) || [...deps.keys()].some((dep) => spec === dep || spec.startsWith(dep + "/"));
+      if (!isBuiltin(spec) && !declared) {
         fail(`${id}: 引用了未声明的外部依赖 -> "${spec}"（请加入 package.json dependencies）`);
       }
     }
@@ -321,9 +322,9 @@ function checkSpecifiers(modules, edges, externals, deps) {
   const typesText = fs.readFileSync(path.join(SRC, "types.ts"), "utf8");
   for (const match of typesText.matchAll(/^import[\s\S]*?from\s+"([^"]+)"/gm)) {
     // 共享类型只允许依赖 node:* 类型或纯类型品牌模块；第三方 SDK 类型不得进入公共契约。
-    if (!match[1].startsWith("node:") && match[1] !== "./shared/brand-types.js") {
+    if (!match[1].startsWith("node:") && match[1] !== "@flymanager/contracts/brand-types") {
       fail(
-        `src/types.ts: 共享类型只允许依赖 node:* 类型或 brand-types 品牌模块（发现 "${match[1]}"）；第三方 SDK 类型不得进入公共契约`
+        `src/types.ts: 共享类型只允许依赖 node:* 类型或 @flymanager/contracts/brand-types（发现 "${match[1]}"）；第三方 SDK 类型不得进入公共契约`
       );
     }
   }
@@ -336,7 +337,13 @@ function checkSpecifiers(modules, edges, externals, deps) {
     const text = fs.readFileSync(file, "utf8");
     for (const match of text.matchAll(typeImportRe)) {
       const from = match[1];
-      if (from.startsWith("node:") || from.startsWith(".")) continue;
+      if (
+        from.startsWith("node:") ||
+        from.startsWith(".") ||
+        from === "@flymanager/contracts" ||
+        from.startsWith("@flymanager/contracts/")
+      )
+        continue;
       const moduleId = rel.replace(/^src\//, "").replace(/\.ts$/, "");
       const category = moduleId.split("/")[0];
       const allowed = ADAPTER_CONFINEMENT[from];

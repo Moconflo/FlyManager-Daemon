@@ -6,7 +6,7 @@
  * 注册顺序、错误码与响应行为不变。
  */
 import * as zod from "zod";
-import type { AppErrorCode } from "../../shared/error-codes.js";
+import type { AppErrorCode } from "@flymanager/contracts/error-codes";
 import type { InstanceDownloadTarget } from "../../shared/instance-targets.js";
 import type maxActiveMissionsModule from "../../security/max-active-missions.js";
 import type downloadTicketMonitorModule from "../../files/download/download-ticket-monitor.js";

@@ -19,7 +19,7 @@ import type {
   ProxyId,
   UploadResumeToken,
   UploadStopToken,
-} from "./shared/brand-types.js";
+} from "@flymanager/contracts/brand-types";
 
 /**
  * daemon TS 工程的共享类型。

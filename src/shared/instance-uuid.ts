@@ -1,7 +1,7 @@
 /**
  * 实例 UUID 品牌构造器：把外部/生成的字符串收窄为 InstanceUuid。
  */
-import type { InstanceUuid } from "./brand-types.js";
+import type { InstanceUuid } from "@flymanager/contracts/brand-types";
 
 let __fly_exp_0;
 {

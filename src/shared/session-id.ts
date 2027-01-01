@@ -1,7 +1,7 @@
 /**
  * 上传/下载会话 ID 品牌构造器：把生成的会话 ID 收窄为 SessionId。
  */
-import type { SessionId } from "./brand-types.js";
+import type { SessionId } from "@flymanager/contracts/brand-types";
 
 let __fly_exp_0;
 {

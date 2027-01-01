@@ -6,7 +6,7 @@ import __fly_ext_1 from "node:tls";
  */
 import type { Socket } from "node:net";
 import type { ProxyProtocol, ProxyValidationRequest } from "../types.js";
-import type { ProxyValidationResult } from "../shared/error-codes.js";
+import type { ProxyValidationResult } from "@flymanager/contracts/error-codes";
 
 import __fly_dep_0 from "../shared/app-error.js";
 

@@ -3,9 +3,9 @@ import __fly_ext_0 from "events";
 import __fly_ext_1 from "../../platform/file-system.js";
 import __fly_ext_2 from "os";
 import __fly_ext_3 from "path";
-import type { InstanceConfig, InstanceLike } from "../../types.js";
+import type { InstanceConfig, InstanceLike } from "@flymanager/contracts/types";
 import type { GlobalConfigurationInstance } from "../../platform/global-config.js";
-import type { HttpClientPort, RconClientFactoryPort } from "../../types.js";
+import type { HttpClientPort, RconClientFactoryPort } from "@flymanager/contracts/types";
 import type { FsExtraModule } from "../../module-shapes.js";
 
 function isRecord(value: unknown): value is Record<string, unknown> {

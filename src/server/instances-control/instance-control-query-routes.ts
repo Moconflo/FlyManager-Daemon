@@ -4,8 +4,13 @@
  * 从 `server/instances-control/instance-control-routes` 抽出的 6 个查询事件处理器；通过 deps 显式获取
  * 路由依赖，保持原有注册方式、消息与过滤/分页行为不变。
  */
-import type { InstanceConfig, InstanceImageUpdateResult, InstanceInfo, ProcessUsagePort } from "../../types.js";
-import type { InstanceQueryTarget } from "../../shared/instance-targets.js";
+import type {
+  InstanceConfig,
+  InstanceImageUpdateResult,
+  InstanceInfo,
+  ProcessUsagePort,
+} from "@flymanager/contracts/types";
+import type { InstanceQueryTarget } from "@flymanager/contracts/instance-targets";
 
 interface QueryRouteAck {
   instanceUuid: string;

@@ -319,12 +319,18 @@ function checkSpecifiers(modules, edges, externals, deps) {
       fail(`${id}: 业务模块只允许默认导出；仅允许 type-only 导出（发现 export ${match[1]}）`);
     }
   }
-  const typesText = fs.readFileSync(path.join(SRC, "types.ts"), "utf8");
+  const contractsTypes = path.join(ROOT, "packages", "contracts", "src", "types.ts");
+  const typesPath = fs.existsSync(contractsTypes) ? contractsTypes : path.join(SRC, "types.ts");
+  const typesText = fs.readFileSync(typesPath, "utf8");
   for (const match of typesText.matchAll(/^import[\s\S]*?from\s+"([^"]+)"/gm)) {
     // 共享类型只允许依赖 node:* 类型或纯类型品牌模块；第三方 SDK 类型不得进入公共契约。
-    if (!match[1].startsWith("node:") && match[1] !== "@flymanager/contracts/brand-types") {
+    if (
+      !match[1].startsWith("node:") &&
+      match[1] !== "./brand-types.js" &&
+      match[1] !== "@flymanager/contracts/brand-types"
+    ) {
       fail(
-        `src/types.ts: 共享类型只允许依赖 node:* 类型或 @flymanager/contracts/brand-types（发现 "${match[1]}"）；第三方 SDK 类型不得进入公共契约`
+        `types.ts: 共享类型只允许依赖 node:* 类型或 brand-types（发现 "${match[1]}"）；第三方 SDK 类型不得进入公共契约`
       );
     }
   }

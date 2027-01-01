@@ -12,6 +12,14 @@
     "./error-codes": {
       "types": "./dist/error-codes.d.ts",
       "default": "./dist/error-codes.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "default": "./dist/types.js"
+    },
+    "./instance-targets": {
+      "types": "./dist/instance-targets.d.ts",
+      "default": "./dist/instance-targets.js"
     }
   },
   "scripts": {

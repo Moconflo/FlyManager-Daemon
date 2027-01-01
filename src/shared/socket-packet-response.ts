@@ -1,7 +1,7 @@
 /**
  * socket 协议包/响应/广播（shared 模块）。
  */
-import type { SocketLike, SocketSession } from "../types.js";
+import type { SocketLike, SocketSession } from "@flymanager/contracts/types";
 import type { GlobalConfigurationInstance } from "../platform/global-config.js";
 
 class Packet {

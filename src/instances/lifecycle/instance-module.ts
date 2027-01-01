@@ -12,7 +12,7 @@ import type {
   ProxyConfig,
   TerminalOption,
   InstanceProcessType,
-} from "../../types.js";
+} from "@flymanager/contracts/types";
 
 let __fly_exp_0;
 let __fly_exp_1;

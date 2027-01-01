@@ -2,7 +2,7 @@ import __fly_ext_0 from "node:crypto";
 /**
  * daemon socket 鉴权中间件与 auth 路由（security 模块）。
  */
-import type { SocketAck, SocketSession } from "../types.js";
+import type { SocketAck, SocketSession } from "@flymanager/contracts/types";
 
 type AuthMiddleware = (event: string, session: SocketSession, data: unknown, next: () => Promise<void>) => unknown;
 

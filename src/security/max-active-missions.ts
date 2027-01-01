@@ -2,7 +2,7 @@
  * 任务通行证与登录会话（security 模块）。
  */
 import __fly_clock_0 from "../platform/clock.js";
-import type { SocketSession } from "../types.js";
+import type { SocketSession } from "@flymanager/contracts/types";
 import type MaxStreamLeaseModule from "./max-stream-lease.js";
 
 /** 流租约会话的真实实现类型（`security/max-stream-lease` 的 `StreamLeaseSession`）。 */

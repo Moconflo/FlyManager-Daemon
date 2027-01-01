@@ -2,8 +2,8 @@
  * 通用重启命令（instances 模块）。
  */
 import __fly_clock_0 from "../../platform/clock.js";
-import type { InstanceBaseStatic } from "../../types.js";
-import type { InstanceRestartTarget } from "../../shared/instance-targets.js";
+import type { InstanceBaseStatic } from "@flymanager/contracts/types";
+import type { InstanceRestartTarget } from "@flymanager/contracts/instance-targets";
 
 import __fly_dep_0 from "../../shared/app-error.js";
 import __fly_dep_1 from "../../platform/i18next-translate.js";

@@ -21,7 +21,7 @@ interface FsExtraLike {
 }
 
 import type { GlobalConfigurationInstance } from "../platform/global-config.js";
-import type { HttpClientPort, HttpClientStreamResponse } from "../types.js";
+import type { HttpClientPort, HttpClientStreamResponse } from "@flymanager/contracts/types";
 import __fly_dep_0 from "../shared/app-error.js";
 import __fly_dep_2 from "../platform/pty-path-frpc.js";
 import __fly_dep_3 from "../platform/log4js-max-log.js";

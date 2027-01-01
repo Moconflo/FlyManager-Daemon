@@ -1,7 +1,7 @@
 /**
  * 停止命令（含强杀兜底）（instances 模块）。
  */
-import type { InstanceBaseStatic } from "../../types.js";
+import type { InstanceBaseStatic } from "@flymanager/contracts/types";
 
 /** 停止命令看到的实例对象。 */
 interface StopContext {

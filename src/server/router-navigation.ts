@@ -3,7 +3,7 @@ import * as __fly_ext_1 from "zod";
 /**
  * 路由 EventEmitter 与中间件装配（server 模块）。
  */
-import type { RouterMiddleware, SocketAck, SocketEmitter, SocketSession } from "../types.js";
+import type { RouterMiddleware, SocketAck, SocketEmitter, SocketSession } from "@flymanager/contracts/types";
 import type * as NodeEventsType from "node:events";
 
 import __fly_dep_0 from "../platform/i18next-translate.js";
@@ -34,7 +34,7 @@ import type { GlobalConfigurationInstance } from "../platform/global-config.js";
 import type { DockerProxyServiceInstance } from "../proxies/docker-proxy-service.js";
 import type { UploadManagerInstance } from "../files/upload/upload-manager.js";
 import type { PublicDownloadServiceInstance } from "../files/download/max-concurrent-public.js";
-import type { ProcessUsagePort } from "../types.js";
+import type { ProcessUsagePort } from "@flymanager/contracts/types";
 
 /**
  * 导航运行时装配所需的服务：直接使用各真实实现类的实例类型，

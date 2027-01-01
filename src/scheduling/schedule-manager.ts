@@ -2,8 +2,8 @@ import __fly_ext_0 from "node-schedule";
 /**
  * 定时任务中心（注册/调度/动作序列）（scheduling 模块）。
  */
-import type { InstanceBaseStatic, LoggerLike } from "../types.js";
-import type { InstanceScheduleTarget } from "../shared/instance-targets.js";
+import type { InstanceBaseStatic, LoggerLike } from "@flymanager/contracts/types";
+import type { InstanceScheduleTarget } from "@flymanager/contracts/instance-targets";
 
 /** node-schedule 在本模块用到的面（只用到 scheduleJob）。 */
 interface NodeScheduleModule {

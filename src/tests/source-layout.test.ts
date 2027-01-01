@@ -29,7 +29,7 @@ describe("源码目录结构", () => {
     expect(jsFiles).toHaveLength(0);
   });
 
-  it("9 个业务模块目录共 173 个模块，目录与文件名均为语义化 kebab-case", () => {
+  it("9 个业务模块目录共 172 个模块，目录与文件名均为语义化 kebab-case", () => {
     let count = 0;
     const walk = (dir: string, depth: number): void => {
       for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -52,7 +52,7 @@ describe("源码目录结构", () => {
       expect(fs.existsSync(dir)).toBe(true);
       walk(dir, 0);
     }
-    expect(count).toBe(173);
+    expect(count).toBe(172);
   });
 
   it("模块通过 specifier 直接寻址（无集中注册表文件）", () => {
@@ -61,14 +61,7 @@ describe("源码目录结构", () => {
   });
 
   it("入口/运行时/配置/类型文件存在", () => {
-    for (const name of [
-      "types.ts",
-      "module-shapes.ts",
-      "config.ts",
-      "runtime.ts",
-      "tsconfig.json",
-      "tsconfig.strict.json",
-    ]) {
+    for (const name of ["module-shapes.ts", "config.ts", "runtime.ts", "tsconfig.json", "tsconfig.strict.json"]) {
       expect(fs.existsSync(path.join(SRC_DIR, name))).toBe(true);
     }
   });

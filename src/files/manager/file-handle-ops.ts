@@ -6,7 +6,7 @@ import type { Writable } from "node:stream";
  */
 import type { FileHandle } from "node:fs/promises";
 import type { Stats } from "node:fs";
-import type { FileOwner } from "../../types.js";
+import type { FileOwner } from "@flymanager/contracts/types";
 
 /** 以只读/只写方式打开的安全文件句柄（含稳定路径与打开时快照）。 */
 interface OpenedFile {

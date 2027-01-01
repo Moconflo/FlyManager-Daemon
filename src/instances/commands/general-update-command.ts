@@ -1,8 +1,8 @@
 /**
  * 通用更新命令（instances 模块）。
  */
-import type { InstanceAsyncTaskStopTarget, InstanceRuntime } from "../../types.js";
-import type { InstanceGeneralUpdateTarget } from "../../shared/instance-targets.js";
+import type { InstanceAsyncTaskStopTarget, InstanceRuntime } from "@flymanager/contracts/types";
+import type { InstanceGeneralUpdateTarget } from "@flymanager/contracts/instance-targets";
 
 import __fly_dep_0 from "../../platform/i18next-translate.js";
 import __fly_dep_1 from "./update-action.js";

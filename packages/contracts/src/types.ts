@@ -13,13 +13,7 @@ import type * as NodeReadlineTypes from "node:readline";
 import type * as NodeStreamTypes from "node:stream";
 import type * as NodeStreamPromisesTypes from "node:stream/promises";
 import type * as NodeUtilTypes from "node:util";
-import type {
-  AccessGrantUuid,
-  InstanceUuid,
-  ProxyId,
-  UploadResumeToken,
-  UploadStopToken,
-} from "@flymanager/contracts/brand-types";
+import type { AccessGrantUuid, InstanceUuid, ProxyId, UploadResumeToken, UploadStopToken } from "./brand-types.js";
 
 /**
  * daemon TS 工程的共享类型。

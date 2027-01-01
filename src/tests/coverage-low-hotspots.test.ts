@@ -14,7 +14,7 @@ import * as fs from "node:fs";
 import * as nodePath from "node:path";
 import * as os from "node:os";
 
-import type { FileArchiveOpsContext } from "../types.js";
+import type { FileArchiveOpsContext } from "@flymanager/contracts/types";
 
 const requireCjs = createRequire(nodePath.join(process.cwd(), "package.json"));
 const runtime = requireCjs("./dist/ts/runtime.js") as {

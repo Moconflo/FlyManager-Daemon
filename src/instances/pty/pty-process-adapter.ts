@@ -8,7 +8,7 @@ import __fly_ext_4 from "path";
 import __fly_ext_5 from "readline";
 import type { ChildProcess } from "node:child_process";
 import type * as NodeFsType from "node:fs";
-import type { InstancePtyTarget } from "../../shared/instance-targets.js";
+import type { InstancePtyTarget } from "@flymanager/contracts/instance-targets";
 import type { FsExtraModule } from "../../module-shapes.js";
 
 /** `shared/get-linux-system` 在本模块用到的面。 */

@@ -2,7 +2,7 @@
  * RCON 客户端适配器：把 rcon-srcds 归一化为 RconClientFactoryPort。
  */
 import rconSrcds from "rcon-srcds";
-import type { RconClientFactoryPort, RconClientOptions, RconClientPort } from "../types.js";
+import type { RconClientFactoryPort, RconClientOptions, RconClientPort } from "@flymanager/contracts/types";
 
 let __fly_exp_0;
 {

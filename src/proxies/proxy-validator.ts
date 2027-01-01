@@ -5,7 +5,7 @@ import __fly_ext_1 from "node:tls";
  * 代理可用性探测（SOCKS5 / TCP 直连），由 proxy-service 调用；测试可注入替身。
  */
 import type { Socket } from "node:net";
-import type { ProxyProtocol, ProxyValidationRequest } from "../types.js";
+import type { ProxyProtocol, ProxyValidationRequest } from "@flymanager/contracts/types";
 import type { ProxyValidationResult } from "@flymanager/contracts/error-codes";
 
 import __fly_dep_0 from "../shared/app-error.js";

@@ -2,7 +2,7 @@
  * 强制结束实例（KillCommand）（instances 模块）。
  */
 import __fly_clock_0 from "../../platform/clock.js";
-import type { InstanceKillTarget } from "../../shared/instance-targets.js";
+import type { InstanceKillTarget } from "@flymanager/contracts/instance-targets";
 
 import __fly_dep_0 from "../../shared/sleep-format-time.js";
 import __fly_dep_1 from "../lifecycle/instance-status.js";

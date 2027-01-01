@@ -1,7 +1,7 @@
 /**
  * 检查实例镜像是否有更新（containers 模块）。
  */
-import type { InstanceImageUpdateResult, InstanceRuntime } from "../types.js";
+import type { InstanceImageUpdateResult, InstanceRuntime } from "@flymanager/contracts/types";
 
 /** inspectInstanceImageUpdate 看到的实例对象。 */
 interface ImageUpdateTarget {

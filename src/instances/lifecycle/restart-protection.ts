@@ -5,7 +5,7 @@
  * 配置存储/输出/全局配置，保持原有公开方法行为不变。
  */
 import __fly_clock_0 from "../../platform/clock.js";
-import type { InstanceConfig, RestartProtectionConfig, RestartProtectionOverrides } from "../../types.js";
+import type { InstanceConfig, RestartProtectionConfig, RestartProtectionOverrides } from "@flymanager/contracts/types";
 
 interface RestartProtectionContext {
   instanceUuid: string;

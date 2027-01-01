@@ -1,7 +1,7 @@
 /**
  * 请求/响应包装类（shared 模块）。
  */
-import type { SocketLike } from "../types.js";
+import type { SocketLike } from "@flymanager/contracts/types";
 
 class Response {
   uuid: string | null;

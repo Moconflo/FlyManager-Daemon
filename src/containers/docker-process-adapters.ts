@@ -5,8 +5,8 @@ import __fly_ext_3 from "stream";
 /**
  * Docker 容器启动配置与进程适配（containers 模块）。
  */
-import type { DockerOptions, NodeStreamModule } from "../types.js";
-import type { InstanceDockerAttachTarget, InstanceDockerSetupTarget } from "../shared/instance-targets.js";
+import type { DockerOptions, NodeStreamModule } from "@flymanager/contracts/types";
+import type { InstanceDockerAttachTarget, InstanceDockerSetupTarget } from "@flymanager/contracts/instance-targets";
 import type { FsExtraModule, I18nextModule } from "../module-shapes.js";
 
 /** docker DeviceRequests 项（GPU）。 */

@@ -2,8 +2,8 @@
  * 实例启动隔离与启动流程（instances 模块）。
  */
 import __fly_clock_0 from "../../platform/clock.js";
-import type { InstanceBaseStatic } from "../../types.js";
-import type { InstanceStartCommandTarget, InstanceStartupPolicyTarget } from "../../shared/instance-targets.js";
+import type { InstanceBaseStatic } from "@flymanager/contracts/types";
+import type { InstanceStartCommandTarget, InstanceStartupPolicyTarget } from "@flymanager/contracts/instance-targets";
 
 class StartupError extends Error {
   constructor(message: unknown) {

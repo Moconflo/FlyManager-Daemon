@@ -5,7 +5,7 @@
  * 保持原占位符替换顺序、关键字匹配/冷却逻辑与错误行为不变。
  */
 import __fly_clock_0 from "../../platform/clock.js";
-import type { InstanceConfig, TerminalKeywordTrigger } from "../../types.js";
+import type { InstanceConfig, TerminalKeywordTrigger } from "@flymanager/contracts/types";
 
 interface InstanceTextOpsContext {
   absoluteCwdPath(): string;

@@ -3,7 +3,7 @@
  *
  * 通过上下文注入 fs / path / archive 与根路径校验方法，保持原错误消息、安全校验顺序与公开方法行为不变。
  */
-import type { FileArchiveOpsContext } from "../../types.js";
+import type { FileArchiveOpsContext } from "@flymanager/contracts/types";
 
 import __fly_dep_0 from "../../shared/app-error.js";
 let __fly_exp_0;

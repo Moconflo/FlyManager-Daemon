@@ -6,7 +6,7 @@ import __fly_ext_3 from "os";
  * 普通实例启动命令（instances 模块）。
  */
 import type { ChildProcess } from "node:child_process";
-import type { InstanceStartTarget } from "../../shared/instance-targets.js";
+import type { InstanceStartTarget } from "@flymanager/contracts/instance-targets";
 import type { FsExtraModule } from "../../module-shapes.js";
 import type { SpawnOptions } from "node:child_process";
 

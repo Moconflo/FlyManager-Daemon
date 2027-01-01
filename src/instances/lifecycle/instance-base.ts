@@ -11,10 +11,10 @@ import type {
   InstanceLifeCycleTaskManager,
   RestartProtectionConfig,
   RestartProtectionOverrides,
-} from "../../types.js";
+} from "@flymanager/contracts/types";
 import type { I18nextModule } from "../../module-shapes.js";
 import type { GlobalConfigurationInstance } from "../../platform/global-config.js";
-import type { HttpClientPort, RconClientFactoryPort } from "../../types.js";
+import type { HttpClientPort, RconClientFactoryPort } from "@flymanager/contracts/types";
 import type { InstanceUuid } from "@flymanager/contracts/brand-types";
 
 /** 简单 options 参数（静默等）。 */

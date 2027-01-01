@@ -1,7 +1,7 @@
 /**
  * 代理服务 socket 路由（proxies 模块）。
  */
-import type { InstanceConfig, SocketAck, SocketSession } from "../types.js";
+import type { InstanceConfig, SocketAck, SocketSession } from "@flymanager/contracts/types";
 
 import type { InstanceTasksInstance } from "../instances/lifecycle/instance-tasks.js";
 import type { GlobalConfigurationInstance } from "../platform/global-config.js";

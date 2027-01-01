@@ -8,7 +8,13 @@ import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } fr
 import { createRequire } from "node:module";
 import axiosModule from "axios";
 import * as path from "node:path";
-import type { ProxyRecord, ProxyServiceConfig, ProxyServiceStats, ProxySourceType, ProxyTaskRecord } from "../types.js";
+import type {
+  ProxyRecord,
+  ProxyServiceConfig,
+  ProxyServiceStats,
+  ProxySourceType,
+  ProxyTaskRecord,
+} from "@flymanager/contracts/types";
 import type { ProxyId } from "@flymanager/contracts/brand-types";
 import type { ProxyValidationResult } from "@flymanager/contracts/error-codes";
 

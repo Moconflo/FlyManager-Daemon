@@ -7,8 +7,8 @@ import __fly_ext_3 from "stream";
  * 快速安装任务（下载/解压/应用配置/更新）（scheduling 模块）。
  */
 import type { Readable, Writable } from "node:stream";
-import type { InstanceBaseStatic, InstanceConfig, LoggerLike } from "../types.js";
-import type { InstanceQuickInstallTarget } from "../shared/instance-targets.js";
+import type { InstanceBaseStatic, InstanceConfig, LoggerLike } from "@flymanager/contracts/types";
+import type { InstanceQuickInstallTarget } from "@flymanager/contracts/instance-targets";
 import type { FsExtraModule, I18nextModule } from "../module-shapes.js";
 
 import type * as NodeStreamType from "node:stream";

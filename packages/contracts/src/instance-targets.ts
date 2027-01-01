@@ -6,7 +6,7 @@ import type {
   InstanceIdentity,
   InstanceInjectedServices,
   InstanceRuntime,
-} from "../types.js";
+} from "./types.js";
 
 /** InstanceLike 的窄能力视图：文件管理器只需要身份、配置与工作目录。 */
 export type InstanceFileTarget = Pick<InstanceIdentity, "instanceUuid" | "config"> &

@@ -5,7 +5,7 @@ import __fly_ext_1 from "iconv-lite";
  */
 import type { ChildProcess, SpawnOptions } from "node:child_process";
 
-import type { InstanceUpdateTarget } from "../../shared/instance-targets.js";
+import type { InstanceUpdateTarget } from "@flymanager/contracts/instance-targets";
 
 interface IconvLike {
   decode(buffer: Buffer, encoding: string): string;

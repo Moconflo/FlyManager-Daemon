@@ -2,8 +2,8 @@
  * 容器资源统计采样（CPU/内存/网络）（containers 模块）。
  */
 import __fly_clock_0 from "../platform/clock.js";
-import type { InstanceRuntime } from "../types.js";
-import type { InstanceStatsTarget } from "../shared/instance-targets.js";
+import type { InstanceRuntime } from "@flymanager/contracts/types";
+import type { InstanceStatsTarget } from "@flymanager/contracts/instance-targets";
 
 const MAX_DOCKER_STATS_SAMPLE_SERIES = 16;
 const DOCKER_STATS_INTERVAL_MS = 5000;

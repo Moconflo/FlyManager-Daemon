@@ -3,7 +3,7 @@
  */
 import axios from "axios";
 import typeGuards from "../shared/type-guards.js";
-import type { HttpClientPort, HttpClientStreamResponse } from "../types.js";
+import type { HttpClientPort, HttpClientStreamResponse } from "@flymanager/contracts/types";
 
 let __fly_exp_0;
 {

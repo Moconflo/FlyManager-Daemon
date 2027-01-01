@@ -3,7 +3,7 @@
  * 适配器实现 RandomPort；测试可按模块替换。
  */
 import * as uuid from "uuid";
-import type { RandomPort } from "../types.js";
+import type { RandomPort } from "@flymanager/contracts/types";
 
 const __fly_api: RandomPort = {
   uuid(): string {

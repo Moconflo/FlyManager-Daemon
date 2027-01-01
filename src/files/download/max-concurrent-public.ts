@@ -6,7 +6,7 @@ import __fly_ext_1 from "stream/promises";
 import type { Readable, Transform, Writable } from "node:stream";
 
 import type { GlobalConfigurationInstance } from "../../platform/global-config.js";
-import type { HttpClientPort } from "../../types.js";
+import type { HttpClientPort } from "@flymanager/contracts/types";
 import __fly_dep_0 from "../../platform/global-config.js";
 import __fly_dep_1 from "./dns-max-public.js";
 import __fly_dep_2 from "../../shared/app-error.js";

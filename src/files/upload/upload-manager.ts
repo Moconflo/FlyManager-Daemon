@@ -3,7 +3,7 @@ import __fly_clock_0 from "../../platform/clock.js";
 import __fly_ext_0 from "crypto";
 import __fly_ext_1 from "path";
 
-import type { UploadWriterHandle } from "../../types.js";
+import type { UploadWriterHandle } from "@flymanager/contracts/types";
 
 import __fly_dep_0 from "../../shared/app-error.js";
 import __fly_dep_1 from "../../platform/log4js-max-log.js";

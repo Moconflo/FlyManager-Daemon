@@ -4,7 +4,7 @@ import __fly_ext_2 from "node:fs/promises";
 import __fly_ext_3 from "node:path";
 import type * as NodeFs from "node:fs";
 
-import type { FileOwner } from "../../types.js";
+import type { FileOwner } from "@flymanager/contracts/types";
 
 import __fly_dep_0 from "../../shared/error-shape.js";
 import __fly_dep_2 from "../manager/resolve-owner-apply.js";

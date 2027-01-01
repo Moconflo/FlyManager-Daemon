@@ -3,7 +3,7 @@ import * as __fly_ext_1 from "zod";
 /**
  * 全局配置默认值/归一化/持久化（platform 模块）。
  */
-import type { ProxyFailureInfo, ProxyProtocol, ProxyTaskRecord } from "../types.js";
+import type { ProxyFailureInfo, ProxyProtocol, ProxyTaskRecord } from "@flymanager/contracts/types";
 
 const MAX_DAEMON_FILE_TASKS = 32;
 const MAX_DAEMON_PUBLIC_DOWNLOADS = 32;

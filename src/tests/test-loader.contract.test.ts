@@ -12,7 +12,7 @@ import { describe, expect, it } from "vitest";
 import { createRequire } from "node:module";
 import * as path from "node:path";
 
-import type { IsolatedTestLoader } from "../types.js";
+import type { IsolatedTestLoader } from "@flymanager/contracts/types";
 
 /** `ReturnType<IsolatedTestLoader>` = 默认返回值（契约值）。 */
 type ContractReturn = ReturnType<IsolatedTestLoader>;

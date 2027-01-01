@@ -2,8 +2,8 @@ import __fly_ext_0 from "i18next";
 /**
  * 镜像名校验/检查与镜像拉取命令（containers 模块）。
  */
-import type { InstanceAsyncTaskStopTarget } from "../types.js";
-import type { InstanceImagePullTarget } from "../shared/instance-targets.js";
+import type { InstanceAsyncTaskStopTarget } from "@flymanager/contracts/types";
+import type { InstanceImagePullTarget } from "@flymanager/contracts/instance-targets";
 
 import __fly_dep_0 from "../shared/app-error.js";
 import __fly_dep_1 from "./max-builder-progress.js";

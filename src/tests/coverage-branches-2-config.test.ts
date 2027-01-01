@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createRequire } from "node:module";
 import i18nextModule from "i18next";
 import * as path from "node:path";
-import type { ProxyServiceStats, RestartProtectionConfig } from "../types.js";
+import type { ProxyServiceStats, RestartProtectionConfig } from "@flymanager/contracts/types";
 
 const requireCjs = createRequire(path.join(process.cwd(), "package.json"));
 const runtime = requireCjs("./dist/ts/runtime.js") as {

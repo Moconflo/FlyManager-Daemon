@@ -6,7 +6,7 @@ import __fly_ext_4 from "stream/promises";
  * 公共下载流（安全 DNS/重定向/大小限制）（files 模块）。
  */
 import type { Transform, TransformCallback } from "node:stream";
-import type { HttpClientPort } from "../../types.js";
+import type { HttpClientPort } from "@flymanager/contracts/types";
 
 import type * as NodeStreamType from "node:stream";
 

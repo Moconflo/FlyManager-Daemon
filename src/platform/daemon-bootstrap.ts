@@ -9,7 +9,7 @@ import * as __fly_ext_5 from "socket.io";
  */
 import type * as NodeHttp from "node:http";
 import type * as NodeHttps from "node:https";
-import type { SocketEmitter } from "../types.js";
+import type { SocketEmitter } from "@flymanager/contracts/types";
 
 import type { Server as SocketIoServer, ServerOptions as SocketIoServerOptions } from "socket.io";
 

@@ -18,7 +18,7 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 import { ENTRY } from "./config.js";
-import type { CliOptions, ModuleLike, RuntimeConfig, IsolatedTestLoader } from "./types.js";
+import type { CliOptions, ModuleLike, RuntimeConfig, IsolatedTestLoader } from "@flymanager/contracts/types";
 
 export const COMPONENT = "daemon";
 

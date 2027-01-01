@@ -2,8 +2,8 @@ import __fly_ext_0 from "i18next";
 /**
  * RCON 发送命令（instances 模块）。
  */
-import type { RconClientFactoryPort } from "../../types.js";
-import type { InstanceProcessCommandTarget } from "../../shared/instance-targets.js";
+import type { RconClientFactoryPort } from "@flymanager/contracts/types";
+import type { InstanceProcessCommandTarget } from "@flymanager/contracts/instance-targets";
 
 /** RCON 命令看到的实例对象：进程命令能力 + 输出；println 放宽消息类型以原样透传错误对象。 */
 type RconTarget = InstanceProcessCommandTarget & {

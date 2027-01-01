@@ -1,6 +1,11 @@
 import __fly_ext_0 from "../platform/file-system.js";
 import __fly_ext_1 from "i18next";
-import type { ProxyFailureInfo, ProxyProtocol, ProxyServiceConfig, RestartProtectionConfig } from "../types.js";
+import type {
+  ProxyFailureInfo,
+  ProxyProtocol,
+  ProxyServiceConfig,
+  RestartProtectionConfig,
+} from "@flymanager/contracts/types";
 import type { FsExtraModule, I18nextModule } from "../module-shapes.js";
 
 /** `server/router-navigation` 在本模块用到的注册面。 */

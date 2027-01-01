@@ -6,13 +6,6 @@
     "outDir": "../dist/ts",
     "tsBuildInfoFile": "../dist/ts/tsconfig.core.tsbuildinfo"
   },
-  "include": [
-    "types.ts",
-    "module-shapes.ts",
-    "shared/**/*.ts",
-    "platform/**/*.ts",
-    "platform/**/*.json",
-    "external-modules.d.ts"
-  ],
+  "include": ["module-shapes.ts", "shared/**/*.ts", "platform/**/*.ts", "platform/**/*.json", "external-modules.d.ts"],
   "exclude": ["node_modules", "../dist", "tests", "platform/daemon-bootstrap.ts"]
 }

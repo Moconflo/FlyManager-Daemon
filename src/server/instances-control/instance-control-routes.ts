@@ -1,5 +1,5 @@
 import __fly_ext_0 from "path";
-import type { ProcessUsagePort, RestartProtectionOverrides } from "../../types.js";
+import type { ProcessUsagePort, RestartProtectionOverrides } from "@flymanager/contracts/types";
 
 import type { InstanceTasksInstance } from "../../instances/lifecycle/instance-tasks.js";
 import type { GlobalConfigurationInstance } from "../../platform/global-config.js";

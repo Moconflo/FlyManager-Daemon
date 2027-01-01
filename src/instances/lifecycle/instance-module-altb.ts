@@ -2,7 +2,7 @@ import __fly_ext_0 from "../../platform/file-system.js";
 /**
  * 创建 Docker 实例进程（instances 模块）。
  */
-import type { InstanceDockerStartTarget } from "../../shared/instance-targets.js";
+import type { InstanceDockerStartTarget } from "@flymanager/contracts/instance-targets";
 import type { FsExtraModule } from "../../module-shapes.js";
 
 import __fly_dep_0 from "../../platform/i18next-translate.js";

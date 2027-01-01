@@ -2,8 +2,8 @@
  * 接管已有容器启动实例（containers 模块）。
  */
 import __fly_clock_0 from "../platform/clock.js";
-import type { InstanceBaseStatic } from "../types.js";
-import type { InstanceDockerTakeoverTarget } from "../shared/instance-targets.js";
+import type { InstanceBaseStatic } from "@flymanager/contracts/types";
+import type { InstanceDockerTakeoverTarget } from "@flymanager/contracts/instance-targets";
 
 /** 接管容器 inspect 信息中本模块用到的字段。 */
 interface DockerContainerInfo {

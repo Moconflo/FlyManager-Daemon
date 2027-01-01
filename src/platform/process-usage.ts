@@ -2,7 +2,7 @@
  * 进程资源采样适配器：把 pidusage 归一化为 ProcessUsagePort。
  */
 import pidusage from "pidusage";
-import type { ProcessUsagePort } from "../types.js";
+import type { ProcessUsagePort } from "@flymanager/contracts/types";
 
 let __fly_exp_0;
 {

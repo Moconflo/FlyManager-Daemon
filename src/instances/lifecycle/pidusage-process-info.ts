@@ -6,7 +6,7 @@ interface ProcessInfoCtx {
   process?: { pid?: number };
 }
 
-import type { ProcessUsagePort } from "../../types.js";
+import type { ProcessUsagePort } from "@flymanager/contracts/types";
 
 import __fly_dep_0 from "./base-command.js";
 

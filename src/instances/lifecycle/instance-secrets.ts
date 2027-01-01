@@ -3,7 +3,7 @@
  *
  * 从 `instances/lifecycle/instance-base` 抽出的安全字段处理；对外仍由 instance-base 转发导出。
  */
-import type { InstanceConfig } from "../../types.js";
+import type { InstanceConfig } from "@flymanager/contracts/types";
 
 interface StorageLike {
   store(collection: string, key: string, value: unknown): void;

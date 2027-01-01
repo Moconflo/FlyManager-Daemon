@@ -6,7 +6,7 @@ import __fly_ext_3 from "iconv-lite";
 import __fly_ext_4 from "path";
 import type { FileHandle } from "node:fs/promises";
 import type { Stats } from "node:fs";
-import type { FileArchiveOpsLike, FileInfo, FileListResult, FileOwner } from "../../types.js";
+import type { FileArchiveOpsLike, FileInfo, FileListResult, FileOwner } from "@flymanager/contracts/types";
 
 /** 以只读/只写方式打开的安全文件句柄（含稳定路径与打开时快照）。 */
 interface OpenedFile {

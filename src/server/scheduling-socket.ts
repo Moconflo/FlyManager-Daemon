@@ -1,7 +1,7 @@
 /**
  * 调度任务 socket 路由注册（scheduling 模块）。
  */
-import type { RouterListener, SocketAck, SocketSession } from "../types.js";
+import type { RouterListener, SocketAck, SocketSession } from "@flymanager/contracts/types";
 
 /** router-navigation 在本模块用到的注册面。 */
 interface NavigationRouter {

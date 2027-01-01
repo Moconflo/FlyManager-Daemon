@@ -3,8 +3,8 @@ import __fly_ext_1 from "path";
 /**
  * 通用安装命令（instances 模块）。
  */
-import type { InstanceAsyncTaskStopTarget, InstanceBaseStatic } from "../../types.js";
-import type { InstanceInstallTarget, InstanceQuickInstallTarget } from "../../shared/instance-targets.js";
+import type { InstanceAsyncTaskStopTarget, InstanceBaseStatic } from "@flymanager/contracts/types";
+import type { InstanceInstallTarget, InstanceQuickInstallTarget } from "@flymanager/contracts/instance-targets";
 import type { FsExtraModule } from "../../module-shapes.js";
 
 import __fly_dep_0 from "../../shared/app-error.js";

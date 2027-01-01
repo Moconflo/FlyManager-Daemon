@@ -1,13 +1,13 @@
 import __fly_clock_0 from "../platform/clock.js";
-import type { HttpClientPort } from "../types.js";
-import type { InstanceConfig } from "../types.js";
+import type { HttpClientPort } from "@flymanager/contracts/types";
+import type { InstanceConfig } from "@flymanager/contracts/types";
 import type { ProxyId } from "@flymanager/contracts/brand-types";
-import type { ProxyRecord } from "../types.js";
-import type { ProxyRecordStatus } from "../types.js";
-import type { ProxyServiceStats } from "../types.js";
-import type { ProxySourceType } from "../types.js";
-import type { ProxyTaskRecord } from "../types.js";
-import type { ProxyValidationRequest } from "../types.js";
+import type { ProxyRecord } from "@flymanager/contracts/types";
+import type { ProxyRecordStatus } from "@flymanager/contracts/types";
+import type { ProxyServiceStats } from "@flymanager/contracts/types";
+import type { ProxySourceType } from "@flymanager/contracts/types";
+import type { ProxyTaskRecord } from "@flymanager/contracts/types";
+import type { ProxyValidationRequest } from "@flymanager/contracts/types";
 import type { ProxyValidationResult } from "@flymanager/contracts/error-codes";
 
 /** 对外状态里的记录快照（面板展示用，字段与内部记录不同）。 */

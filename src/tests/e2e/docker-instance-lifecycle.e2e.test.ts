@@ -33,7 +33,7 @@ import { mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import * as path from "node:path";
 import { describe, expect, it } from "vitest";
-import type { InstanceLike } from "../../types.js";
+import type { InstanceLike } from "@flymanager/contracts/types";
 import { api } from "./helpers.js";
 
 interface DockerPortBinding {

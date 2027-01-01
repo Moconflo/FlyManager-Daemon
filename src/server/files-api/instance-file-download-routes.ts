@@ -7,7 +7,7 @@
  */
 import * as zod from "zod";
 import type { AppErrorCode } from "@flymanager/contracts/error-codes";
-import type { InstanceDownloadTarget } from "../../shared/instance-targets.js";
+import type { InstanceDownloadTarget } from "@flymanager/contracts/instance-targets";
 import type maxActiveMissionsModule from "../../security/max-active-missions.js";
 import type downloadTicketMonitorModule from "../../files/download/download-ticket-monitor.js";
 import type downloadSessionManagerModule from "../../files/download/download-session-manager.js";

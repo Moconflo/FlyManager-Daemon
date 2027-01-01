@@ -3,7 +3,7 @@ import __fly_process_0 from "../../platform/process.js";
 import __fly_ext_2 from "../../platform/file-system.js";
 import __fly_ext_3 from "i18next";
 import __fly_ext_4 from "path";
-import type { FileOwner } from "../../types.js";
+import type { FileOwner } from "@flymanager/contracts/types";
 import type { I18nextModule } from "../../module-shapes.js";
 
 import type { GlobalConfigurationInstance } from "../../platform/global-config.js";

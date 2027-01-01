@@ -1,7 +1,7 @@
 /**
  * 容器资源统计采样（CPU/内存/网络）（containers 模块）。
  */
-import __fly_clock_0 from "../platform/clock.js";
+import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import type { InstanceRuntime } from "@flymanager/contracts/types";
 import type { InstanceStatsTarget } from "@flymanager/contracts/instance-targets";
 

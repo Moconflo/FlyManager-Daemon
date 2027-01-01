@@ -1,4 +1,4 @@
-import __fly_clock_0 from "./clock.js";
+import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import __fly_ext_0 from "log4js";
 import __fly_ext_1 from "node:path";
 /**

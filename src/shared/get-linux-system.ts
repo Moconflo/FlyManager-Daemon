@@ -1,4 +1,4 @@
-import __fly_process_0 from "../platform/process.js";
+import __fly_process_0 from "@flymanager/runtime-ports/process";
 import __fly_ext_1 from "util";
 /**
  * getLinuxSystemId / getRunAsUserParams（shared 模块）。

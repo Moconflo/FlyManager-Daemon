@@ -17,7 +17,7 @@ interface LeaseStream {
   once(event: string, listener: (payload: unknown) => void): unknown;
 }
 
-import __fly_clock_0 from "../../platform/clock.js";
+import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import __fly_dep_0 from "../../shared/app-error.js";
 let __fly_exp_0;
 let __fly_exp_1;

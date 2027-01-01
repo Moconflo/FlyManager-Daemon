@@ -1,0 +1,28 @@
+{
+  "name": "@flymanager/runtime-ports",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "FlyManager daemon runtime port adapters (clock, random, process)",
+  "exports": {
+    "./clock": {
+      "types": "./dist/clock.d.ts",
+      "default": "./dist/clock.js"
+    },
+    "./random": {
+      "types": "./dist/random.d.ts",
+      "default": "./dist/random.js"
+    },
+    "./process": {
+      "types": "./dist/process.d.ts",
+      "default": "./dist/process.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../node_modules/typescript-native/bin/tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@flymanager/contracts": "*",
+    "uuid": "^14.0.1"
+  }
+}

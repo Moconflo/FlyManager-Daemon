@@ -1,7 +1,7 @@
 /**
  * 实例到期检查定时器（instances 模块）。
  */
-import __fly_clock_0 from "../../platform/clock.js";
+import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import type { InstanceExpirationTarget } from "@flymanager/contracts/instance-targets";
 
 import __fly_dep_0 from "../../shared/app-error.js";

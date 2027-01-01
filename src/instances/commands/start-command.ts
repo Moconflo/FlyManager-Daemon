@@ -1,4 +1,4 @@
-import __fly_process_0 from "../../platform/process.js";
+import __fly_process_0 from "@flymanager/runtime-ports/process";
 import __fly_ext_1 from "events";
 import __fly_ext_2 from "../../platform/file-system.js";
 import __fly_ext_3 from "os";

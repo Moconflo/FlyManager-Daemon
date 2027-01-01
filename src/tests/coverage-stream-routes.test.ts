@@ -32,8 +32,6 @@ function makeFixture(): string {
   const targetFile = path.join(root, ...targetSpec.split("/")) + ".js";
   fs.mkdirSync(path.dirname(targetFile), { recursive: true });
   fs.symlinkSync(path.join(realDist, ...targetSpec.split("/")) + ".js", targetFile);
-  fs.mkdirSync(path.join(root, "platform"), { recursive: true });
-  fs.symlinkSync(path.join(realDist, "platform", "clock.js"), path.join(root, "platform", "clock.js"));
 
   writeModule(
     root,

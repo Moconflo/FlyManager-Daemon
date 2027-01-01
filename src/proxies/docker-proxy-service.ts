@@ -1,4 +1,4 @@
-import __fly_clock_0 from "../platform/clock.js";
+import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import type { HttpClientPort } from "@flymanager/contracts/types";
 import type { InstanceConfig } from "@flymanager/contracts/types";
 import type { ProxyId } from "@flymanager/contracts/brand-types";

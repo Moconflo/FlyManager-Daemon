@@ -1,4 +1,4 @@
-import __fly_random_0 from "./random.js";
+import __fly_random_0 from "@flymanager/runtime-ports/random";
 import * as __fly_ext_1 from "zod";
 /**
  * 全局配置默认值/归一化/持久化（platform 模块）。

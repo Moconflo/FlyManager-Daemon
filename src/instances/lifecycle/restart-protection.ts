@@ -4,7 +4,7 @@
  * 从 `instances/lifecycle/instance-base` 抽出的重启保护逻辑；实例通过上下文注入
  * 配置存储/输出/全局配置，保持原有公开方法行为不变。
  */
-import __fly_clock_0 from "../../platform/clock.js";
+import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import type { InstanceConfig, RestartProtectionConfig, RestartProtectionOverrides } from "@flymanager/contracts/types";
 
 interface RestartProtectionContext {

@@ -1,4 +1,4 @@
-import __fly_clock_0 from "./clock.js";
+import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import __fly_ext_0 from "./file-system.js";
 import __fly_ext_1 from "path";
 import type { FsExtraModule } from "../module-shapes.js";

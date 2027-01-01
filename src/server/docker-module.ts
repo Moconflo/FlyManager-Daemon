@@ -1,4 +1,4 @@
-import __fly_random_0 from "../platform/random.js";
+import __fly_random_0 from "@flymanager/runtime-ports/random";
 import __fly_ext_0 from "../platform/file-system.js";
 import __fly_ext_1 from "path";
 /**

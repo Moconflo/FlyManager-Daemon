@@ -1,5 +1,5 @@
-import __fly_random_0 from "../../platform/random.js";
-import __fly_clock_0 from "../../platform/clock.js";
+import __fly_random_0 from "@flymanager/runtime-ports/random";
+import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import type { AccessGrantUuid, SessionId } from "@flymanager/contracts/brand-types";
 /**
  * 上传会话管理（租约/取消/撤销）（files 模块）。

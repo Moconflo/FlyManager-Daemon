@@ -1,4 +1,4 @@
-import __fly_clock_0 from "../../platform/clock.js";
+import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import __fly_ext_0 from "os";
 /**
  * 实例默认配置（instances 模块）。

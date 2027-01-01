@@ -1,7 +1,7 @@
 /**
  * passport 路由（任务/下载/上传/授权码）（security 模块）。
  */
-import __fly_clock_0 from "../platform/clock.js";
+import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import type MaxActiveMissionsModule from "../security/max-active-missions.js";
 
 /** passport 任务的 parameter（面板下发；字段随任务类型不同）。 */

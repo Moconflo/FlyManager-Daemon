@@ -1,4 +1,4 @@
-import __fly_clock_0 from "../platform/clock.js";
+import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import * as __fly_ext_0 from "zod";
 /**
  * 代理提供商接口交互（抓取/归一化/校验/释放/任务查询）。

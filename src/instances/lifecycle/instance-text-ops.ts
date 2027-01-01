@@ -4,7 +4,7 @@
  * 通过上下文注入实例状态读取、随机 UUID、SteamCMD 路径与全局配置读取方法，
  * 保持原占位符替换顺序、关键字匹配/冷却逻辑与错误行为不变。
  */
-import __fly_clock_0 from "../../platform/clock.js";
+import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import type { InstanceConfig, TerminalKeywordTrigger } from "@flymanager/contracts/types";
 
 interface InstanceTextOpsContext {

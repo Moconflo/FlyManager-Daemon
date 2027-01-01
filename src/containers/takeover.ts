@@ -1,7 +1,7 @@
 /**
  * 接管已有容器启动实例（containers 模块）。
  */
-import __fly_clock_0 from "../platform/clock.js";
+import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import type { InstanceBaseStatic } from "@flymanager/contracts/types";
 import type { InstanceDockerTakeoverTarget } from "@flymanager/contracts/instance-targets";
 

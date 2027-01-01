@@ -1,4 +1,4 @@
-import __fly_process_0 from "../../platform/process.js";
+import __fly_process_0 from "@flymanager/runtime-ports/process";
 import __fly_ext_1 from "iconv-lite";
 /**
  * 实例更新动作（本地/docker）（instances 模块）。

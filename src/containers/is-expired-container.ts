@@ -49,7 +49,7 @@ interface KillSummary {
   errors: string[];
 }
 
-import __fly_clock_0 from "../platform/clock.js";
+import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import __fly_dep_0 from "../shared/error-shape.js";
 import __fly_dep_1 from "../shared/app-error.js";
 import __fly_dep_2 from "./max-builder-progress.js";

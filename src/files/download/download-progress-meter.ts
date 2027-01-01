@@ -1,7 +1,7 @@
 /**
  * 下载进度计与下载文件名解析（files 模块）。
  */
-import __fly_clock_0 from "../../platform/clock.js";
+import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 
 interface DownloadSnapshot {
   percentage: number;

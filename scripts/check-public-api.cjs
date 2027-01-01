@@ -22,6 +22,7 @@ const ROOT_ARG = process.argv.find((arg) => arg.startsWith("--root="));
 const ROOT = ROOT_ARG ? path.resolve(ROOT_ARG.slice("--root=".length)) : path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist", "ts");
 const CONTRACTS_DIST = path.join(ROOT, "packages", "contracts", "dist");
+const PORTS_DIST = path.join(ROOT, "packages", "ports", "dist");
 const BASELINE_FILE = path.join(ROOT, "architecture", "public-api.baseline.json");
 const UPDATE = process.argv.includes("--update");
 
@@ -114,7 +115,23 @@ function contractsDeclarations() {
     .filter(Boolean);
 }
 
-const declarations = [...daemonDeclarations(), ...contractsDeclarations()].sort(([a], [b]) => a.localeCompare(b));
+function portsDeclarations() {
+  return walkDeclarations(PORTS_DIST)
+    .map((file) => {
+      const rel = path.relative(PORTS_DIST, file).replace(/\\/g, "/");
+      const base = rel.replace(/\.d\.ts$/, "");
+      if (!fs.existsSync(path.join(ROOT, "packages", "ports", "src", base + ".ts"))) {
+        return null;
+      }
+      const text = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+      return ["ports/" + rel, sha256(text)];
+    })
+    .filter(Boolean);
+}
+
+const declarations = [...daemonDeclarations(), ...contractsDeclarations(), ...portsDeclarations()].sort(([a], [b]) =>
+  a.localeCompare(b)
+);
 
 if (declarations.length === 0) {
   console.error("[api] FAIL: dist/ts 下没有 .d.ts；请先运行 npm run build:ts");

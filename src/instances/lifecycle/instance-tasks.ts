@@ -1,9 +1,10 @@
 import __fly_random_0 from "@flymanager/runtime-ports/random";
+import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import __fly_ext_0 from "events";
 import __fly_ext_1 from "../../platform/file-system.js";
 import __fly_ext_2 from "os";
 import __fly_ext_3 from "path";
-import type { InstanceConfig, InstanceLike } from "@flymanager/contracts/types";
+import type { ClockPort, InstanceConfig, InstanceLike, RandomPort } from "@flymanager/contracts/types";
 import type { GlobalConfigurationInstance } from "../../platform/global-config.js";
 import type { HttpClientPort, RconClientFactoryPort } from "@flymanager/contracts/types";
 import type { FsExtraModule } from "../../module-shapes.js";
@@ -123,18 +124,24 @@ let __fly_exp_1;
     dockerProxyService?: InstanceLike["dockerProxyService"];
     httpClient: HttpClientPort | undefined;
     rconClientFactory: RconClientFactoryPort | undefined;
+    clock: ClockPort;
+    random: RandomPort;
 
     constructor(
       globalConfiguration: GlobalConfigurationInstance,
       dockerProxyService?: InstanceLike["dockerProxyService"],
       httpClient?: HttpClientPort,
-      rconClientFactory?: RconClientFactoryPort
+      rconClientFactory?: RconClientFactoryPort,
+      clock: ClockPort = __fly_clock_0,
+      random: RandomPort = __fly_random_0
     ) {
       super();
       this.globalConfiguration = globalConfiguration;
       this.dockerProxyService = dockerProxyService;
       this.httpClient = httpClient;
       this.rconClientFactory = rconClientFactory;
+      this.clock = clock;
+      this.random = random;
       this.GLOBAL_INSTANCE = "__MCSM_GLOBAL_INSTANCE__";
       this.GLOBAL_INSTANCE_UUID = "global0001";
       this.LOG_DIR = instance4.INSTANCE_OUTPUT_LOG_DIRECTORY;
@@ -212,7 +219,9 @@ let __fly_exp_1;
               this.globalConfiguration,
               this.dockerProxyService,
               this.httpClient,
-              this.rconClientFactory
+              this.rconClientFactory,
+              this.clock,
+              this.random
             );
             load2.eventTask.ignore = false;
             if (
@@ -312,7 +321,7 @@ let __fly_exp_1;
         });
     }
     createInstance(value5: Partial<InstanceConfig> | Record<string, unknown>, value6: boolean = true, value7?: string) {
-      const replaced = value7 || __fly_random_0.uuid().replace(/-/gim, "");
+      const replaced = value7 || this.random.uuid().replace(/-/gim, "");
       // 创建时请求值必须覆盖默认配置（parameters 的 configureEntityParams 是 target 优先）。
       const mergedConfig = mergeCreationConfig(new docker.default(), value5);
       const instance7 = new instanceBase.default(
@@ -321,7 +330,9 @@ let __fly_exp_1;
         this.globalConfiguration,
         this.dockerProxyService,
         this.httpClient,
-        this.rconClientFactory
+        this.rconClientFactory,
+        this.clock,
+        this.random
       );
       if (!mergedConfig.cwd || mergedConfig.cwd === ".") {
         mergedConfig.cwd = path.normalize(this.instanceDataDir + "/" + instance7.instanceUuid);

@@ -1,4 +1,3 @@
-import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import * as __fly_ext_0 from "zod";
 /**
  * 代理提供商接口交互（抓取/归一化/校验/释放/任务查询）。
@@ -7,6 +6,7 @@ import * as __fly_ext_0 from "zod";
  * config / axios / log / utils / AppError 与池容量常量，保持原错误码、归一化字段与校验
  * 顺序不变。服务类保留公开方法并委托到本模块。
  */
+import type { ClockPort } from "@flymanager/contracts/types";
 import type { AppErrorCode } from "@flymanager/contracts/error-codes";
 import type { LoggerLike } from "@flymanager/contracts/types";
 import type { ProxyRecord } from "@flymanager/contracts/types";
@@ -63,6 +63,7 @@ interface ProxyProviderLimits {
 
 /** 提供商交互所需的上下文。 */
 interface DockerProxyProviderContext {
+  clock: ClockPort;
   config: GlobalConfigModule;
   axios: AxiosLike;
   log: { default: LoggerLike };
@@ -176,7 +177,7 @@ let __fly_exp_3;
         ? providerIps.slice(0, this.ctx.limits.maxPoolRecords)
         : [];
       const taskId = buildTaskId(providerPayload == null ? undefined : providerPayload.task_id, 128) || undefined;
-      const timestamp = __fly_clock_0.now();
+      const timestamp = this.ctx.clock.now();
       const newRecords: ProxyRecord[] = [];
       ipList.forEach((item3) => {
         const taskId2 = buildTaskId(item3 == null ? undefined : item3.server);
@@ -236,7 +237,7 @@ let __fly_exp_3;
         testUrl: process.env.FLYMANAGER_PROXY_VALIDATION_URL || "https://sw.glax.top/api/fangtian.php",
         timeoutMs: 8000,
       });
-      poolRecord.lastCheckedAt = __fly_clock_0.now();
+      poolRecord.lastCheckedAt = this.ctx.clock.now();
       if (validationResult.ok) {
         poolRecord.status = "available";
         poolRecord.consecutiveFailures = 0;

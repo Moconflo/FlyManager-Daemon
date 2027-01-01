@@ -1,5 +1,5 @@
 import __fly_clock_0 from "@flymanager/runtime-ports/clock";
-import type { HttpClientPort } from "@flymanager/contracts/types";
+import type { ClockPort, HttpClientPort } from "@flymanager/contracts/types";
 import type { InstanceConfig } from "@flymanager/contracts/types";
 import type { ProxyId } from "@flymanager/contracts/brand-types";
 import type { ProxyRecord } from "@flymanager/contracts/types";
@@ -111,9 +111,15 @@ let __fly_exp_6;
     /** 提供商接口交互（抓取/校验/释放/任务查询）。 */
     provider: DockerProxyProviderLike;
     globalConfiguration: GlobalConfigurationInstance;
+    clock: ClockPort;
 
-    constructor(globalConfiguration: GlobalConfigurationInstance, httpClient: HttpClientPort) {
+    constructor(
+      globalConfiguration: GlobalConfigurationInstance,
+      httpClient: HttpClientPort,
+      clock: ClockPort = __fly_clock_0
+    ) {
       this.globalConfiguration = globalConfiguration;
+      this.clock = clock;
       this.pool = [];
       this.assigned = new Map();
       this.recordedFailures = new WeakSet();
@@ -148,6 +154,7 @@ let __fly_exp_6;
         },
         log,
         utils,
+        clock: this.clock,
         AppError,
         limits: {
           maxPoolRecords: MAX_PROXY_POOL_RECORDS,
@@ -174,7 +181,7 @@ let __fly_exp_6;
             if (item.status === "available") {
               item.status = "quarantined";
               item.lastError = this.configuredRefreshFailureMessage();
-              item.lastCheckedAt = __fly_clock_0.now();
+              item.lastCheckedAt = this.clock.now();
             }
           }
         });
@@ -356,7 +363,7 @@ let __fly_exp_6;
       this.status.failures += 1;
       this.status.lastError = lastError;
       this.status.poolState = "refresh_failed";
-      const timestamp2 = __fly_clock_0.now();
+      const timestamp2 = this.clock.now();
       this.status.firstFailureAt = this.status.firstFailureAt || timestamp2;
       this.status.lastFailure = {
         failedAt: timestamp2,
@@ -416,7 +423,7 @@ let __fly_exp_6;
       }));
     }
     cleanupExpired(): void {
-      const timestamp3 = __fly_clock_0.now();
+      const timestamp3 = this.clock.now();
       const expiredRecords: ProxyRecord[] = [];
       this.pool = this.pool.filter(
         (item8) =>
@@ -436,7 +443,7 @@ let __fly_exp_6;
       }
       this.updateStatusCounters();
     }
-    isExpired(expiringRecord: ProxyRecord, nowMs = __fly_clock_0.now()): boolean {
+    isExpired(expiringRecord: ProxyRecord, nowMs = this.clock.now()): boolean {
       return (
         (!!expiringRecord.deadline && !!(expiringRecord.deadline < nowMs)) ||
         (!!expiringRecord.expiresAt && !!(expiringRecord.expiresAt < nowMs))
@@ -451,7 +458,7 @@ let __fly_exp_6;
           if (item9.status === "available") {
             item9.status = "quarantined";
             item9.lastError = lastError3;
-            item9.lastCheckedAt = __fly_clock_0.now();
+            item9.lastCheckedAt = this.clock.now();
           }
         }
       });
@@ -494,7 +501,7 @@ let __fly_exp_6;
       }
       const server = String(instanceContext.config.proxy?.customProxy?.server || "").trim();
       if (server) {
-        const timestamp4 = __fly_clock_0.now();
+        const timestamp4 = this.clock.now();
         return this.buildProxyResponse(
           {
             id: proxyId.asProxyId("custom_" + instanceContext.instanceUuid + "_" + timestamp4),
@@ -510,7 +517,7 @@ let __fly_exp_6;
       }
       const ctx = this.assigned.get(instanceContext.instanceUuid);
       if (ctx && !this.isExpired(ctx) && ctx.status !== "failed" && ctx.status !== "quarantined") {
-        ctx.lastUsedAt = __fly_clock_0.now();
+        ctx.lastUsedAt = this.clock.now();
         return this.buildProxyResponse(ctx, instanceContext);
       }
       const server2 = this.currentMode() === "tunnel" ? String(proxyOptions.tunnel?.server || "").trim() : "";
@@ -518,11 +525,11 @@ let __fly_exp_6;
         const tunnelRecord: ProxyRecord = {
           id: proxyId.asProxyId("manual_" + server2),
           server: server2,
-          fetchedAt: __fly_clock_0.now(),
+          fetchedAt: this.clock.now(),
           assignedInstances: [],
           consecutiveFailures: 0,
           status: "available",
-          createdAt: __fly_clock_0.now(),
+          createdAt: this.clock.now(),
         };
         const tunnelValidation = await this.validateRecord(tunnelRecord, "tunnel");
         if (!tunnelValidation.ok) {
@@ -560,7 +567,7 @@ let __fly_exp_6;
         availableRecord.assignedTo = instanceContext.instanceUuid;
         availableRecord.status = "assigned";
         availableRecord.assignedInstances = [instanceContext.instanceUuid];
-        availableRecord.lastUsedAt = __fly_clock_0.now();
+        availableRecord.lastUsedAt = this.clock.now();
         this.assigned.set(instanceContext.instanceUuid, availableRecord);
         instanceContext.once("exit", () => this.releaseInstance(instanceContext.instanceUuid));
         this.refreshStatus();
@@ -635,7 +642,7 @@ let __fly_exp_6;
         assignedRecord.assignedTo = undefined;
         assignedRecord.status = this.isExpired(assignedRecord) ? "expired" : "available";
         assignedRecord.assignedInstances = assignedRecord.assignedInstances.filter((item15) => item15 !== instanceUuid);
-        assignedRecord.lastUsedAt = __fly_clock_0.now();
+        assignedRecord.lastUsedAt = this.clock.now();
         this.assigned.delete(instanceUuid);
         this.refreshStatus();
       }
@@ -701,7 +708,7 @@ let __fly_exp_6;
       if (!(queryProvider == null ? undefined : queryProvider.key)) {
         return [];
       }
-      const timestamp5 = __fly_clock_0.now();
+      const timestamp5 = this.clock.now();
       if (!forceQuery && timestamp5 - this.queryCache.lastUpdate < 10000) {
         return this.queryCache.tasks;
       }

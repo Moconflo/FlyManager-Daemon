@@ -4,11 +4,13 @@ import __fly_ext_1 from "events";
 import __fly_ext_2 from "i18next";
 import __fly_ext_3 from "path";
 import type {
+  ClockPort,
   DockerOptions,
   InstanceConfig,
   InstanceLike,
   InstanceInfo,
   InstanceLifeCycleTaskManager,
+  RandomPort,
   RestartProtectionConfig,
   RestartProtectionOverrides,
 } from "@flymanager/contracts/types";
@@ -174,6 +176,8 @@ let __fly_exp_4;
     dockerProxyService?: InstanceLike["dockerProxyService"];
     httpClient: HttpClientPort | undefined;
     rconClientFactory: RconClientFactoryPort | undefined;
+    clock: ClockPort;
+    random: RandomPort;
 
     constructor(
       instanceUuid: string,
@@ -181,10 +185,14 @@ let __fly_exp_4;
       globalConfiguration: GlobalConfigurationInstance,
       dockerProxyService?: InstanceLike["dockerProxyService"],
       httpClient?: HttpClientPort,
-      rconClientFactory?: RconClientFactoryPort
+      rconClientFactory?: RconClientFactoryPort,
+      clock: ClockPort = __fly_clock_0,
+      random: RandomPort = __fly_random_0
     ) {
       super();
       this.globalConfiguration = globalConfiguration;
+      this.clock = clock;
+      this.random = random;
       this.dockerProxyService = dockerProxyService;
       this.httpClient = httpClient;
       this.rconClientFactory = rconClientFactory;
@@ -246,7 +254,7 @@ let __fly_exp_4;
       this.startCount = 0;
       this.textOps = new instanceTextOpsModule.InstanceTextOps({
         absoluteCwdPath: () => this.absoluteCwdPath(),
-        randomUuid: () => __fly_random_0.uuid(),
+        randomUuid: () => this.random.uuid(),
         getInstanceUuid: () => this.instanceUuid,
         getConfig: () => this.config,
         getSteamCmdPath: () => paths.STEAM_CMD_PATH,
@@ -503,7 +511,7 @@ let __fly_exp_4;
     }
     started(process2: InstanceProcess) {
       this.isTerminalLineStart = true;
-      this.config.lastDatetime = __fly_clock_0.now();
+      this.config.lastDatetime = this.clock.now();
       const oe = this.config.terminalOption.pty ? "utf-8" : this.config.oe;
       process2.on("data", (payload: unknown) => {
         this.pushOutput((0, decodeProcessOutput.decodeProcessOutput)(payload, oe));

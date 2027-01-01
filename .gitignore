@@ -1,0 +1,12 @@
+node_modules/
+dist/
+data/
+logs/
+tmp/
+
+.nyc_output/
+coverage/
+
+sbom/
+lib/*
+!lib/README.md

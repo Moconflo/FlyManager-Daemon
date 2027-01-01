@@ -1,0 +1,14 @@
+#!/usr/bin/env sh
+# 提交前：仅对本次暂存文件运行增量 ESLint --fix + Prettier（lint-staged）。
+# 兼容两种布局：git 根 = 包根（切到 daemon/）或 git 根 = daemon/ 自身。
+root="$(git rev-parse --show-toplevel)"
+if [ -d "$root/daemon" ]; then
+  cd "$root/daemon" || exit 1
+else
+  cd "$root" || exit 1
+fi
+if [ -x node_modules/.bin/lint-staged ]; then
+  exec node_modules/.bin/lint-staged
+fi
+echo "[hooks] lint-staged 未安装：请先执行 ( cd daemon && npm ci )" >&2
+exit 1

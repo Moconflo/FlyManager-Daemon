@@ -1,0 +1,19 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "emitDeclarationOnly": true,
+    "rootDir": ".",
+    "outDir": "../dist/ts-tests",
+    "tsBuildInfoFile": "../dist/ts-tests/tsconfig.tests.tsbuildinfo"
+  },
+  "references": [
+    { "path": "./tsconfig.core.json" },
+    { "path": "./tsconfig.domain.json" },
+    { "path": "./tsconfig.interface.json" },
+    { "path": "./tsconfig.bootstrap.json" },
+    { "path": "./tsconfig.runtime.json" }
+  ],
+  "include": ["tests/**/*.ts"],
+  "exclude": ["node_modules", "../dist"]
+}

@@ -1,0 +1,20 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "rootDir": ".",
+    "outDir": "../dist/ts",
+    "tsBuildInfoFile": "../dist/ts/tsconfig.domain.tsbuildinfo"
+  },
+  "references": [{ "path": "./tsconfig.core.json" }],
+  "include": [
+    "instances/**/*.ts",
+    "files/**/*.ts",
+    "containers/**/*.ts",
+    "proxies/**/*.ts",
+    "scheduling/**/*.ts",
+    "security/**/*.ts",
+    "external-modules.d.ts"
+  ],
+  "exclude": ["node_modules", "../dist", "tests"]
+}

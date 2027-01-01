@@ -1,0 +1,40 @@
+name: daemon-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies (dev included)
+        run: npm ci
+
+      - name: Dependency audit (production, high+)
+        run: npm run audit:prod
+
+      - name: SBOM (production, CycloneDX)
+        run: |
+          mkdir -p sbom
+          npm run --silent sbom > sbom/daemon-sbom.cdx.json
+
+      - name: Upload production SBOM
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: daemon-sbom
+          path: sbom/daemon-sbom.cdx.json
+
+      - name: Local CI (single source of truth; ESLint/arch+selftest/any/casts/catch/format/typecheck/refs/strict/coverage/build/smoke/negative)
+        run: npm run ci

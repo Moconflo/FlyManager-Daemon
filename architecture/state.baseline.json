@@ -1,0 +1,5 @@
+{
+  "note": "共享可变状态基线：模块级 let/var、模块级工厂单例与对象状态；每条存量必须填写 reviewed 理由（见 ARCHITECTURE.md）。",
+  "singletons": [],
+  "reviewed": {}
+}

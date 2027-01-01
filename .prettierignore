@@ -1,0 +1,9 @@
+dist/
+node_modules/
+data/
+logs/
+tmp/
+coverage/
+.nyc_output/
+*.map
+src/module-contracts.generated.ts

@@ -1,0 +1,16 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "rootDir": ".",
+    "outDir": "../dist/ts",
+    "tsBuildInfoFile": "../dist/ts/tsconfig.bootstrap.tsbuildinfo"
+  },
+  "references": [
+    { "path": "./tsconfig.core.json" },
+    { "path": "./tsconfig.domain.json" },
+    { "path": "./tsconfig.interface.json" }
+  ],
+  "include": ["platform/daemon-bootstrap.ts", "external-modules.d.ts"],
+  "exclude": ["node_modules", "../dist", "tests"]
+}

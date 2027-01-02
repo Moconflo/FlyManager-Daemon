@@ -1,6 +1,7 @@
 import __fly_random_0 from "@flymanager/runtime-ports/random";
 import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import type { AccessGrantUuid, SessionId } from "@flymanager/contracts/brand-types";
+import type { ClockPort, RandomPort } from "@flymanager/contracts/types";
 /**
  * 上传会话管理（租约/取消/撤销）（files 模块）。
  */
@@ -52,6 +53,13 @@ let __fly_exp_0;
 
   class UploadSessionManager {
     sessions = new Map<string, UploadSession>();
+    clock: ClockPort;
+    random: RandomPort;
+
+    constructor(clock: ClockPort = __fly_clock_0, random: RandomPort = __fly_random_0) {
+      this.clock = clock;
+      this.random = random;
+    }
 
     begin(value: SessionIdentityInput, expiresAtValue: unknown): UploadSession {
       const instanceUuid = String(value.instanceUuid || "").trim();
@@ -63,14 +71,14 @@ let __fly_exp_0;
         throw new AppError("UPLOAD_SESSION_MANAGER_ERROR", "Upload session instance identity is incomplete");
       }
       const expiresAt = Number(expiresAtValue);
-      const now = __fly_clock_0.now();
+      const now = this.clock.now();
       if (!Number.isSafeInteger(expiresAt) || expiresAt <= now) {
         throw new AppError("UPLOAD_SESSION_MANAGER_ERROR", "Access denied: Upload session lease expired");
       }
       const session: UploadSession = {
         instanceUuid,
         accessGrantUuid,
-        sessionId: __fly_dep_2.asSessionId(__fly_random_0.uuid()),
+        sessionId: __fly_dep_2.asSessionId(this.random.uuid()),
       };
       const timer = setTimeout(() => this.cancel(session), Math.min(expiresAt - now, 2147483647));
       timer.unref?.();

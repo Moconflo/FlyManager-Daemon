@@ -3,7 +3,7 @@ import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import __fly_ext_0 from "crypto";
 import __fly_ext_1 from "path";
 
-import type { UploadWriterHandle } from "@flymanager/contracts/types";
+import type { ClockPort, RandomPort, UploadWriterHandle } from "@flymanager/contracts/types";
 
 import __fly_dep_0 from "../../shared/app-error.js";
 import __fly_dep_1 from "../../platform/log4js-max-log.js";
@@ -88,7 +88,11 @@ let __fly_exp_7;
     janitor: ReturnType<typeof setInterval> | null;
     exiting: boolean;
     static timeout: number;
-    constructor(flag2: boolean = true) {
+    clock: ClockPort;
+    random: RandomPort;
+    constructor(flag2: boolean = true, clock: ClockPort = __fly_clock_0, random: RandomPort = __fly_random_0) {
+      this.clock = clock;
+      this.random = random;
       this.uploads = new Map();
       this.cleanupPromise = null;
       this.exitPromise = null;
@@ -126,7 +130,7 @@ let __fly_exp_7;
       if (count5 > MAX_ACTIVE_UPLOAD_RESERVED_BYTES - num2) {
         throw new AppError("UPLOAD_MANAGER_ERROR", "Access denied: Node active upload reserved bytes limit exceeded");
       }
-      const v4 = __fly_random_0.uuid();
+      const v4 = this.random.uuid();
       stat.id = v4;
       this.uploads.set(v4, stat);
       return v4;
@@ -217,7 +221,7 @@ let __fly_exp_7;
       }
       return items;
     }
-    collectExpiredUploadKeys(count3: number = __fly_clock_0.now()): string[] {
+    collectExpiredUploadKeys(count3: number = this.clock.now()): string[] {
       const items2: string[] = [];
       for (const [item6, item7] of this.uploads.entries()) {
         if (!item7.isLeaseActive(count3) || count3 - item7.lastUpdate > UploadManager.timeout) {

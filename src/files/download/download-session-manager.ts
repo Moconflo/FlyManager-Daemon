@@ -1,5 +1,6 @@
 import __fly_random_0 from "@flymanager/runtime-ports/random";
 import type { AccessGrantUuid, SessionId } from "@flymanager/contracts/brand-types";
+import type { RandomPort } from "@flymanager/contracts/types";
 /**
  * 下载会话管理（授权/取消/撤销）（files 模块）。
  */
@@ -65,11 +66,16 @@ let __fly_exp_0;
 
   class DownloadSessionManager {
     sessions = new Map<string, DownloadSession>();
+    random: RandomPort;
+
+    constructor(random: RandomPort = __fly_random_0) {
+      this.random = random;
+    }
 
     begin(value: SessionIdentityInput | null | undefined): DownloadSession {
       const options: DownloadSession = {
         ...normalizeIdentity(value),
-        sessionId: __fly_dep_2.asSessionId(__fly_random_0.uuid()),
+        sessionId: __fly_dep_2.asSessionId(this.random.uuid()),
       };
       this.sessions.set(options.sessionId, options);
       return options;

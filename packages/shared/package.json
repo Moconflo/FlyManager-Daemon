@@ -1,0 +1,91 @@
+{
+  "name": "@flymanager/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "FlyManager daemon shared pure helpers (brand constructors, type guards, protocol constants, response helpers)",
+  "exports": {
+    "./access-grant-uuid": {
+      "types": "./dist/access-grant-uuid.d.ts",
+      "default": "./dist/access-grant-uuid.js"
+    },
+    "./array-unique": {
+      "types": "./dist/array-unique.d.ts",
+      "default": "./dist/array-unique.js"
+    },
+    "./assert-never": {
+      "types": "./dist/assert-never.d.ts",
+      "default": "./dist/assert-never.js"
+    },
+    "./daemon-capability": {
+      "types": "./dist/daemon-capability.d.ts",
+      "default": "./dist/daemon-capability.js"
+    },
+    "./daemon-protocol-event": {
+      "types": "./dist/daemon-protocol-event.d.ts",
+      "default": "./dist/daemon-protocol-event.js"
+    },
+    "./error-shape": {
+      "types": "./dist/error-shape.d.ts",
+      "default": "./dist/error-shape.js"
+    },
+    "./instance-uuid": {
+      "types": "./dist/instance-uuid.d.ts",
+      "default": "./dist/instance-uuid.js"
+    },
+    "./map-set-get": {
+      "types": "./dist/map-set-get.d.ts",
+      "default": "./dist/map-set-get.js"
+    },
+    "./protocol-version-min": {
+      "types": "./dist/protocol-version-min.d.ts",
+      "default": "./dist/protocol-version-min.js"
+    },
+    "./remove-trail": {
+      "types": "./dist/remove-trail.d.ts",
+      "default": "./dist/remove-trail.js"
+    },
+    "./response": {
+      "types": "./dist/response.d.ts",
+      "default": "./dist/response.js"
+    },
+    "./sanitize-client-error": {
+      "types": "./dist/sanitize-client-error.d.ts",
+      "default": "./dist/sanitize-client-error.js"
+    },
+    "./session-id": {
+      "types": "./dist/session-id.d.ts",
+      "default": "./dist/session-id.js"
+    },
+    "./sleep-format-time": {
+      "types": "./dist/sleep-format-time.d.ts",
+      "default": "./dist/sleep-format-time.js"
+    },
+    "./sleep": {
+      "types": "./dist/sleep.d.ts",
+      "default": "./dist/sleep.js"
+    },
+    "./task-id": {
+      "types": "./dist/task-id.d.ts",
+      "default": "./dist/task-id.js"
+    },
+    "./type-guards": {
+      "types": "./dist/type-guards.d.ts",
+      "default": "./dist/type-guards.js"
+    },
+    "./upload-token": {
+      "types": "./dist/upload-token.d.ts",
+      "default": "./dist/upload-token.js"
+    },
+    "./uuid-global-is": {
+      "types": "./dist/uuid-global-is.d.ts",
+      "default": "./dist/uuid-global-is.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../node_modules/typescript-native/bin/tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@flymanager/contracts": "*"
+  }
+}

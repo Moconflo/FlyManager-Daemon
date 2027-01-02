@@ -1,21 +1,4 @@
-/**
- * sleep / formatTime（shared 模块）。
- */
-function formatTime(value: number): string {
-  if (value < 60) {
-    return Math.round(value) + "s";
-  }
-  return Math.floor(value / 60) + "m " + Math.round(value % 60) + "s";
-}
+/** 兼容包装：实现位于 @flymanager/shared/sleep-format-time，保留原模块 specifier 以便测试夹具替换。 */
+import sharedModule from "@flymanager/shared/sleep-format-time";
 
-function sleep(value: number): Promise<void> {
-  return new Promise<void>((resolve) => {
-    setTimeout(resolve, value);
-  });
-}
-
-const api = {
-  formatTime,
-  sleep,
-};
-export default api;
+export default sharedModule;

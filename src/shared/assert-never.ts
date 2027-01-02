@@ -1,13 +1,4 @@
-/**
- * 穷尽检查助手：供可辨识联合/字面量联合的 switch 默认分支使用。
- * 运行期用于捕获未覆盖的新分支；类型层要求传入参数已收窄为 never。
- */
-function assertNever(value: never): never {
-  throw new Error("Unexpected variant: " + String(value));
-}
+/** 兼容包装：实现位于 @flymanager/shared/assert-never，保留原模块 specifier 以便测试夹具替换。 */
+import sharedModule from "@flymanager/shared/assert-never";
 
-const __fly_api = {
-  assertNever,
-};
-
-export default __fly_api;
+export default sharedModule;

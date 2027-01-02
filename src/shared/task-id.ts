@@ -1,16 +1,4 @@
-/**
- * 异步任务 ID 品牌构造器：把生成的字符串收窄为 TaskId。
- */
-import type { TaskId } from "@flymanager/contracts/brand-types";
+/** 兼容包装：实现位于 @flymanager/shared/task-id，保留原模块 specifier 以便测试夹具替换。 */
+import sharedModule from "@flymanager/shared/task-id";
 
-let __fly_exp_0;
-{
-  __fly_exp_0 = function asTaskId(value: string): TaskId {
-    return value as TaskId;
-  };
-}
-
-const __fly_api = {
-  asTaskId: __fly_exp_0,
-};
-export default __fly_api;
+export default sharedModule;

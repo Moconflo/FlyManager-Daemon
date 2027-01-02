@@ -5,6 +5,7 @@ import __fly_ext_0 from "os";
  */
 
 import type {
+  ClockPort,
   DockerOptions,
   EventTaskConfig,
   ExtraServiceConfig,
@@ -30,14 +31,18 @@ let __fly_exp_3;
 
   __fly_exp_3 = class InstanceConfig {
     [key: string]: unknown;
+    constructor(clock: ClockPort = __fly_clock_0) {
+      this.createDatetime = clock.now();
+      this.lastDatetime = clock.now();
+    }
     nickname = "Undefined";
     startCommand = "";
     stopCommand = "^C";
     cwd = ".";
     ie = "utf-8";
     oe = "utf-8";
-    createDatetime = __fly_clock_0.now();
-    lastDatetime = __fly_clock_0.now();
+    createDatetime = 0;
+    lastDatetime = 0;
     type: string = TYPE_UNIVERSAL;
     tag: string[] = [];
     endTime = 0;

@@ -71,6 +71,7 @@ export interface RestartProtectionContext {
   maxRestartWindowMinutes: number;
   globalRestartProtectionConfig?: { enabled?: boolean; timeWindowMinutes?: number; maxRestarts?: number } | undefined;
   restartStopMessage?: string | undefined;
+  now?: (() => number) | undefined;
 }
 
 import __fly_dep_0 from "../../shared/type-guards.js";
@@ -731,6 +732,7 @@ let __fly_exp_4;
         maxRestartWindowMinutes: config.MAX_RESTART_WINDOW_MINUTES,
         globalRestartProtectionConfig: this.globalConfiguration.config.restartProtectionConfig,
         restartStopMessage: this.globalConfiguration.config.restartStopMessage,
+        now: () => this.clock.now(),
       };
     }
     initRestartProtection(): void {

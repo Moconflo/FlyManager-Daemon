@@ -7,7 +7,7 @@ import __fly_ext_3 from "stream";
  * 快速安装任务（下载/解压/应用配置/更新）（scheduling 模块）。
  */
 import type { Readable, Writable } from "node:stream";
-import type { InstanceBaseStatic, InstanceConfig, LoggerLike } from "@flymanager/contracts/types";
+import type { InstanceBaseStatic, InstanceConfig, LoggerLike, RandomPort } from "@flymanager/contracts/types";
 import type { InstanceQuickInstallTarget } from "@flymanager/contracts/instance-targets";
 import type { FsExtraModule, I18nextModule } from "../module-shapes.js";
 
@@ -117,6 +117,7 @@ let __fly_exp_3;
     buildParams: QuickInstallBuildParams;
     allowedSensitiveFields: string[];
     instance: InstanceQuickInstallTarget;
+    random: RandomPort;
     isInitInstance: boolean;
     TMP_ZIP_NAME = "mcsm_install_package.zip";
     ZIP_CONFIG_JSON = "mcsystem-config.json";
@@ -137,7 +138,8 @@ let __fly_exp_3;
       buildParams: unknown,
       instanceRef?: InstanceQuickInstallTarget,
       allowedSensitiveFields: string[] = [],
-      instanceTasks?: InstanceTasksInstance
+      instanceTasks?: InstanceTasksInstance,
+      random: RandomPort = __fly_random_0
     ) {
       super();
       this.instanceName = instanceName;
@@ -145,12 +147,13 @@ let __fly_exp_3;
       this.buildParams = asRecord(buildParams);
       this.allowedSensitiveFields = allowedSensitiveFields;
       this.instanceTasks = instanceTasks;
+      this.random = random;
       this.progressMeter = new DownloadProgressMeter();
       this.downloadProgress = this.progressMeter.snapshot;
       this.isInitInstance = !instanceRef;
       this.instance = instanceRef ?? this.createInstance(instanceName);
       this.taskId = __fly_dep_15.asTaskId(
-        QuickInstallTask.TYPE + "-" + this.instance.instanceUuid + "-" + __fly_random_0.uuid()
+        QuickInstallTask.TYPE + "-" + this.instance.instanceUuid + "-" + this.random.uuid()
       );
       this.type = QuickInstallTask.TYPE;
       this.extName = path.extname(this.targetLink ?? "") || ".zip";

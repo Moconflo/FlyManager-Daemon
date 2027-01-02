@@ -25,6 +25,7 @@ const CONTRACTS_DIST = path.join(ROOT, "packages", "contracts", "dist");
 const PORTS_DIST = path.join(ROOT, "packages", "ports", "dist");
 const DOMAIN_DIST = path.join(ROOT, "packages", "domain", "dist");
 const SHARED_DIST = path.join(ROOT, "packages", "shared", "dist");
+const PLATFORM_DIST = path.join(ROOT, "packages", "platform", "dist");
 const BASELINE_FILE = path.join(ROOT, "architecture", "public-api.baseline.json");
 const UPDATE = process.argv.includes("--update");
 
@@ -159,12 +160,27 @@ function sharedDeclarations() {
     .filter(Boolean);
 }
 
+function platformDeclarations() {
+  return walkDeclarations(PLATFORM_DIST)
+    .map((file) => {
+      const rel = path.relative(PLATFORM_DIST, file).replace(/\\/g, "/");
+      const base = rel.replace(/\.d\.ts$/, "");
+      if (!fs.existsSync(path.join(ROOT, "packages", "platform", "src", base + ".ts"))) {
+        return null;
+      }
+      const text = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+      return ["platform/" + rel, sha256(text)];
+    })
+    .filter(Boolean);
+}
+
 const declarations = [
   ...daemonDeclarations(),
   ...contractsDeclarations(),
   ...portsDeclarations(),
   ...domainDeclarations(),
   ...sharedDeclarations(),
+  ...platformDeclarations(),
 ].sort(([a], [b]) => a.localeCompare(b));
 
 if (declarations.length === 0) {

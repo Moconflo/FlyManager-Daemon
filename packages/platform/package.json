@@ -1,0 +1,54 @@
+{
+  "name": "@flymanager/platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "FlyManager daemon platform adapters (fs-extra, dockerode, pidusage, rcon, iconv, cpu info, log summarization)",
+  "exports": {
+    "./cpu-system-info": {
+      "types": "./dist/cpu-system-info.d.ts",
+      "default": "./dist/cpu-system-info.js"
+    },
+    "./docker-client": {
+      "types": "./dist/docker-client.d.ts",
+      "default": "./dist/docker-client.js"
+    },
+    "./file-system": {
+      "types": "./dist/file-system.d.ts",
+      "default": "./dist/file-system.js"
+    },
+    "./iconv-lite": {
+      "types": "./dist/iconv-lite.d.ts",
+      "default": "./dist/iconv-lite.js"
+    },
+    "./process-usage": {
+      "types": "./dist/process-usage.d.ts",
+      "default": "./dist/process-usage.js"
+    },
+    "./pty-path-frpc": {
+      "types": "./dist/pty-path-frpc.d.ts",
+      "default": "./dist/pty-path-frpc.js"
+    },
+    "./rcon-client": {
+      "types": "./dist/rcon-client.d.ts",
+      "default": "./dist/rcon-client.js"
+    },
+    "./summarize-for-log": {
+      "types": "./dist/summarize-for-log.d.ts",
+      "default": "./dist/summarize-for-log.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../node_modules/typescript-native/bin/tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@flymanager/contracts": "*",
+    "@flymanager/runtime-ports": "*",
+    "dockerode": "^5.0.1",
+    "fs-extra": "^9.0.1",
+    "iconv-lite": "^0.6.2",
+    "os-utils": "0.0.14",
+    "pidusage": "^2.0.21",
+    "rcon-srcds": "^2.1.0"
+  }
+}

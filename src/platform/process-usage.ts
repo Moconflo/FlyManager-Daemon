@@ -1,21 +1,4 @@
-/**
- * 进程资源采样适配器：把 pidusage 归一化为 ProcessUsagePort。
- */
-import pidusage from "pidusage";
-import type { ProcessUsagePort } from "@flymanager/contracts/types";
+/** 兼容包装：实现位于 @flymanager/platform/process-usage，保留原模块 specifier 以便测试夹具替换。 */
+import platformModule from "@flymanager/platform/process-usage";
 
-let __fly_exp_0;
-{
-  __fly_exp_0 = function createProcessUsage(): ProcessUsagePort {
-    return {
-      get(pid) {
-        return pidusage(pid);
-      },
-    };
-  };
-}
-
-const __fly_api = {
-  createProcessUsage: __fly_exp_0,
-};
-export default __fly_api;
+export default platformModule;

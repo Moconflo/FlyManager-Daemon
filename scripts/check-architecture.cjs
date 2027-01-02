@@ -350,13 +350,7 @@ function checkSpecifiers(modules, edges, externals, deps) {
     const text = fs.readFileSync(file, "utf8");
     for (const match of text.matchAll(typeImportRe)) {
       const from = match[1];
-      if (
-        from.startsWith("node:") ||
-        from.startsWith(".") ||
-        from === "@flymanager/contracts" ||
-        from.startsWith("@flymanager/contracts/")
-      )
-        continue;
+      if (from.startsWith("node:") || from.startsWith(".") || from.startsWith("@flymanager/")) continue;
       const moduleId = rel.replace(/^src\//, "").replace(/\.ts$/, "");
       const category = moduleId.split("/")[0];
       const allowed = ADAPTER_CONFINEMENT[from];

@@ -637,6 +637,10 @@ export interface InstanceRuntime {
 
 /** 组合根注入到实例的端口集合（InstanceLike 的组合部件）。 */
 export interface InstanceInjectedServices {
+  /** 组合根注入的时钟端口；实例目标可从此读取注入时间。 */
+  clock?: ClockPort | undefined;
+  /** 组合根注入的随机标识端口。 */
+  random?: RandomPort | undefined;
   /** 组合根注入的出站 HTTP 客户端（仅需要下载的安装路径使用）。 */
   httpClient?: HttpClientPort | undefined;
   /** 组合根注入的 RCON 客户端工厂（仅启用 RCON 的实例使用）。 */

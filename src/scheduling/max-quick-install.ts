@@ -1,4 +1,5 @@
 import __fly_random_0 from "@flymanager/runtime-ports/random";
+import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import __fly_ext_0 from "../platform/file-system.js";
 import __fly_ext_1 from "i18next";
 import __fly_ext_2 from "path";
@@ -408,7 +409,7 @@ let __fly_exp_3;
       allowedSensitiveFields,
       instanceTasks
     );
-    utils.TaskCenter.addTask(task);
+    utils.TaskCenter.addTask(task, () => task.instance.clock?.now() ?? __fly_clock_0.now());
     return task;
   };
 

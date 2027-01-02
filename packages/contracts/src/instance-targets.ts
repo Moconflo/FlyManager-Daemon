@@ -56,7 +56,7 @@ export type InstanceGeneralUpdateTarget = InstanceUpdateTarget &
 export type InstanceQuickInstallTarget = InstanceUpdateTarget &
   Pick<InstanceIdentity, "status"> &
   Pick<InstanceRuntime, "asynchronousTask" | "parameters" | "resetConfigWithoutDocker" | "failure"> &
-  Pick<InstanceInjectedServices, "httpClient">;
+  Pick<InstanceInjectedServices, "clock" | "httpClient">;
 
 /** 安装命令所需的最小实例面：QuickInstall 面 + 工作目录/锁。 */
 export type InstanceInstallTarget = InstanceQuickInstallTarget & Pick<InstanceRuntime, "setLock" | "hasCwdPath">;

@@ -46,7 +46,7 @@
     "@flymanager/runtime-ports": "*",
     "dockerode": "^5.0.1",
     "fs-extra": "^9.0.1",
-    "iconv-lite": "^0.6.2",
+    "iconv-lite": "^1.1.0",
     "os-utils": "0.0.14",
     "pidusage": "^2.0.21",
     "rcon-srcds": "^2.1.0"

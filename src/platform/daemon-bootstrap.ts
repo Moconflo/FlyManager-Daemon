@@ -128,6 +128,8 @@ let __fly_exp_0;
     __fly_ext_7
   );
   const transferServices = {
+    clock: __fly_ext_6,
+    random: __fly_ext_7,
     instanceTasks,
     globalConfiguration,
     proxyService,

@@ -34,13 +34,15 @@ import type { GlobalConfigurationInstance } from "../platform/global-config.js";
 import type { DockerProxyServiceInstance } from "../proxies/docker-proxy-service.js";
 import type { UploadManagerInstance } from "../files/upload/upload-manager.js";
 import type { PublicDownloadServiceInstance } from "../files/download/max-concurrent-public.js";
-import type { ProcessUsagePort } from "@flymanager/contracts/types";
+import type { ClockPort, ProcessUsagePort, RandomPort } from "@flymanager/contracts/types";
 
 /**
  * 导航运行时装配所需的服务：直接使用各真实实现类的实例类型，
  * 使导出的声明可以命名，避免引用其他模块的私有结构类型。
  */
 interface NavigationServices {
+  clock?: ClockPort;
+  random?: RandomPort;
   instanceTasks?: InstanceTasksInstance;
   globalConfiguration?: GlobalConfigurationInstance;
   proxyService?: DockerProxyServiceInstance;

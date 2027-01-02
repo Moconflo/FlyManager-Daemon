@@ -1,4 +1,5 @@
 import __fly_clock_0 from "@flymanager/runtime-ports/clock";
+import type { ClockPort } from "@flymanager/contracts/types";
 import type MaxActiveMissionsModule from "../security/max-active-missions.js";
 
 interface StreamSocket {
@@ -65,9 +66,11 @@ let __fly_exp_0;
       missionPassport?: MissionPassport;
       instanceTasks?: InstanceTasksInstance;
       globalConfiguration?: GlobalConfigurationInstance;
+      clock?: ClockPort;
     }
   ): void {
     const navigation = { routerApp };
+    const clock = services?.clock ?? __fly_clock_0;
     const globalConfiguration = services?.globalConfiguration;
     if (!globalConfiguration)
       throw new AppError("SERVICE_NOT_CONFIGURED", "[server/stream-routes] globalConfiguration service is required");
@@ -109,7 +112,7 @@ let __fly_exp_0;
         streamLease2.leaseExpiryTimer = undefined;
       }
     }
-    function callback4(payload6: StreamSession, event: number = __fly_clock_0.now()) {
+    function callback4(payload6: StreamSession, event: number = clock.now()) {
       const streamInstance = callback(payload6);
       const removeExpiredStreamLeases = (0, instance2.removeExpiredStreamLeases)(streamInstance, event);
       for (const item of removeExpiredStreamLeases) {
@@ -140,7 +143,7 @@ let __fly_exp_0;
         callback5(item23);
         return;
       }
-      const max = Math.max(0, getNextStreamLeaseExpiresAt - __fly_clock_0.now());
+      const max = Math.max(0, getNextStreamLeaseExpiresAt - clock.now());
       streamLease.leaseExpiryTimer = setTimeout(() => {
         streamLease.leaseExpiryTimer = undefined;
         callback4(item23);

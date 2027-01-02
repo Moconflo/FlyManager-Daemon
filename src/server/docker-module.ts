@@ -1,4 +1,5 @@
 import __fly_random_0 from "@flymanager/runtime-ports/random";
+import type { RandomPort } from "@flymanager/contracts/types";
 import __fly_ext_0 from "../platform/file-system.js";
 import __fly_ext_1 from "path";
 /**
@@ -52,9 +53,10 @@ let __fly_exp_0;
   const socketBase = __fly_dep_4;
   function register(
     routerApp: NavigationRouter["routerApp"],
-    services?: { globalConfiguration?: GlobalConfigurationInstance }
+    services?: { globalConfiguration?: GlobalConfigurationInstance; random?: RandomPort }
   ): void {
     const navigation = { routerApp };
+    const random = services?.random ?? __fly_random_0;
     const globalConfiguration = services?.globalConfiguration;
     if (!globalConfiguration)
       throw new AppError("SERVICE_NOT_CONFIGURED", "[server/docker-module] globalConfiguration service is required");
@@ -117,7 +119,7 @@ let __fly_exp_0;
         const name = ack.name;
         const tag = ack.tag;
         const workspace = (() => {
-          const id = __fly_random_0.uuid();
+          const id = random.uuid();
           const tmpRoot = path.normalize(path.join(process.cwd(), "tmp"));
           const dir = path.normalize(path.join(tmpRoot, id));
           fsExtra.mkdirSync(tmpRoot, { recursive: true, mode: 448 });

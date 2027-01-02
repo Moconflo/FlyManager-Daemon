@@ -1,5 +1,5 @@
 import __fly_ext_0 from "path";
-import type { ProcessUsagePort, RestartProtectionOverrides } from "@flymanager/contracts/types";
+import type { ClockPort, ProcessUsagePort, RestartProtectionOverrides } from "@flymanager/contracts/types";
 
 import type { InstanceTasksInstance } from "../../instances/lifecycle/instance-tasks.js";
 import type { GlobalConfigurationInstance } from "../../platform/global-config.js";
@@ -103,6 +103,7 @@ let __fly_exp_1;
       instanceTasks?: InstanceTasksInstance;
       globalConfiguration?: GlobalConfigurationInstance;
       processUsage?: ProcessUsagePort;
+      clock?: ClockPort;
     }
   ): void {
     const navigation = { routerApp };
@@ -624,6 +625,7 @@ let __fly_exp_1;
     });
 
     opsRoutes.register(routerApp, {
+      clock: services?.clock,
       socket,
       getInstance: (uuid: string) => instanceTasks.getInstance(uuid),
       quickInstallTaskType: file.QuickInstallTask.TYPE,

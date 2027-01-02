@@ -2,6 +2,7 @@
  * passport 路由（任务/下载/上传/授权码）（security 模块）。
  */
 import __fly_clock_0 from "@flymanager/runtime-ports/clock";
+import type { ClockPort } from "@flymanager/contracts/types";
 import type MaxActiveMissionsModule from "../security/max-active-missions.js";
 
 /** passport 任务的 parameter（面板下发；字段随任务类型不同）。 */
@@ -98,9 +99,11 @@ let __fly_exp_0;
       pathLocks?: PathLockCoordinator;
       missionPassport?: MissionPassport;
       uploadManager?: UploadManagerInstance;
+      clock?: ClockPort;
     }
   ): void {
     const navigation = { routerApp };
+    const clock = services?.clock ?? __fly_clock_0;
     const socket = __fly_dep_1;
     let localMissionPassport: MissionPassport | null = null;
     function getMissionPassport(): MissionPassport {
@@ -164,10 +167,10 @@ let __fly_exp_0;
           ...normalizedParameter,
           instanceUuid,
           ...(accessGrantUuid ? { accessGrantUuid } : {}),
-          leaseExpiresAt: instance2.normalizeStreamLeaseExpiresAt(parameter?.leaseExpiresAt, __fly_clock_0.now()),
+          leaseExpiresAt: instance2.normalizeStreamLeaseExpiresAt(parameter?.leaseExpiresAt, clock.now()),
         };
       }
-      const now = __fly_clock_0.now();
+      const now = clock.now();
       const start = now;
       const end = Math.min(
         now + 300000,

@@ -31,7 +31,7 @@ import __fly_dep_18 from "../../files/upload/upload-session-manager.js";
 import __fly_dep_19 from "./instance-file-download-routes.js";
 import __fly_dep_20 from "../../shared/type-guards.js";
 import __fly_dep_21 from "../../shared/upload-token.js";
-import type { Result } from "@flymanager/contracts/types";
+import type { ClockPort, RandomPort, Result } from "@flymanager/contracts/types";
 
 /** formidable 解析出的上传文件面（本模块实际读取的字段）。 */
 interface UploadedFile {
@@ -81,6 +81,8 @@ type FileLockCoordinatorInstance = InstanceType<typeof __fly_dep_6.FileLockCoord
 
 /** 文件路由与上传中间件共享的传输服务（由组合根注入）。 */
 interface TransferServices {
+  clock?: ClockPort;
+  random?: RandomPort;
   ticketMonitor?: DownloadTicketMonitorInstance;
   downloadSessions?: DownloadSessionManagerInstance;
   uploadSessions?: UploadSessionManagerInstance;
@@ -131,6 +133,12 @@ let __fly_exp_1;
   let transferUploadSessions: UploadSessionManagerInstance | null = null;
   let transferPathLocks: FileLockCoordinatorInstance | null = null;
   let transferServices: TransferServices | null = null;
+  function getClock(): ClockPort {
+    return transferServices?.clock ?? __fly_clock_0;
+  }
+  function getRandom(): RandomPort {
+    return transferServices?.random ?? __fly_random_0;
+  }
   __fly_exp_0 = (services: TransferServices = {}): void => {
     transferServices = services;
   };
@@ -143,13 +151,13 @@ let __fly_exp_1;
   function getDownloadSessions(): DownloadSessionManagerInstance {
     const injected = transferServices?.downloadSessions;
     if (injected) return injected;
-    transferDownloadSessions ||= new downloadSessionModule.DownloadSessionManager();
+    transferDownloadSessions ||= new downloadSessionModule.DownloadSessionManager(getRandom());
     return transferDownloadSessions;
   }
   function getUploadSessions(): UploadSessionManagerInstance {
     const injected = transferServices?.uploadSessions;
     if (injected) return injected;
-    transferUploadSessions ||= new uploadSessionModule.UploadSessionManager();
+    transferUploadSessions ||= new uploadSessionModule.UploadSessionManager(getClock(), getRandom());
     return transferUploadSessions;
   }
   const fileLockModule = __fly_dep_6;
@@ -301,7 +309,7 @@ let __fly_exp_1;
       status: status,
       message: (0, utils.sanitizeClientErrorPayload)(event, items),
       data: (0, utils.sanitizeClientErrorPayload)(event2, items),
-      time: __fly_clock_0.now(),
+      time: getClock().now(),
       ...(code ? { code: code } : {}),
     };
   }
@@ -595,8 +603,8 @@ let __fly_exp_1;
               getGlobalConfiguration(),
               getUploadManager()
             );
-            writer2.stopToken = __fly_dep_21.asUploadStopToken(__fly_random_0.uuid());
-            writer2.resumeToken = __fly_dep_21.asUploadResumeToken(__fly_random_0.uuid());
+            writer2.stopToken = __fly_dep_21.asUploadStopToken(getRandom().uuid());
+            writer2.resumeToken = __fly_dep_21.asUploadResumeToken(getRandom().uuid());
             getUploadSessions().assertActive(uploadSession2);
             const id2 = getUploadManager().add(writer2);
             try {

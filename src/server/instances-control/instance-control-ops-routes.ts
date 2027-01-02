@@ -71,6 +71,7 @@ interface OpsProcessConfigInfo {
 }
 
 interface OpsDeps {
+  clock?: ClockPort | undefined;
   socket: {
     response(payload: unknown, data: unknown): void;
     responseError(payload: unknown, err: unknown, options?: { disablePrint?: boolean }): void;
@@ -98,6 +99,7 @@ interface OpsDeps {
 }
 
 import __fly_clock_0 from "@flymanager/runtime-ports/clock";
+import type { ClockPort } from "@flymanager/contracts/types";
 import __fly_dep_0 from "../../shared/app-error.js";
 let __fly_exp_0;
 {
@@ -109,6 +111,7 @@ let __fly_exp_0;
     rawDeps: OpsDeps
   ): void {
     const deps = rawDeps;
+    const clock = deps.clock ?? __fly_clock_0;
     const navigation = { routerApp };
     navigation.routerApp.on("instance/query_asynchronous", (payload18: unknown, ack17: OpsAck) => {
       const parameter2 = ack17.parameter;
@@ -237,7 +240,7 @@ let __fly_exp_0;
           await flag7.execPreset("stop");
         }
         flag7.config.isSuspended = true;
-        flag7.config.suspendedAt = __fly_clock_0.now();
+        flag7.config.suspendedAt = clock.now();
         flag7.config.suspendedBy = suspendedBy;
         flag7.config.suspendReason = suspendReason;
         await flag7.parameters(flag7.config);

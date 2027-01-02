@@ -1,5 +1,5 @@
 {
   "note": "发布基线：记录已发布版本与公共 API 基线摘要；API 变化必须提升 package.json 版本后运行 npm run release:update。",
-  "version": "4.41.0",
-  "apiDigest": "a53b1a75f51a4d940ee1b42338fdb155383dc8801981d0b366e7cfd4a69d4cef"
+  "version": "4.42.0",
+  "apiDigest": "04a68649655955a6a70a92b94983c74e06cf72d5da45467cfbb1bb26f6b6cf19"
 }

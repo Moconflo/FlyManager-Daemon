@@ -6,6 +6,7 @@ import * as __fly_ext_0 from "zod";
  * config / axios / log / utils / AppError 与池容量常量，保持原错误码、归一化字段与校验
  * 顺序不变。服务类保留公开方法并委托到本模块。
  */
+import __fly_assert_never_0 from "../shared/assert-never.js";
 import type { ClockPort } from "@flymanager/contracts/types";
 import type { AppErrorCode } from "@flymanager/contracts/error-codes";
 import type { LoggerLike } from "@flymanager/contracts/types";
@@ -238,11 +239,17 @@ let __fly_exp_3;
         timeoutMs: 8000,
       });
       poolRecord.lastCheckedAt = this.ctx.clock.now();
-      if (validationResult.ok) {
-        poolRecord.status = "available";
-        poolRecord.consecutiveFailures = 0;
-        poolRecord.lastSuccessAt = poolRecord.lastCheckedAt;
-        poolRecord.lastError = undefined;
+      switch (validationResult.ok) {
+        case true:
+          poolRecord.status = "available";
+          poolRecord.consecutiveFailures = 0;
+          poolRecord.lastSuccessAt = poolRecord.lastCheckedAt;
+          poolRecord.lastError = undefined;
+          break;
+        case false:
+          break;
+        default:
+          __fly_assert_never_0.assertNever(validationResult);
       }
       return validationResult;
     }

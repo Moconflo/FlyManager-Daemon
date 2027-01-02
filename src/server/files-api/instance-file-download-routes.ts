@@ -8,6 +8,7 @@
 import * as zod from "zod";
 import type { AppErrorCode } from "@flymanager/contracts/error-codes";
 import type { InstanceDownloadTarget } from "@flymanager/contracts/instance-targets";
+import type { Result } from "@flymanager/contracts/types";
 import type maxActiveMissionsModule from "../../security/max-active-missions.js";
 import type downloadTicketMonitorModule from "../../files/download/download-ticket-monitor.js";
 import type downloadSessionManagerModule from "../../files/download/download-session-manager.js";
@@ -96,25 +97,35 @@ let __fly_exp_0;
       allowBackupReadonlyAfterInstanceEnd: zod.z.unknown().optional(),
     })
     .passthrough();
-  /** 任务登记参数来自客户端；zod 校验必需字段后再按真实实现类型收窄。 */
+  /** 任务登记参数来自客户端；zod 校验必需字段后返回 Result，调用方统一转换为 AppError。 */
+  function parseDownloadMission(mission: DownloadMissionRecord): Result<DownloadMission, string> {
+    const parsed = downloadMissionParameterSchema.safeParse(mission.parameter);
+    if (!parsed.success) {
+      return { ok: false, error: "Access denied: No task found" };
+    }
+    const parameter = parsed.data;
+    return {
+      ok: true,
+      value: {
+        parameter: {
+          instanceUuid: parameter.instanceUuid,
+          fileName: parameter.fileName,
+          accessGrantUuid: asString(parameter.accessGrantUuid),
+          accessLeaseExpiresAt: parameter.accessLeaseExpiresAt,
+          allowBackupReadonlyAfterInstanceEnd: parameter.allowBackupReadonlyAfterInstanceEnd,
+        },
+      },
+    };
+  }
   function readDownloadMission(
     mission: DownloadMissionRecord,
     AppError: DownloadRoutesDeps["AppError"]
   ): DownloadMission {
-    const parsed = downloadMissionParameterSchema.safeParse(mission.parameter);
-    if (!parsed.success) {
-      throw new AppError("FILE_TASK_NOT_FOUND", "Access denied: No task found");
+    const parsed = parseDownloadMission(mission);
+    if (!parsed.ok) {
+      throw new AppError("FILE_TASK_NOT_FOUND", parsed.error);
     }
-    const parameter = parsed.data;
-    return {
-      parameter: {
-        instanceUuid: parameter.instanceUuid,
-        fileName: parameter.fileName,
-        accessGrantUuid: asString(parameter.accessGrantUuid),
-        accessLeaseExpiresAt: parameter.accessLeaseExpiresAt,
-        allowBackupReadonlyAfterInstanceEnd: parameter.allowBackupReadonlyAfterInstanceEnd,
-      },
-    };
+    return parsed.value;
   }
   function register(router: DownloadRouterLike, deps: DownloadRoutesDeps): void {
     const {

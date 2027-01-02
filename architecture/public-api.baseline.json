@@ -26,7 +26,7 @@
     "contracts/instance-targets.d.ts": "718b8059c35cefa1bd59fa027d1ba9d88a1757ff2f6fe523f32c1b96592e7dc7",
     "contracts/result.d.ts": "089d48e92afe7acbcac1fa48480a639f7c8024aa0b580e498d48b4a93b7546d3",
     "contracts/types.d.ts": "3e4466c3b69f2382a6546ada4c3f541765e6da10b98702829f673839251864c7",
-    "files/archive/archive-codec.d.ts": "3bf97d7d1d001d04edb13ef0f738e4b30fe52ccfc9555794a2ebe05ea17651a7",
+    "files/archive/archive-codec.d.ts": "b2e227bcfdf79edc1c5fa28c466d4fb070aed08b46666c3f3b17feedfede2a5d",
     "files/archive/archive-security.d.ts": "3326e008d40addc27a27b192283fa59930b4b20a95a5d81d4c73612c4974f3ae",
     "files/archive/is-zip-format.d.ts": "cecd2cbbf4d6a92083aa6323d242d79d4d26188b3ccf9ac2ad78d6b370cca246",
     "files/download/dns-max-public.d.ts": "42ca5518d691f9d3916974917e9698581216b08a69f7674b8a2f641946e5bb2b",

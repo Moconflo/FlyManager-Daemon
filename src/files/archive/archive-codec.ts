@@ -1,4 +1,5 @@
 import __fly_random_0 from "@flymanager/runtime-ports/random";
+import type { ProcessPort, RandomPort } from "@flymanager/contracts/types";
 import __fly_process_0 from "@flymanager/runtime-ports/process";
 import __fly_ext_2 from "../../platform/file-system.js";
 import __fly_ext_3 from "i18next";
@@ -31,7 +32,6 @@ let __fly_exp_1;
     stderr: string;
   }
   __fly_exp_0 = __fly_exp_1 = undefined;
-  const childProcess = __fly_process_0;
   const fsExtra = __fly_ext_2;
   const utils = __fly_dep_2;
   const i18next = __fly_ext_3 as unknown as I18nextModule;
@@ -78,7 +78,7 @@ let __fly_exp_1;
       throw new AppError("ARCHIVE_CODEC_ERROR", options.invalidName);
     }
   }
-  function callback2(event2: ArchiveCommand): Promise<boolean> {
+  function callback2(event2: ArchiveCommand, processPort: ProcessPort = __fly_process_0): Promise<boolean> {
     const dirname = path.dirname(event2.archivePath);
     log.default.info(
       "[archive-tool] " + paths.GOLANG_ZIP_PATH + " " + event2.arguments.join(" ") + " (cwd=" + dirname + ")"
@@ -88,7 +88,9 @@ let __fly_exp_1;
       event2.arguments,
       dirname,
       paths.ZIP_TIMEOUT_SECONDS,
-      event2.encoding
+      event2.encoding,
+      {},
+      processPort
     );
     processWrapper.setErrMsg(options);
     return processWrapper.start();
@@ -110,7 +112,11 @@ let __fly_exp_1;
       return String(err22);
     }
   }
-  async function callback5(filePath122: string, output2: string): Promise<boolean> {
+  async function callback5(
+    filePath122: string,
+    output2: string,
+    processPort: ProcessPort = __fly_process_0
+  ): Promise<boolean> {
     const dirname2 = path.dirname(filePath122);
     const items3 = ["x", filePath122, "-o" + output2, "-aoa"];
     const filePath = ['"' + paths.SEVEN_ZIP_PATH + '"', ...items3.map((item2: string) => '"' + item2 + '"')].join(" ");
@@ -123,7 +129,7 @@ let __fly_exp_1;
       );
       const result = await (function (value10: string[], cwd: string): Promise<ArchiveExecResult> {
         return new Promise((callback6, reject) => {
-          (0, childProcess.execFile)(
+          (0, processPort.execFile)(
             paths.SEVEN_ZIP_PATH,
             value10,
             {
@@ -245,7 +251,12 @@ let __fly_exp_1;
     // eslint-disable-next-line no-var -- 保持 var 提升语义
     var value16: string;
   }
-  async function callback7(filePath123: string, output3: string, event3?: string): Promise<boolean> {
+  async function callback7(
+    filePath123: string,
+    output3: string,
+    event3?: string,
+    processPort: ProcessPort = __fly_process_0
+  ): Promise<boolean> {
     (function (value20: string) {
       if (!(0, archive2.isZipFormat)(value20)) {
         throw new AppError(
@@ -272,7 +283,8 @@ let __fly_exp_1;
               "--code=" + encoding,
             ],
           };
-        })(filePath123, output3, event3)
+        })(filePath123, output3, event3),
+        processPort
       );
     } catch (err3) {
       const fn43 = callback4(err3);
@@ -294,7 +306,9 @@ let __fly_exp_1;
     items6: string[],
     value22: string,
     value23: Record<string, unknown> = {},
-    globalConfigurationArg?: GlobalConfigurationInstance
+    globalConfigurationArg?: GlobalConfigurationInstance,
+    processPort: ProcessPort = __fly_process_0,
+    random: RandomPort = __fly_random_0
   ): Promise<boolean> {
     const globalConfiguration = globalConfigurationArg;
     if (!globalConfiguration)
@@ -322,7 +336,7 @@ let __fly_exp_1;
         options2,
         value23.allowDirectories === true
       );
-      const filePath8 = path.join(filePath7, ".flymanager-result-" + __fly_random_0.uuid() + ".zip");
+      const filePath8 = path.join(filePath7, ".flymanager-result-" + random.uuid() + ".zip");
       const result2 = await callback2(
         (function (archivePath2, items7, encoding2 = utf8) {
           if (items7.length === 0) {
@@ -338,7 +352,8 @@ let __fly_exp_1;
               ...items7.map((item6: string) => "--file=" + path.basename(item6)),
             ],
           };
-        })(filePath8, stagedSources, value22)
+        })(filePath8, stagedSources, value22),
+        processPort
       );
       if (result2 !== true) {
         throw new AppError("ARCHIVE_CODEC_ERROR", "DMN-06: compression tool did not produce an archive");
@@ -359,7 +374,8 @@ let __fly_exp_1;
     filePath9: string,
     value26?: string,
     value27?: unknown,
-    globalConfigurationArg?: GlobalConfigurationInstance
+    globalConfigurationArg?: GlobalConfigurationInstance,
+    processPort: ProcessPort = __fly_process_0
   ): Promise<boolean> {
     const globalConfiguration = globalConfigurationArg;
     if (!globalConfiguration)
@@ -393,23 +409,23 @@ let __fly_exp_1;
       if (isZipFormat) {
         if (check7zipStatus) {
           try {
-            await callback5(filePath12, output);
+            await callback5(filePath12, output, processPort);
           } catch (err4) {
             await fsExtra.remove(output);
             output = path.join(filePath11, "fallback-output");
             await fsExtra.mkdir(output, {
               mode: 448,
             });
-            await callback7(filePath12, output, value26 || utf8);
+            await callback7(filePath12, output, value26 || utf8, processPort);
           }
         } else {
-          await callback7(filePath12, output, value26 || utf8);
+          await callback7(filePath12, output, value26 || utf8, processPort);
         }
       } else {
         if (!check7zipStatus) {
           throw new AppError("ARCHIVE_CODEC_ERROR", "DMN-06: legacy archive extractor is unavailable");
         }
-        await callback5(filePath12, output);
+        await callback5(filePath12, output, processPort);
       }
       await (0, archive.assertExtractedTreeSafe)(output, filePath10, options3);
       await (0, archive.mergeIsolatedTree)(output, filePath10, options3, fileOwnerOf(value27));

@@ -60,6 +60,34 @@
     "./proxies/redact-proxy-service": {
       "types": "./dist/proxies/redact-proxy-service.d.ts",
       "default": "./dist/proxies/redact-proxy-service.js"
+    },
+    "./instances/lifecycle/get-player-refresh": {
+      "types": "./dist/instances/lifecycle/get-player-refresh.d.ts",
+      "default": "./dist/instances/lifecycle/get-player-refresh.js"
+    },
+    "./instances/lifecycle/instance-module": {
+      "types": "./dist/instances/lifecycle/instance-module.d.ts",
+      "default": "./dist/instances/lifecycle/instance-module.js"
+    },
+    "./instances/lifecycle/life-cycle-task": {
+      "types": "./dist/instances/lifecycle/life-cycle-task.d.ts",
+      "default": "./dist/instances/lifecycle/life-cycle-task.js"
+    },
+    "./instances/lifecycle/restart-protection": {
+      "types": "./dist/instances/lifecycle/restart-protection.d.ts",
+      "default": "./dist/instances/lifecycle/restart-protection.js"
+    },
+    "./instances/pty/csi-osc": {
+      "types": "./dist/instances/pty/csi-osc.d.ts",
+      "default": "./dist/instances/pty/csi-osc.js"
+    },
+    "./instances/query/minecraft-legacy-ping": {
+      "types": "./dist/instances/query/minecraft-legacy-ping.d.ts",
+      "default": "./dist/instances/query/minecraft-legacy-ping.js"
+    },
+    "./files/manager/new": {
+      "types": "./dist/files/manager/new.d.ts",
+      "default": "./dist/files/manager/new.js"
     }
   },
   "scripts": {
@@ -67,6 +95,7 @@
   },
   "dependencies": {
     "@flymanager/contracts": "*",
-    "@flymanager/runtime-ports": "*"
+    "@flymanager/runtime-ports": "*",
+    "async-mutex": "^0.5.0"
   }
 }

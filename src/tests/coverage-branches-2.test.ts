@@ -394,14 +394,14 @@ describe("覆盖率补充：docker-proxy-service 基础与状态", () => {
     expect(service.configuredPoolState()).toBe("refresh_failed");
     ps.stats.poolState = "paused";
     expect(service.configuredPoolState()).toBe("paused");
-    ps.stats.poolState = "weird";
+    ps.stats.poolState = "weird" as unknown as typeof ps.stats.poolState;
     expect(service.configuredPoolState()).toBe("ok");
 
     const savedStats = ps.stats;
     delete (ps as unknown as { stats?: ProxyServiceStats }).stats;
     service.status.poolState = "paused";
     expect(service.configuredPoolState()).toBe("paused");
-    service.status.poolState = "";
+    service.status.poolState = "" as unknown as typeof service.status.poolState;
     expect(service.configuredPoolState()).toBe("ok");
     ps.stats = savedStats;
 

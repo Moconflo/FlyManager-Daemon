@@ -301,8 +301,9 @@ let __fly_exp_0;
         }
         if (proxyService.stats && typeof proxyService.stats == "object") {
           const stats = proxyService.stats;
-          if (["ok", "refresh_failed", "paused"].includes(String(stats.poolState))) {
-            proxyService2.stats.poolState = String(stats.poolState);
+          const poolState = String(stats.poolState);
+          if (poolState === "ok" || poolState === "refresh_failed" || poolState === "paused") {
+            proxyService2.stats.poolState = poolState;
           }
           if (stats.lastError != null) {
             proxyService2.stats.lastError = String(stats.lastError || "").slice(0, 1000);

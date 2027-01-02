@@ -405,6 +405,8 @@ export interface ProxyFailureInfo {
 
 /** 代理池统计（`config.proxyService.stats` 及服务 status 的公共部分）。 */
 export type ProxyServiceMode = "disabled" | "tunnel" | "pool";
+export type ProxyPoolState = "ok" | "refresh_failed" | "paused";
+export type ProxyDefaultPolicy = "inherit" | "enabled" | "disabled";
 
 export interface ProxyServiceStats {
   available: number;
@@ -412,7 +414,7 @@ export interface ProxyServiceStats {
   failures: number;
   total: number;
   mode: ProxyServiceMode;
-  poolState: string;
+  poolState: ProxyPoolState;
   lastFetchedAt: number | undefined;
   lastQueryAt: number;
   lastError: string | undefined;
@@ -424,7 +426,7 @@ export interface ProxyServiceStats {
 /** 全局代理服务配置（`config.proxyService`）。 */
 export interface ProxyServiceConfig {
   mode: ProxyServiceMode;
-  defaultPolicy: string;
+  defaultPolicy: ProxyDefaultPolicy;
   autoProxyImages: string[];
   tunnel: ProxyTunnelConfig;
   pool: ProxyPoolConfig;

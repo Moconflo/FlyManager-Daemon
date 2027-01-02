@@ -4,7 +4,9 @@ import * as __fly_ext_1 from "zod";
  * 全局配置默认值/归一化/持久化（platform 模块）。
  */
 import type {
+  ProxyDefaultPolicy,
   ProxyFailureInfo,
+  ProxyPoolState,
   ProxyProtocol,
   ProxyServiceMode,
   ProxyTaskRecord,
@@ -65,7 +67,7 @@ interface ProxyStatsConfig {
   lastError: string | undefined;
   total: number;
   mode: ProxyServiceMode;
-  poolState: string;
+  poolState: ProxyPoolState;
   firstFailureAt: number | undefined;
   lastFailure: ProxyFailureInfo | undefined;
   tasks: ProxyTaskRecord[];
@@ -74,7 +76,7 @@ interface ProxyStatsConfig {
 
 interface ProxyServiceConfig {
   mode: ProxyServiceMode;
-  defaultPolicy: string;
+  defaultPolicy: ProxyDefaultPolicy;
   autoProxyImages: string[];
   tunnel: ProxyTunnelConfig;
   pool: ProxyPoolConfig;

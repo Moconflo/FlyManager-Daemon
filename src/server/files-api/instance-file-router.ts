@@ -599,7 +599,8 @@ let __fly_exp_1;
               undefined,
               String(uploadMission2.parameter.accessGrantUuid || "").trim() || undefined,
               getGlobalConfiguration(),
-              getUploadManager()
+              getUploadManager(),
+              getClock()
             );
             writer2.stopToken = __fly_dep_21.asUploadStopToken(getRandom().uuid());
             writer2.resumeToken = __fly_dep_21.asUploadResumeToken(getRandom().uuid());

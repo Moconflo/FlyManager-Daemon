@@ -251,9 +251,17 @@ let __fly_exp_0;
         callback4(payload);
         const connectedInstance = callback2(payload, flag.instanceUuid);
         if (payload.session?.type) {
-          (0, instance.bindStreamInstance)(payload, flag.instanceUuid, parameter.leaseExpiresAt, accessGrantUuid);
+          (0, instance.bindStreamInstance)(payload, flag.instanceUuid, parameter.leaseExpiresAt, accessGrantUuid, () =>
+            clock.now()
+          );
         } else {
-          (0, instance.streamLoginSuccessful)(payload, flag.instanceUuid, parameter.leaseExpiresAt, accessGrantUuid);
+          (0, instance.streamLoginSuccessful)(
+            payload,
+            flag.instanceUuid,
+            parameter.leaseExpiresAt,
+            accessGrantUuid,
+            () => clock.now()
+          );
         }
         if (!connectedInstance) {
           instanceTasks.forward(flag.instanceUuid, payload.socket);

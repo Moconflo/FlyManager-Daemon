@@ -224,10 +224,11 @@ let __fly_exp_8;
     event: MissionEvent,
     instanceUuid: string,
     expiresAt: unknown,
-    accessGrantUuid?: string
+    accessGrantUuid?: string,
+    now?: (() => number) | undefined
   ): StreamLeaseSession {
     const stream = ensureStreamSession(event);
-    instance.bindStreamLease(stream, instanceUuid, expiresAt, __fly_clock_0.now(), accessGrantUuid);
+    instance.bindStreamLease(stream, instanceUuid, expiresAt, now?.() ?? __fly_clock_0.now(), accessGrantUuid);
     return stream;
   }
 
@@ -247,10 +248,11 @@ let __fly_exp_8;
     event: MissionEvent,
     instanceUuid: string,
     expiresAt: unknown,
-    accessGrantUuid?: string
+    accessGrantUuid?: string,
+    now?: (() => number) | undefined
   ): Record<string, unknown> {
     markLogin(event, LOGIN_FROM_STREAM);
-    bindStreamInstance(event, instanceUuid, expiresAt, accessGrantUuid);
+    bindStreamInstance(event, instanceUuid, expiresAt, accessGrantUuid, now);
     return requireSession(event);
   };
 }

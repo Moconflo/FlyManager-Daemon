@@ -1,4 +1,5 @@
 import __fly_process_0 from "@flymanager/runtime-ports/process";
+import type { ProcessPort } from "@flymanager/contracts/types";
 import __fly_ext_1 from "@flymanager/runtime-ports/fs";
 import __fly_ext_2 from "@flymanager/runtime-ports/fs-promises";
 import __fly_ext_3 from "path";
@@ -21,7 +22,6 @@ let __fly_exp_3;
 {
   const errorMessageModule = __fly_dep_1;
   const errorMessage = errorMessageModule.errorMessage;
-  const childProcess = __fly_process_0;
   const fs = __fly_ext_1;
   const fsPromises = __fly_ext_2;
   const path = __fly_ext_3;
@@ -30,7 +30,6 @@ let __fly_exp_3;
   const i18n = __fly_dep_3;
   const logModule = __fly_dep_4;
   const log = logModule;
-  const execFileAsync = util.promisify(childProcess.execFile);
 
   function extensionOf(filePath: string): string {
     return path.extname(filePath).toLowerCase();
@@ -64,7 +63,7 @@ let __fly_exp_3;
   };
 
   let verified = false;
-  __fly_exp_3 = async function check7zipStatus(): Promise<boolean> {
+  __fly_exp_3 = async function check7zipStatus(processPort: ProcessPort = __fly_process_0): Promise<boolean> {
     try {
       if (verified) {
         return true;
@@ -77,7 +76,7 @@ let __fly_exp_3;
       } catch (err) {
         log.default.warn(i18n.$t("TXT_CODE_9ade0fb8", { message: errorMessage(err) }));
       }
-      const { stdout } = await execFileAsync(paths.SEVEN_ZIP_PATH, ["i"], { timeout: 5000 });
+      const { stdout } = await util.promisify(processPort.execFile)(paths.SEVEN_ZIP_PATH, ["i"], { timeout: 5000 });
       if (stdout.includes("7-Zip") && stdout.includes("Copyright")) {
         log.default.info(i18n.$t("TXT_CODE_a7c73a51", { info: stdout.split("\n")[1]!.trim() }));
         verified = true;

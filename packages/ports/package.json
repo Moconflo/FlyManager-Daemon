@@ -40,6 +40,10 @@
     "./https": {
       "types": "./dist/https.d.ts",
       "default": "./dist/https.js"
+    },
+    "./crypto": {
+      "types": "./dist/crypto.d.ts",
+      "default": "./dist/crypto.js"
     }
   },
   "scripts": {

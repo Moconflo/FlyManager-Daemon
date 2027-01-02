@@ -119,6 +119,7 @@
     "platform/summarize-for-log.d.ts": "852e09f46042f58c0e47b2e943c81767e4ea69845714cc5aa42bd0abb3861df7",
     "platform/text-storage.d.ts": "f24abfec675c0cb6a26001d486871889a3484bf72f0bfdcc04139c4f0495ea44",
     "ports/clock.d.ts": "2f2ad4f4dde98206ab5dcc7a29d1caa9ad1300f4f31adf918106519eb2823a9c",
+    "ports/crypto.d.ts": "1faecaecf9d5db75849ad34fb7d66e6f64dd92fe5464813dc29a6fb16df5401f",
     "ports/dns-promises.d.ts": "6600ead9720c976d02e6ab908c9ff9ff7617ad189bc6dc284e0e9bfbebf01686",
     "ports/fs-promises.d.ts": "639862897fcc25122c6f98e6725d25d4848e68d4a400896c6e51b930ed4a9578",
     "ports/fs.d.ts": "985ea423ef0d6c5ce26a276c035ec787390b0c206d55f620803c8ab7ce6065aa",

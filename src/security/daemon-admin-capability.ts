@@ -1,4 +1,4 @@
-import __fly_ext_0 from "node:crypto";
+import __fly_ext_0 from "@flymanager/runtime-ports/crypto";
 /**
  * daemon admin capability 校验与敏感字段能力（security 模块）。
  */

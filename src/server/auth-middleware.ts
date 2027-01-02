@@ -1,4 +1,4 @@
-import __fly_ext_0 from "node:crypto";
+import __fly_ext_0 from "@flymanager/runtime-ports/crypto";
 /**
  * daemon socket 鉴权中间件与 auth 路由（security 模块）。
  */

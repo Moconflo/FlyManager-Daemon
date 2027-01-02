@@ -16,7 +16,8 @@ export default tseslint.config(
   {
     ignores: [
       "dist/**",
-      "dist/ts-tests/**",
+      "**/dist/**",
+      "packages/*/node_modules/**",
       "node_modules/**",
       "data/**",
       "logs/**",

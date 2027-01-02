@@ -92,7 +92,7 @@ let __fly_exp_0;
   const logModule = __fly_dep_12;
   const log = logModule;
   const socketBase = __fly_dep_13;
-  const globalConfiguration = config.createGlobalConfiguration();
+  const globalConfiguration = config.createGlobalConfiguration(__fly_ext_7);
   const socket = {
     ...socketBase,
     response: (payload: unknown, data: unknown): void => socketBase.response(payload, data),

@@ -7,6 +7,7 @@ import __fly_ext_3 from "os";
  */
 import type { ChildProcess } from "node:child_process";
 import type { InstanceStartTarget } from "@flymanager/contracts/instance-targets";
+import type { ProcessPort } from "@flymanager/contracts/types";
 import type { FsExtraModule } from "../../module-shapes.js";
 import type { SpawnOptions } from "node:child_process";
 
@@ -29,7 +30,6 @@ type RunAsParams = Awaited<ReturnType<typeof __fly_dep_5.getRunAsUserParams>>;
 
 let __fly_exp_0;
 {
-  const childProcess = __fly_process_0;
   const EventEmitter = __fly_ext_1;
   const fsExtra = __fly_ext_2 as unknown as FsExtraModule;
   const utils = __fly_dep_0;
@@ -109,6 +109,12 @@ let __fly_exp_0;
   }
 
   class StartCommand extends Base {
+    processPort: ProcessPort;
+
+    constructor(processPort: ProcessPort = __fly_process_0) {
+      super();
+      this.processPort = processPort;
+    }
     async createProcess(value: InstanceStartTarget, source = ""): Promise<void> {
       this.assertStartable(value);
       this.ensureWorkingDirectory(value);
@@ -198,7 +204,7 @@ let __fly_exp_0;
         env: value.generateEnv(),
         detached: false,
       };
-      return childProcess.spawn(command!, args, spawnOptions);
+      return this.processPort.spawn(command!, args, spawnOptions);
     }
   }
 

@@ -3,7 +3,13 @@ import * as __fly_ext_1 from "zod";
 /**
  * 全局配置默认值/归一化/持久化（platform 模块）。
  */
-import type { ProxyFailureInfo, ProxyProtocol, ProxyServiceMode, ProxyTaskRecord } from "@flymanager/contracts/types";
+import type {
+  ProxyFailureInfo,
+  ProxyProtocol,
+  ProxyServiceMode,
+  ProxyTaskRecord,
+  RandomPort,
+} from "@flymanager/contracts/types";
 
 const MAX_DAEMON_FILE_TASKS = 32;
 const MAX_DAEMON_PUBLIC_DOWNLOADS = 32;
@@ -167,9 +173,9 @@ let __fly_exp_15;
   __fly_exp_10 = MAX_RESTART_WINDOW_MINUTES;
   __fly_exp_11 = MAX_RESTARTS_PER_WINDOW;
 
-  function generateKey(): string {
-    const raw = "" + __fly_random_0.uuid().replace(/-/gim, "");
-    return raw.slice(0, raw.length / 2 - 1) + "" + __fly_random_0.uuid().replace(/-/gim, "");
+  function generateKey(random: RandomPort = __fly_random_0): string {
+    const raw = "" + random.uuid().replace(/-/gim, "");
+    return raw.slice(0, raw.length / 2 - 1) + "" + random.uuid().replace(/-/gim, "");
   }
 
   function isConfigLike(value: unknown): value is Config {
@@ -177,12 +183,16 @@ let __fly_exp_15;
   }
 
   class Config {
+    constructor(random: RandomPort = __fly_random_0) {
+      this.key = generateKey(random);
+      this.adminKey = generateKey(random);
+    }
     version = 3;
     ip = "127.0.0.1";
     port = 11522;
     prefix = "";
-    key = generateKey();
-    adminKey = generateKey();
+    key = "";
+    adminKey = "";
     maxFileTask = 2;
     maxZipFileSize = 200;
     language = "en_us";
@@ -367,8 +377,12 @@ let __fly_exp_15;
 
   class ConfigManager {
     static ID = "global";
-    config: Config = new Config();
+    config: Config;
     persistedSnapshot: Config | null = null;
+
+    constructor(random: RandomPort = __fly_random_0) {
+      this.config = new Config(random);
+    }
 
     clone<T>(value: T): T {
       return cloneJson<T>(value);
@@ -514,7 +528,7 @@ let __fly_exp_15;
   }
 
   __fly_exp_14 = ConfigManager;
-  __fly_exp_15 = (): ConfigManager => new ConfigManager();
+  __fly_exp_15 = (random: RandomPort = __fly_random_0): ConfigManager => new ConfigManager(random);
 }
 const __fly_api = {
   setConfigSecretCodec: __fly_exp_0,

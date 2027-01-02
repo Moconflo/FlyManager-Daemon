@@ -459,6 +459,9 @@ export interface ProxyRecord {
 /** 结果风格契约：成功值与错误值由可辨识的 ok 字段区分。 */
 export type Result<T, E> = { ok: true; value: T } | { ok: false; error: E };
 
+/** 子进程端口：spawn/exec 等能力从 Node child_process 适配器注入。 */
+export type ProcessPort = typeof import("node:child_process");
+
 /** 时钟端口：业务模块通过它读取当前时间。 */
 export interface ClockPort {
   now(): number;

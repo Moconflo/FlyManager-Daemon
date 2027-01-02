@@ -9,6 +9,7 @@ import __fly_ext_5 from "readline";
 import type { ChildProcess } from "node:child_process";
 import type * as NodeFsType from "node:fs";
 import type { InstancePtyTarget } from "@flymanager/contracts/instance-targets";
+import type { ProcessPort } from "@flymanager/contracts/types";
 import type { FsExtraModule } from "../../module-shapes.js";
 
 /** `shared/get-linux-system` 在本模块用到的面。 */
@@ -42,7 +43,6 @@ let __fly_exp_1;
   const rawErrorCode = __fly_dep_1.rawErrorCode;
   const AppError = __fly_dep_2.AppError;
   __fly_exp_0 = undefined;
-  const childProcess = __fly_process_0;
   const EventEmitter = __fly_ext_1;
   const fsExtra = __fly_ext_2 as unknown as FsExtraModule;
   const utils = __fly_dep_3;
@@ -244,6 +244,12 @@ let __fly_exp_1;
   }
   __fly_exp_0 = GoPtyProcessAdapter;
   class Utils2 extends startupErrorAssertModule.default {
+    processPort: ProcessPort;
+
+    constructor(processPort: ProcessPort = __fly_process_0) {
+      super("Utils2PtyProcess");
+      this.processPort = processPort;
+    }
     readPtySubProcessConfig(child: ChildProcess): Promise<{ pid: number }> {
       return new Promise((resolve2) => {
         const value16 = readline.createInterface({
@@ -488,7 +494,7 @@ let __fly_exp_1;
       }
     }
     spawnPty(value39: InstancePtyTarget, value40: string[], value41: RunAsUserParams) {
-      return (0, childProcess.spawn)(paths.PTY_PATH, value40, {
+      return this.processPort.spawn(paths.PTY_PATH, value40, {
         ...value41,
         cwd: path.dirname(paths.PTY_PATH),
         stdio: "pipe",

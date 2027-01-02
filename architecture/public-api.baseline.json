@@ -172,7 +172,7 @@
     "shared/assert-never.d.ts": "d3124d8f4d31df74fa5fc98d5d2fe76e9fbdcb61aea50d4269baaa55cafb2e60",
     "shared/circular-buffer.d.ts": "2cc5639a60c28aa6d71465ca9d93c85b405d3a9134c74901badcb8dd533c926f",
     "shared/command-string-to.d.ts": "87f29c29b0df8af2e6424872be0b0ffdd02f50f2535c73a99e7d60706530be36",
-    "shared/completed-task-retention.d.ts": "7421344607bcad4643b77cf68db6d48a3f4da019b26f54b2ee10341771748f64",
+    "shared/completed-task-retention.d.ts": "1c810b63d16f6367e468502619d83de3a4a0f7ddd90683c5d597578c191a76e9",
     "shared/daemon-capability.d.ts": "025fb4afea068f9f7e9724a39c2dd11a1e4407d882f24425222293461258af0c",
     "shared/daemon-protocol-event.d.ts": "f129090528a7116723245bebf6dc37d2fa06cb97a5ed4a31d09cc09ff2207a2b",
     "shared/error-shape.d.ts": "fe00c11eac7cd13279f4f41e9a02ab64a2649f80189a2ca5c94544ba525b7a6c",

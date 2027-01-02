@@ -12,7 +12,7 @@ import type { AppErrorCode } from "@flymanager/contracts/error-codes";
 import type { LoggerLike } from "@flymanager/contracts/types";
 import type { ProxyRecord } from "@flymanager/contracts/types";
 import type { ProxyServiceConfig } from "@flymanager/contracts/types";
-import type { ProxySourceType } from "@flymanager/contracts/types";
+import type { ProxyProtocol, ProxySourceType } from "@flymanager/contracts/types";
 import type { ProxyTaskRecord } from "@flymanager/contracts/types";
 import type { ProxyValidationRequest } from "@flymanager/contracts/types";
 import type { ProxyValidationResult } from "@flymanager/contracts/error-codes";
@@ -224,17 +224,29 @@ let __fly_exp_3;
     }
     async validateRecord(poolRecord: ProxyRecord, recordMode: ProxySourceType): Promise<ProxyValidationResult> {
       const proxyServiceConfig = this.ctx.config.globalConfiguration.config.proxyService;
-      const protocol =
-        recordMode === "tunnel"
-          ? proxyServiceConfig.tunnel?.protocol || proxyServiceConfig.pool?.provider?.protocol || "http"
-          : proxyServiceConfig.pool?.provider?.protocol || "http";
+      let protocol: ProxyProtocol;
+      let username: string;
+      let password: string;
+      switch (recordMode) {
+        case "tunnel":
+          protocol = proxyServiceConfig.tunnel?.protocol || proxyServiceConfig.pool?.provider?.protocol || "http";
+          username = proxyServiceConfig.tunnel?.key || "";
+          password = proxyServiceConfig.tunnel?.password || "";
+          break;
+        case "pool":
+          protocol = proxyServiceConfig.pool?.provider?.protocol || "http";
+          username = proxyServiceConfig.pool?.provider?.key || "";
+          password = "";
+          break;
+        default:
+          return __fly_assert_never_0.assertNever(recordMode);
+      }
       const validationResult = await proxyValidator.validate({
         proxyId: poolRecord.id,
         server: poolRecord.server,
         protocol: protocol,
-        username:
-          recordMode === "tunnel" ? proxyServiceConfig.tunnel?.key || "" : proxyServiceConfig.pool?.provider?.key || "",
-        password: (recordMode === "tunnel" && proxyServiceConfig.tunnel?.password) || "",
+        username: username,
+        password: password,
         testUrl: process.env.FLYMANAGER_PROXY_VALIDATION_URL || "https://sw.glax.top/api/fangtian.php",
         timeoutMs: 8000,
       });

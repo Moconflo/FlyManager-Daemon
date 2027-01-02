@@ -121,20 +121,20 @@ let __fly_exp_4;
     static tasks: AsyncTask[] = [];
     static completedAt = new WeakMap<object, number>();
 
-    static addTask(task: AsyncTask): void {
+    static addTask(task: AsyncTask, now?: (() => number) | undefined): void {
       TaskCenter.pruneCompletedTasks();
       TaskCenter.assertCapacity();
       TaskCenter.tasks.push(task);
-      TaskCenter.listenTaskEvents(task);
+      TaskCenter.listenTaskEvents(task, now);
       task.start().catch(() => {});
     }
-    static onTaskStopped(task: AsyncTask): void {
+    static onTaskStopped(task: AsyncTask, now?: (() => number) | undefined): void {
       log.default.info("Async Task:", task.taskId, "Stopped.");
-      TaskCenter.markCompleted(task);
+      TaskCenter.markCompleted(task, now);
     }
-    static onTaskError(task: AsyncTask): void {
+    static onTaskError(task: AsyncTask, now?: (() => number) | undefined): void {
       log.default.info("Async Task:", task.taskId, "Failed.");
-      TaskCenter.markCompleted(task);
+      TaskCenter.markCompleted(task, now);
     }
     static getTask(taskId: string, type?: string): AsyncTask | undefined {
       TaskCenter.pruneCompletedTasks();
@@ -180,15 +180,15 @@ let __fly_exp_4;
         }
       }
     }
-    static markCompleted(task: AsyncTask): void {
+    static markCompleted(task: AsyncTask, now?: (() => number) | undefined): void {
       if (!TaskCenter.completedAt.has(task)) {
-        TaskCenter.completedAt.set(task, __fly_clock_0.now());
+        TaskCenter.completedAt.set(task, now?.() ?? __fly_clock_0.now());
       }
       TaskCenter.pruneCompletedTasks();
     }
-    static listenTaskEvents(emitter: AsyncTask): void {
-      emitter.on("stopped", () => TaskCenter.onTaskStopped(emitter));
-      emitter.on("error", () => TaskCenter.onTaskError(emitter));
+    static listenTaskEvents(emitter: AsyncTask, now?: (() => number) | undefined): void {
+      emitter.on("stopped", () => TaskCenter.onTaskStopped(emitter, now));
+      emitter.on("error", () => TaskCenter.onTaskError(emitter, now));
     }
   }
 

@@ -1,16 +1,4 @@
-/**
- * 代理记录 ID 品牌构造器：把外部/持久化的字符串收窄为 ProxyId。
- */
-import type { ProxyId } from "@flymanager/contracts/brand-types";
+/** 兼容包装：实现位于 @flymanager/domain/proxies/proxy-id，保留原模块 specifier 以便测试夹具替换。 */
+import domainModule from "@flymanager/domain/proxies/proxy-id";
 
-let __fly_exp_0;
-{
-  __fly_exp_0 = function asProxyId(value: string): ProxyId {
-    return value as ProxyId;
-  };
-}
-
-const __fly_api = {
-  asProxyId: __fly_exp_0,
-};
-export default __fly_api;
+export default domainModule;

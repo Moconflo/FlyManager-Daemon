@@ -178,9 +178,9 @@ export function createIsolatedTestLoader(
     if (isModuleSpecifier(spec)) {
       const modulePath = resolveModulePath(spec, isolatedRoot);
       if (!modulePath) throw createRuntimeAppError("module not found: " + spec);
+      const loaded = nodeRequire(modulePath) as { default?: unknown };
       const module: ModuleLike = { id: spec, exports: {}, loaded: false };
       cache.set(spec, module);
-      const loaded = nodeRequire(modulePath) as { default?: unknown };
       // 原生 ESM 模块默认导出 API 对象；不再接受旧 factory 函数。
       if (
         !loaded ||

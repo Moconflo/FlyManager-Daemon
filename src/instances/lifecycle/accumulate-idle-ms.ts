@@ -1,32 +1,4 @@
-/**
- * 空转时长累计（instances 模块）。
- */
+/** 兼容包装：实现位于 @flymanager/domain/instances/lifecycle/accumulate-idle-ms，保留原模块 specifier 以便测试夹具替换。 */
+import domainModule from "@flymanager/domain/instances/lifecycle/accumulate-idle-ms";
 
-function accumulateIdleMs(
-  previousCpu: unknown,
-  previousMemory: unknown,
-  zeroSince: number | null | undefined,
-  now: number
-): { zeroSince: number | null; idleNetMs: number } {
-  if (
-    typeof previousCpu !== "number" ||
-    typeof previousMemory !== "number" ||
-    !Number.isFinite(previousCpu) ||
-    !Number.isFinite(previousMemory) ||
-    previousCpu !== 0 ||
-    previousMemory !== 0
-  ) {
-    return { zeroSince: null, idleNetMs: 0 };
-  }
-  const since = zeroSince ?? now;
-  return { zeroSince: since, idleNetMs: Math.max(0, now - since) };
-}
-
-let __fly_exp_0;
-{
-  __fly_exp_0 = accumulateIdleMs;
-}
-const __fly_api = {
-  accumulateIdleMs: __fly_exp_0,
-};
-export default __fly_api;
+export default domainModule;

@@ -1,6 +1,6 @@
 {
   "name": "flymanager-daemon",
-  "version": "4.53.0",
+  "version": "4.54.0",
   "workspaces": [
     "packages/*"
   ],
@@ -48,18 +48,19 @@
     "typescript-native": "npm:typescript@7.1.1-rc",
     "uuid": "^14.0.1",
     "yaml": "^1.10.2",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "@flymanager/domain": "*"
   },
   "scripts": {
     "build": "npm run build:ts",
-    "typecheck": "npm run build:ports && node node_modules/typescript-native/bin/tsc -p src/tsconfig.check.json --noEmit",
-    "typecheck:strict": "npm run build:ports && node node_modules/typescript-native/bin/tsc -p src/tsconfig.strict.json",
-    "typecheck:refs": "npm run build:ports && node node_modules/typescript-native/bin/tsc -b tsconfig.json",
+    "typecheck": "npm run build:domain && node node_modules/typescript-native/bin/tsc -p src/tsconfig.check.json --noEmit",
+    "typecheck:strict": "npm run build:domain && node node_modules/typescript-native/bin/tsc -p src/tsconfig.strict.json",
+    "typecheck:refs": "npm run build:domain && node node_modules/typescript-native/bin/tsc -b tsconfig.json",
     "build:contracts": "npm run build --workspace @flymanager/contracts",
     "build:ports": "npm run build:contracts && npm run build --workspace @flymanager/runtime-ports",
-    "build:ts": "npm run build:ports && node node_modules/typescript-native/bin/tsc -b src/tsconfig.json",
+    "build:ts": "npm run build:domain && node node_modules/typescript-native/bin/tsc -b src/tsconfig.json",
     "build:ts:clean": "npm run clean && npm run build:ts",
-    "lint": "npm run build:ports && eslint .",
+    "lint": "npm run build:domain && eslint .",
     "arch:check": "node scripts/check-architecture.cjs",
     "deps:check": "depcruise src --config .dependency-cruiser.cjs --output-type err",
     "arch:selftest": "node scripts/check-architecture-selftest.cjs",
@@ -75,7 +76,7 @@
     "ci": "bash ci.sh",
     "start": "node dist/ts/runtime.js",
     "start:ts": "node dist/ts/runtime.js",
-    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true});require('fs').rmSync('packages/contracts/dist',{recursive:true,force:true});require('fs').rmSync('packages/ports/dist',{recursive:true,force:true})\"",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true});require('fs').rmSync('packages/contracts/dist',{recursive:true,force:true});require('fs').rmSync('packages/ports/dist',{recursive:true,force:true});require('fs').rmSync('packages/domain/dist',{recursive:true,force:true})\"",
     "test": "npm run build:ts && vitest run --config vitest.config.mjs",
     "test:watch": "vitest --config vitest.config.mjs",
     "build:webpack": "node scripts/build-webpack.cjs",
@@ -88,7 +89,8 @@
     "casts:check": "node scripts/check-casts.cjs",
     "test:e2e": "npm run build:ts && vitest run --config vitest.e2e.config.mjs",
     "catch:check": "node scripts/check-empty-catch.cjs",
-    "sbom": "npm sbom --omit=dev --sbom-format=cyclonedx"
+    "sbom": "npm sbom --omit=dev --sbom-format=cyclonedx",
+    "build:domain": "npm run build:ports && npm run build --workspace @flymanager/domain"
   },
   "engines": {
     "node": ">=24"

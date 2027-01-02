@@ -1,0 +1,72 @@
+{
+  "name": "@flymanager/domain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "FlyManager daemon domain modules (pure containers/files/instances/proxies/security helpers)",
+  "exports": {
+    "./containers/flymanager-container-label": {
+      "types": "./dist/containers/flymanager-container-label.d.ts",
+      "default": "./dist/containers/flymanager-container-label.js"
+    },
+    "./containers/inspect-image-update": {
+      "types": "./dist/containers/inspect-image-update.d.ts",
+      "default": "./dist/containers/inspect-image-update.js"
+    },
+    "./containers/should-treat-container": {
+      "types": "./dist/containers/should-treat-container.d.ts",
+      "default": "./dist/containers/should-treat-container.js"
+    },
+    "./security/control-target-fields": {
+      "types": "./dist/security/control-target-fields.d.ts",
+      "default": "./dist/security/control-target-fields.js"
+    },
+    "./security/secret-configured-log": {
+      "types": "./dist/security/secret-configured-log.d.ts",
+      "default": "./dist/security/secret-configured-log.js"
+    },
+    "./files/download/download-progress-meter": {
+      "types": "./dist/files/download/download-progress-meter.d.ts",
+      "default": "./dist/files/download/download-progress-meter.js"
+    },
+    "./files/download/transform-count": {
+      "types": "./dist/files/download/transform-count.d.ts",
+      "default": "./dist/files/download/transform-count.js"
+    },
+    "./instances/lifecycle/accumulate-idle-ms": {
+      "types": "./dist/instances/lifecycle/accumulate-idle-ms.d.ts",
+      "default": "./dist/instances/lifecycle/accumulate-idle-ms.js"
+    },
+    "./instances/lifecycle/base-command": {
+      "types": "./dist/instances/lifecycle/base-command.d.ts",
+      "default": "./dist/instances/lifecycle/base-command.js"
+    },
+    "./instances/lifecycle/create-safe-environment": {
+      "types": "./dist/instances/lifecycle/create-safe-environment.d.ts",
+      "default": "./dist/instances/lifecycle/create-safe-environment.js"
+    },
+    "./instances/lifecycle/instance-status": {
+      "types": "./dist/instances/lifecycle/instance-status.d.ts",
+      "default": "./dist/instances/lifecycle/instance-status.js"
+    },
+    "./instances/commands/stop-force-kill": {
+      "types": "./dist/instances/commands/stop-force-kill.d.ts",
+      "default": "./dist/instances/commands/stop-force-kill.js"
+    },
+    "./proxies/proxy-id": {
+      "types": "./dist/proxies/proxy-id.d.ts",
+      "default": "./dist/proxies/proxy-id.js"
+    },
+    "./proxies/redact-proxy-service": {
+      "types": "./dist/proxies/redact-proxy-service.d.ts",
+      "default": "./dist/proxies/redact-proxy-service.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../node_modules/typescript-native/bin/tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@flymanager/contracts": "*",
+    "@flymanager/runtime-ports": "*"
+  }
+}

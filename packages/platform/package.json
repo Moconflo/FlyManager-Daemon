@@ -49,6 +49,6 @@
     "iconv-lite": "^0.6.2",
     "os-utils": "0.0.14",
     "pidusage": "^2.0.21",
-    "rcon-srcds": "^2.1.0"
+    "rcon-srcds": "^2.1.1"
   }
 }

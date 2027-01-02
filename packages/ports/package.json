@@ -16,6 +16,30 @@
     "./process": {
       "types": "./dist/process.d.ts",
       "default": "./dist/process.js"
+    },
+    "./fs": {
+      "types": "./dist/fs.d.ts",
+      "default": "./dist/fs.js"
+    },
+    "./fs-promises": {
+      "types": "./dist/fs-promises.d.ts",
+      "default": "./dist/fs-promises.js"
+    },
+    "./net": {
+      "types": "./dist/net.d.ts",
+      "default": "./dist/net.js"
+    },
+    "./dns-promises": {
+      "types": "./dist/dns-promises.d.ts",
+      "default": "./dist/dns-promises.js"
+    },
+    "./http": {
+      "types": "./dist/http.d.ts",
+      "default": "./dist/http.js"
+    },
+    "./https": {
+      "types": "./dist/https.d.ts",
+      "default": "./dist/https.js"
     }
   },
   "scripts": {

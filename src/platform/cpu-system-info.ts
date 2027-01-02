@@ -1,4 +1,4 @@
-import __fly_ext_0 from "fs";
+import __fly_ext_0 from "@flymanager/runtime-ports/fs";
 import __fly_ext_1 from "os";
 import __fly_ext_2 from "os-utils";
 /**

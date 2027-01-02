@@ -1,5 +1,5 @@
-import __fly_ext_0 from "dns/promises";
-import __fly_ext_1 from "net";
+import __fly_ext_0 from "@flymanager/runtime-ports/dns-promises";
+import __fly_ext_1 from "@flymanager/runtime-ports/net";
 /**
  * 远端 URL 安全校验（DNS/私网/IP 黑名单）（security 模块）。
  */

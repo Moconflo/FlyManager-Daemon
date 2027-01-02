@@ -1,6 +1,6 @@
 import __fly_process_0 from "@flymanager/runtime-ports/process";
-import __fly_ext_1 from "fs";
-import __fly_ext_2 from "fs/promises";
+import __fly_ext_1 from "@flymanager/runtime-ports/fs";
+import __fly_ext_2 from "@flymanager/runtime-ports/fs-promises";
 import __fly_ext_3 from "path";
 import __fly_ext_4 from "util";
 /**

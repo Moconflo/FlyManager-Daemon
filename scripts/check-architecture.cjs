@@ -63,6 +63,13 @@ const ADAPTER_CONFINEMENT = {
   pidusage: ["platform/process-usage"],
   uuid: ["platform/random"],
   child_process: ["platform/process"],
+  fs: ["platform/file-system"],
+  "fs/promises": ["platform/file-system"],
+  net: ["platform/http-client"],
+  dns: ["platform/http-client"],
+  "dns/promises": ["platform/http-client"],
+  http: ["platform/http-client"],
+  https: ["platform/http-client"],
 };
 
 const FOUNDATION = new Set(

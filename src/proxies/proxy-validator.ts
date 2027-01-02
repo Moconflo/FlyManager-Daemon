@@ -1,5 +1,5 @@
 import assertNeverModule from "../shared/assert-never.js";
-import __fly_ext_0 from "node:net";
+import __fly_ext_0 from "@flymanager/runtime-ports/net";
 import __fly_ext_1 from "node:tls";
 /**
  * 代理可用性探测（SOCKS5 / TCP 直连），由 proxy-service 调用；测试可注入替身。

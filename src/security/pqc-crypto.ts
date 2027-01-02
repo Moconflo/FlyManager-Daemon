@@ -1,5 +1,5 @@
 import __fly_ext_0 from "node:crypto";
-import __fly_ext_1 from "node:fs";
+import __fly_ext_1 from "@flymanager/runtime-ports/fs";
 import __fly_ext_2 from "node:path";
 
 /** PQC 能力探测结果（detect 的缓存）。 */

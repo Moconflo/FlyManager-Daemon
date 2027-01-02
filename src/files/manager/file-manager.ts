@@ -1,7 +1,7 @@
 import type { Writable } from "node:stream";
-import __fly_ext_0 from "fs";
+import __fly_ext_0 from "@flymanager/runtime-ports/fs";
 import __fly_ext_1 from "../../platform/file-system.js";
-import __fly_ext_2 from "fs/promises";
+import __fly_ext_2 from "@flymanager/runtime-ports/fs-promises";
 import __fly_ext_3 from "iconv-lite";
 import __fly_ext_4 from "path";
 import type { FileHandle } from "node:fs/promises";

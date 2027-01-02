@@ -1,5 +1,5 @@
 import __fly_ext_0 from "node:crypto";
-import __fly_ext_1 from "node:fs/promises";
+import __fly_ext_1 from "@flymanager/runtime-ports/fs-promises";
 /**
  * Polaris 导入路由（prepare/publish/write/verify）（files 模块）。
  */

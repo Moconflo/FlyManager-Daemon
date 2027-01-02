@@ -1,6 +1,6 @@
 import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import __fly_ext_0 from "crypto";
-import __fly_ext_1 from "fs";
+import __fly_ext_1 from "@flymanager/runtime-ports/fs";
 /**
  * 上传大小/分片/续传令牌校验与临时文件打开（files 模块）。
  */

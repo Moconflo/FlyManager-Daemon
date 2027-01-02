@@ -1,4 +1,4 @@
-import __fly_ext_0 from "net";
+import __fly_ext_0 from "@flymanager/runtime-ports/net";
 /**
  * Minecraft 服务器 Legacy Ping 状态（instances 模块）。
  */

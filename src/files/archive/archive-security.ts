@@ -1,6 +1,6 @@
 import __fly_ext_0 from "node-stream-zip";
-import __fly_ext_1 from "node:fs";
-import __fly_ext_2 from "node:fs/promises";
+import __fly_ext_1 from "@flymanager/runtime-ports/fs";
+import __fly_ext_2 from "@flymanager/runtime-ports/fs-promises";
 import __fly_ext_3 from "node:path";
 import type * as NodeFs from "node:fs";
 

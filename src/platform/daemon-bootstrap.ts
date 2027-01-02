@@ -1,6 +1,6 @@
 import __fly_ext_0 from "./file-system.js";
-import __fly_ext_1 from "http";
-import __fly_ext_2 from "https";
+import __fly_ext_1 from "@flymanager/runtime-ports/http";
+import __fly_ext_2 from "@flymanager/runtime-ports/https";
 import __fly_ext_3 from "node:crypto";
 import __fly_ext_4 from "path";
 import * as __fly_ext_5 from "socket.io";

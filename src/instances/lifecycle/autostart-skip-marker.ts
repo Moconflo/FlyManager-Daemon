@@ -1,4 +1,4 @@
-import __fly_ext_0 from "node:fs";
+import __fly_ext_0 from "@flymanager/runtime-ports/fs";
 import __fly_ext_1 from "node:path";
 /**
  * 实例自动启动跳过标记消费（instances 模块）。

@@ -1,4 +1,4 @@
-import __fly_ext_0 from "node:fs";
+import __fly_ext_0 from "@flymanager/runtime-ports/fs";
 /**
  * 有界文件读取（同步 / FileHandle）（shared 模块）。
  */

@@ -1,4 +1,4 @@
-import __fly_ext_0 from "node:fs";
+import __fly_ext_0 from "@flymanager/runtime-ports/fs";
 import __fly_ext_1 from "node:path";
 /**
  * 私有日志目录/文件安全准备（platform 模块）。

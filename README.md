@@ -8,7 +8,7 @@ FlyManager 的守护进程（daemon）独立开源仓库。它是基于 Node.js 
 
 - `src/`：daemon 源码（shared / platform / server / files / instances / containers / proxies / scheduling / security）。
 - `packages/contracts/`：`@flymanager/contracts` workspace 包（全部公共类型、品牌类型、错误码/代理验证联合与 InstanceLike 窄视图）。
-- `packages/ports/`：`@flymanager/runtime-ports` workspace 包（时钟、随机、子进程端口适配器）。
+- `packages/ports/`：`@flymanager/runtime-ports` workspace 包（时钟、随机、子进程与 Node fs/net/dns/http 端口适配器）。
 - `src/tests/`：单元测试、架构与契约测试、E2E 测试源码。
 - `architecture/`：公共 API、发布版本、类型断言、循环依赖、共享状态等门禁基线。
 - `scripts/`：架构门禁、公共 API 快照、发布版本闸门、changeset、包边界检查等脚本。

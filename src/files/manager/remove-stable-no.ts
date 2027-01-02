@@ -1,5 +1,5 @@
-import __fly_ext_0 from "node:fs";
-import __fly_ext_1 from "node:fs/promises";
+import __fly_ext_0 from "@flymanager/runtime-ports/fs";
+import __fly_ext_1 from "@flymanager/runtime-ports/fs-promises";
 import __fly_ext_2 from "node:path";
 /**
  * 稳定目录句柄删除（防符号链接/竞态）（files 模块）。

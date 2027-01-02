@@ -49,7 +49,7 @@
     "files/manager/windows-get-manager.d.ts": "f1e95f561d7eaaad9f392aa3965a98393ec60dede40fd385b50cc8ea74704e58",
     "files/upload/max-tracked-upload.d.ts": "e09eb08395fedc1bb8bdc10ba7afe90a90ca95774688b98a253d18661e1c9bf7",
     "files/upload/max-upload-bytes.d.ts": "6adafb4a8726ec010dbff5646eba5990cbfeebbd148c5621cc71ceae9d417529",
-    "files/upload/upload-lease-expired.d.ts": "95bc92e1f1f6ed451f6f5a1e5434cdece559b43bc878d980e1128884f983a8ce",
+    "files/upload/upload-lease-expired.d.ts": "17f179b26147be001c7d53a8275f7bb0309663b3124901c948300ba958b19590",
     "files/upload/upload-manager.d.ts": "712d94d85c5557a4ae1570aabce470b426ba6ee85eb65958caef899c2d24f468",
     "files/upload/upload-session-manager.d.ts": "5e0b68327092d7ca778130b07a1fabe68563df18b12f5dbf088a5e13949f6a6b",
     "instances/commands/ctrl-is-exit.d.ts": "ce460b64507176e64ecfa2f81e0067cf867c3adcc933d54c4c44d2ec20cc9e54",

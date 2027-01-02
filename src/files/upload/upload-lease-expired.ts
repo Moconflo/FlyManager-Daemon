@@ -36,7 +36,7 @@ interface FileManagerCtor {
 
 /** 上传写入器注册表（files/upload/upload-manager）。 */
 
-import type { UploadWriterHandle } from "@flymanager/contracts/types";
+import type { ClockPort, UploadWriterHandle } from "@flymanager/contracts/types";
 import type { AccessGrantUuid, UploadResumeToken, UploadStopToken } from "@flymanager/contracts/brand-types";
 import type { GlobalConfigurationInstance } from "../../platform/global-config.js";
 import type { UploadManagerInstance } from "./upload-manager.js";
@@ -98,9 +98,10 @@ let __fly_exp_2;
     accessGrantRevoked = false;
     globalConfiguration: GlobalConfigurationInstance;
     uploadManager: UploadManagerInstance;
+    clock: ClockPort;
     leaseExpiryCleanup: Promise<void> | null = null;
     received: Array<{ start: number; end: number }> = [];
-    lastUpdate = __fly_clock_0.now();
+    lastUpdate = 0;
     missionCapabilityHash: Buffer;
     leaseExpiresAtValue: number;
     id: string | undefined;
@@ -121,7 +122,8 @@ let __fly_exp_2;
       withUnzipTreeOperationLease: ((action: () => Promise<void>) => Promise<unknown>) | undefined,
       accessGrantUuid: string | undefined,
       globalConfiguration: GlobalConfigurationInstance,
-      uploadManager: UploadManagerInstance
+      uploadManager: UploadManagerInstance,
+      clock: ClockPort = __fly_clock_0
     ) {
       this.instanceUuid = instanceUuid;
       this.cwd = cwd;
@@ -134,6 +136,8 @@ let __fly_exp_2;
       this.accessGrantUuid = accessGrantUuid ? __fly_dep_7.asAccessGrantUuid(accessGrantUuid) : undefined;
       this.globalConfiguration = globalConfiguration;
       this.uploadManager = uploadManager;
+      this.clock = clock;
+      this.lastUpdate = this.clock.now();
       file.assertValidUploadSize(size);
       if (!FileManager.checkFileName(path.basename(filename))) {
         throw new AppError("UPLOAD_INVALID_NAME", "Access denied: Malformed file name");
@@ -142,18 +146,18 @@ let __fly_exp_2;
         throw new AppError("UPLOAD_MISSING_CAPABILITY", "Access denied: Missing upload mission capability");
       this.path = pathInput;
       this.missionCapabilityHash = crypto.createHash("sha256").update(capability).digest();
-      this.leaseExpiresAtValue = normalizeLease(leaseValue);
+      this.leaseExpiresAtValue = normalizeLease(leaseValue, this.clock.now());
     }
 
     get leaseExpiresAt(): number {
       return this.leaseExpiresAtValue;
     }
 
-    isLeaseActive(now: number = __fly_clock_0.now()): boolean {
+    isLeaseActive(now: number = this.clock.now()): boolean {
       return !this.accessGrantRevoked && now < this.leaseExpiresAtValue;
     }
 
-    async assertActiveLease(now: number = __fly_clock_0.now()): Promise<void> {
+    async assertActiveLease(now: number = this.clock.now()): Promise<void> {
       if (!this.isLeaseActive(now)) {
         this.leaseExpiryCleanup ||= this.stop().catch((err: unknown) => {
           log.default.warn(
@@ -169,7 +173,7 @@ let __fly_exp_2;
     }
 
     async renewLease(value: unknown): Promise<void> {
-      const now = __fly_clock_0.now();
+      const now = this.clock.now();
       await this.assertActiveLease(now);
       this.leaseExpiresAtValue = normalizeLease(value, now);
     }
@@ -241,7 +245,7 @@ let __fly_exp_2;
       await this.assertActiveLease();
       file.assertValidUploadChunk(this.size, offset, chunk.length);
       file2.assertUploadRangeCapacity(this.received, offset, offset + chunk.length);
-      this.lastUpdate = __fly_clock_0.now();
+      this.lastUpdate = this.clock.now();
       if (this.handle === null) throw new AppError("UPLOAD_NOT_OPENED", "File is not opened");
       await this.assertActiveLease();
       await this.handle.write(chunk, 0, chunk.length, offset);
@@ -319,7 +323,7 @@ let __fly_exp_2;
       await this.assertActiveLease();
       const range = file.assertValidUploadChunk(this.size, offset, length);
       file2.assertUploadRangeCapacity(this.received, range.offset, range.offset + range.length);
-      this.lastUpdate = __fly_clock_0.now();
+      this.lastUpdate = this.clock.now();
       if (this.handle === null) throw new AppError("UPLOAD_NOT_OPENED", "File is not opened");
       const buffer = Buffer.alloc(Math.min(65536, range.length));
       let readTotal = 0;

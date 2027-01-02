@@ -16,6 +16,7 @@ interface InstanceTextOpsContext {
   getPortAssignInterval(): number;
   getTerminalKeywordTriggers(): { enabled: boolean; rules: unknown[] } | undefined;
   getKeywordTriggerLastHit(): Map<string, number>;
+  now?: (() => number) | undefined;
 }
 
 import __fly_dep_0 from "../../shared/type-guards.js";
@@ -47,13 +48,11 @@ let __fly_exp_0;
         .replace(/\{mcsm_instance_name\}/gim, this.ctx.getConfig().nickname)
         .replace(/\{mcsm_instance_base_port\}/gim, String(this.ctx.getConfig().basePort))
         .replace(/\{rand\}/gim, () => {
-          let text = "";
-          for (let count = 0; count < 8; count++) {
-            text += "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789".charAt(
-              Math.floor(Math.random() * 62)
-            );
-          }
-          return text;
+          return this.ctx
+            .randomUuid()
+            .replace(/[^A-Za-z0-9]/g, "")
+            .slice(0, 8)
+            .padEnd(8, "0");
         });
       const arrayCollection = Array.from(
         {
@@ -130,7 +129,7 @@ let __fly_exp_0;
       const stripped = (function (value) {
         return value.replace(/\x1b\[[0-?]*[ -/]*[@-~]/g, "");
       })(text);
-      const timestamp = __fly_clock_0.now();
+      const timestamp = this.ctx.now?.() ?? __fly_clock_0.now();
       const outputs: string[] = [];
       const keywordTriggerLastHit = this.ctx.getKeywordTriggerLastHit();
       items.forEach((item: TerminalKeywordTrigger, index) => {

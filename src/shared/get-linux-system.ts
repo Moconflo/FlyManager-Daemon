@@ -4,6 +4,7 @@ import __fly_ext_1 from "util";
  * getLinuxSystemId / getRunAsUserParams（shared 模块）。
  */
 import type * as NodeUtilType from "node:util";
+import type { ProcessPort } from "@flymanager/contracts/types";
 
 interface LinuxSystemId {
   uid: number;
@@ -41,17 +42,24 @@ let __fly_exp_1;
   }
 
   const util = __fly_ext_1 as unknown as { promisify: typeof NodeUtilType.promisify };
-  const childProcess = __fly_process_0;
-  const promisify = util.promisify(childProcess.execFile);
-
-  function execId(flag: string, user: string): Promise<{ stdout: string; stderr: string }> {
-    return promisify("id", [flag, "--", user], { timeout: 5000, encoding: "utf8" });
+  function execId(
+    flag: string,
+    user: string,
+    processPort: ProcessPort = __fly_process_0
+  ): Promise<{ stdout: string; stderr: string }> {
+    return util.promisify(processPort.execFile)("id", [flag, "--", user], { timeout: 5000, encoding: "utf8" });
   }
 
-  async function getLinuxSystemId(runAsName: string): Promise<LinuxSystemId> {
+  async function getLinuxSystemId(
+    runAsName: string,
+    processPort: ProcessPort = __fly_process_0
+  ): Promise<LinuxSystemId> {
     const userName = normalizeRunAsName(runAsName);
     try {
-      const [uidResult, gidResult] = await Promise.all([execId("-u", userName), execId("-g", userName)]);
+      const [uidResult, gidResult] = await Promise.all([
+        execId("-u", userName, processPort),
+        execId("-g", userName, processPort),
+      ]);
       if (uidResult.stderr || gidResult.stderr) {
         throw new AppError("GET_LINUX_SYSTEM_ERROR", "Command error: " + (uidResult.stderr || gidResult.stderr));
       }
@@ -71,12 +79,15 @@ let __fly_exp_1;
   }
 
   __fly_exp_0 = getLinuxSystemId;
-  __fly_exp_1 = async function getRunAsUserParams(value: { config: { runAs?: string } }): Promise<RunAsUserParams> {
+  __fly_exp_1 = async function getRunAsUserParams(
+    value: { config: { runAs?: string } },
+    processPort: ProcessPort = __fly_process_0
+  ): Promise<RunAsUserParams> {
     const runAsName = value.config.runAs;
     if (typeof runAsName !== "string" || !runAsName.trim() || process.platform === "win32") {
       return { uid: undefined, gid: undefined, isEnableRunAs: false, runAsName };
     }
-    const { uid, gid } = await getLinuxSystemId(runAsName);
+    const { uid, gid } = await getLinuxSystemId(runAsName, processPort);
     return { uid, gid, isEnableRunAs: true, runAsName };
   };
 }

@@ -119,7 +119,7 @@ let __fly_exp_0;
       this.assertStartable(value);
       this.ensureWorkingDirectory(value);
       const argv = this.parseStartCommand(value);
-      const runAs = await utils2.getRunAsUserParams(value);
+      const runAs = await utils2.getRunAsUserParams(value, this.processPort);
       this.writeStartLog(value, source, argv, runAs);
       this.printRunAsHint(value, runAs);
       const child = this.spawnProcess(value, argv, runAs);

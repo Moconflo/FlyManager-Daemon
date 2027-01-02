@@ -1,8 +1,10 @@
 import __fly_clock_0 from "@flymanager/runtime-ports/clock";
+import __fly_random_0 from "@flymanager/runtime-ports/random";
 import __fly_ext_0 from "./file-system.js";
 import __fly_ext_1 from "path";
 import type { FsExtraModule } from "../module-shapes.js";
 import type * as NodeFs from "node:fs";
+import type { ClockPort, RandomPort } from "@flymanager/contracts/types";
 
 import __fly_dep_0 from "../shared/type-guards.js";
 import __fly_dep_1 from "../shared/error-shape.js";
@@ -39,8 +41,16 @@ let __fly_exp_1;
     static PRIVATE_FILE_MODE: number;
     static PRIVATE_DIRECTORY_MODE: number;
     static PRIVATE_EXISTING_FILE_MASK: number;
-    constructor(maxStorageFileBytes: number = DEFAULT_MAX_STORAGE_FILE_BYTES) {
+    clock: ClockPort;
+    random: RandomPort;
+    constructor(
+      maxStorageFileBytes: number = DEFAULT_MAX_STORAGE_FILE_BYTES,
+      clock: ClockPort = __fly_clock_0,
+      random: RandomPort = __fly_random_0
+    ) {
       this.maxStorageFileBytes = maxStorageFileBytes;
+      this.clock = clock;
+      this.random = random;
     }
     checkFileName(value3: string) {
       const items = ["\\", "/", ".."];
@@ -193,7 +203,7 @@ let __fly_exp_1;
     makeAtomicTempPath(value11: string) {
       const filePath5 = path.dirname(value11);
       const basename = path.basename(value11);
-      const text = process.pid + "." + __fly_clock_0.now() + "." + Math.random().toString(16).slice(2);
+      const text = process.pid + "." + this.clock.now() + "." + this.random.uuid().replace(/-/g, "");
       return path.join(filePath5, basename + "." + text + ".tmp");
     }
     openAtomicTempFileSync(count2: string): { fd: number; tmpPath: string } {
@@ -262,9 +272,7 @@ let __fly_exp_1;
       }
     }
     makeBackupPath(count3: string) {
-      return (
-        count3 + "." + process.pid + "." + __fly_clock_0.now() + "." + Math.random().toString(16).slice(2) + ".bak"
-      );
+      return count3 + "." + process.pid + "." + this.clock.now() + "." + this.random.uuid().replace(/-/g, "") + ".bak";
     }
     getTargetNameFromBackupName(pattern: string) {
       const pattern2 = /\.\d+\.\d+\.[0-9a-f]+\.bak$/i;

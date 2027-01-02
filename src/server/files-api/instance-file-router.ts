@@ -31,6 +31,7 @@ import __fly_dep_18 from "../../files/upload/upload-session-manager.js";
 import __fly_dep_19 from "./instance-file-download-routes.js";
 import __fly_dep_20 from "../../shared/type-guards.js";
 import __fly_dep_21 from "../../shared/upload-token.js";
+import * as resultModule from "@flymanager/contracts/result";
 import type { ClockPort, RandomPort, Result } from "@flymanager/contracts/types";
 
 /** formidable 解析出的上传文件面（本模块实际读取的字段）。 */
@@ -206,28 +207,25 @@ let __fly_exp_1;
   /** 任务登记参数来自客户端；zod 校验必需字段后返回 Result，调用方统一转换为 AppError。 */
   function parseUploadMission(mission: MissionRecord): Result<UploadMission, string> {
     if (!uploadMissionParameterSchema.safeParse(mission.parameter).success) {
-      return { ok: false, error: "Access denied: No task found" };
+      return resultModule.err("Access denied: No task found");
     }
     const parameter = asRecord(mission.parameter);
     const instanceUuid = asString(parameter.instanceUuid);
     const uploadDir = asString(parameter.uploadDir);
     if (!instanceUuid || !uploadDir) {
-      return { ok: false, error: "Access denied: No task found" };
+      return resultModule.err("Access denied: No task found");
     }
-    return {
-      ok: true,
-      value: {
-        end: mission.end,
-        parameter: {
-          instanceUuid,
-          uploadDir,
-          fileName: asString(parameter.fileName),
-          accessGrantUuid: asString(parameter.accessGrantUuid),
-          accessLeaseExpiresAt: parameter.accessLeaseExpiresAt,
-          allowBackupReadonlyAfterInstanceEnd: parameter.allowBackupReadonlyAfterInstanceEnd,
-        },
+    return resultModule.ok({
+      end: mission.end,
+      parameter: {
+        instanceUuid,
+        uploadDir,
+        fileName: asString(parameter.fileName),
+        accessGrantUuid: asString(parameter.accessGrantUuid),
+        accessLeaseExpiresAt: parameter.accessLeaseExpiresAt,
+        allowBackupReadonlyAfterInstanceEnd: parameter.allowBackupReadonlyAfterInstanceEnd,
       },
-    };
+    });
   }
   function readUploadMission(mission: MissionRecord): UploadMission {
     const parsed = parseUploadMission(mission);

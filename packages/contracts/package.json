@@ -20,6 +20,10 @@
     "./instance-targets": {
       "types": "./dist/instance-targets.d.ts",
       "default": "./dist/instance-targets.js"
+    },
+    "./result": {
+      "types": "./dist/result.d.ts",
+      "default": "./dist/result.js"
     }
   },
   "scripts": {

@@ -8,6 +8,7 @@
 import * as zod from "zod";
 import type { AppErrorCode } from "@flymanager/contracts/error-codes";
 import type { InstanceDownloadTarget } from "@flymanager/contracts/instance-targets";
+import * as resultModule from "@flymanager/contracts/result";
 import type { Result } from "@flymanager/contracts/types";
 import type maxActiveMissionsModule from "../../security/max-active-missions.js";
 import type downloadTicketMonitorModule from "../../files/download/download-ticket-monitor.js";
@@ -101,21 +102,18 @@ let __fly_exp_0;
   function parseDownloadMission(mission: DownloadMissionRecord): Result<DownloadMission, string> {
     const parsed = downloadMissionParameterSchema.safeParse(mission.parameter);
     if (!parsed.success) {
-      return { ok: false, error: "Access denied: No task found" };
+      return resultModule.err("Access denied: No task found");
     }
     const parameter = parsed.data;
-    return {
-      ok: true,
-      value: {
-        parameter: {
-          instanceUuid: parameter.instanceUuid,
-          fileName: parameter.fileName,
-          accessGrantUuid: asString(parameter.accessGrantUuid),
-          accessLeaseExpiresAt: parameter.accessLeaseExpiresAt,
-          allowBackupReadonlyAfterInstanceEnd: parameter.allowBackupReadonlyAfterInstanceEnd,
-        },
+    return resultModule.ok({
+      parameter: {
+        instanceUuid: parameter.instanceUuid,
+        fileName: parameter.fileName,
+        accessGrantUuid: asString(parameter.accessGrantUuid),
+        accessLeaseExpiresAt: parameter.accessLeaseExpiresAt,
+        allowBackupReadonlyAfterInstanceEnd: parameter.allowBackupReadonlyAfterInstanceEnd,
       },
-    };
+    });
   }
   function readDownloadMission(
     mission: DownloadMissionRecord,

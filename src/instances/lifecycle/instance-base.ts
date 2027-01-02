@@ -262,6 +262,7 @@ let __fly_exp_4;
         getPortAssignInterval: () => this.globalConfiguration.config.portAssignInterval,
         getTerminalKeywordTriggers: () => this.globalConfiguration.config.terminalKeywordTriggers,
         getKeywordTriggerLastHit: () => this.keywordTriggerLastHit,
+        now: () => this.clock.now(),
       });
     }
     isStoppedOrBusy() {

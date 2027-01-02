@@ -4,6 +4,8 @@ import __fly_ext_2 from "@flymanager/runtime-ports/https";
 import __fly_ext_3 from "@flymanager/runtime-ports/crypto";
 import __fly_ext_4 from "path";
 import * as __fly_ext_5 from "socket.io";
+import __fly_ext_6 from "@flymanager/runtime-ports/clock";
+import __fly_ext_7 from "@flymanager/runtime-ports/random";
 /**
  * daemon 引导入口（HTTP/socket.io/实例/信号）（platform 模块）。
  */
@@ -114,14 +116,16 @@ let __fly_exp_0;
   const httpClient = __fly_dep_31.createHttpClient();
   const processUsage = __fly_dep_32.createProcessUsage();
   const rconClientFactory = __fly_dep_33.createRconClientFactory();
-  const proxyService = new proxyModule.DockerProxyService(globalConfiguration, httpClient);
-  const uploadManagerService = new __fly_dep_23.UploadManager();
+  const proxyService = new proxyModule.DockerProxyService(globalConfiguration, httpClient, __fly_ext_6);
+  const uploadManagerService = new __fly_dep_23.UploadManager(true, __fly_ext_6, __fly_ext_7);
   const publicDownloadService = new __fly_dep_30.PublicDownloadService(httpClient);
   const instanceTasks = new __fly_dep_22.InstanceTasks(
     globalConfiguration,
     proxyService,
     httpClient,
-    rconClientFactory
+    rconClientFactory,
+    __fly_ext_6,
+    __fly_ext_7
   );
   const transferServices = {
     instanceTasks,
@@ -131,8 +135,8 @@ let __fly_exp_0;
     publicDownloadService,
     processUsage,
     ticketMonitor: new ticketMonitorModule.DownloadTicketMonitor(),
-    downloadSessions: new downloadSessionModule.DownloadSessionManager(),
-    uploadSessions: new uploadSessionModule.UploadSessionManager(),
+    downloadSessions: new downloadSessionModule.DownloadSessionManager(__fly_ext_7),
+    uploadSessions: new uploadSessionModule.UploadSessionManager(__fly_ext_6, __fly_ext_7),
     pathLocks: new fileLockModule.FileLockCoordinator(),
     missionPassport: new missionModule.MissionPassport(),
     outputLogStore: new outputLogStoreModule.InstanceLogStore(

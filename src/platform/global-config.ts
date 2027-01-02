@@ -3,7 +3,7 @@ import * as __fly_ext_1 from "zod";
 /**
  * 全局配置默认值/归一化/持久化（platform 模块）。
  */
-import type { ProxyFailureInfo, ProxyProtocol, ProxyTaskRecord } from "@flymanager/contracts/types";
+import type { ProxyFailureInfo, ProxyProtocol, ProxyServiceMode, ProxyTaskRecord } from "@flymanager/contracts/types";
 
 const MAX_DAEMON_FILE_TASKS = 32;
 const MAX_DAEMON_PUBLIC_DOWNLOADS = 32;
@@ -58,7 +58,7 @@ interface ProxyStatsConfig {
   failures: number;
   lastError: string | undefined;
   total: number;
-  mode: string;
+  mode: ProxyServiceMode;
   poolState: string;
   firstFailureAt: number | undefined;
   lastFailure: ProxyFailureInfo | undefined;
@@ -67,7 +67,7 @@ interface ProxyStatsConfig {
 }
 
 interface ProxyServiceConfig {
-  mode: string;
+  mode: ProxyServiceMode;
   defaultPolicy: string;
   autoProxyImages: string[];
   tunnel: ProxyTunnelConfig;

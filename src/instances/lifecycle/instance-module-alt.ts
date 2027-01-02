@@ -3,6 +3,7 @@
  */
 import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import type { InstanceExpirationTarget } from "@flymanager/contracts/instance-targets";
+import type { ClockPort } from "@flymanager/contracts/types";
 
 import __fly_dep_0 from "../../shared/app-error.js";
 let __fly_exp_0;
@@ -11,6 +12,7 @@ let __fly_exp_0;
   const errorMessage = errorMessageModule.errorMessage;
 
   __fly_exp_0 = class InstanceExpirationTimer {
+    clock: ClockPort;
     status = 0;
     name = "TimeCheck";
     task: ReturnType<typeof setTimeout> | null = null;
@@ -19,6 +21,10 @@ let __fly_exp_0;
     generation = 0;
     expiringGeneration: number | null = null;
     completedGeneration: number | null = null;
+
+    constructor(clock: ClockPort = __fly_clock_0) {
+      this.clock = clock;
+    }
 
     async start(value: InstanceExpirationTarget): Promise<void> {
       const generation = ++this.generation;
@@ -62,7 +68,7 @@ let __fly_exp_0;
         this.task = null;
         return;
       }
-      const wait = delay ?? Math.max(0, Math.min(endTime - __fly_clock_0.now(), 2147483647));
+      const wait = delay ?? Math.max(0, Math.min(endTime - this.clock.now(), 2147483647));
       const timer = setTimeout(() => {
         if (this.task === timer) {
           this.task = null;
@@ -87,7 +93,7 @@ let __fly_exp_0;
         this.scheduleNextCheck(value, undefined, expiringGeneration);
         return;
       }
-      if (endTime > __fly_clock_0.now()) {
+      if (endTime > this.clock.now()) {
         this.scheduleNextCheck(value, undefined, expiringGeneration);
         return;
       }

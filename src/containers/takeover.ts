@@ -4,6 +4,7 @@
 import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import type { InstanceBaseStatic } from "@flymanager/contracts/types";
 import type { InstanceDockerTakeoverTarget } from "@flymanager/contracts/instance-targets";
+import type { ClockPort } from "@flymanager/contracts/types";
 
 /** 接管容器 inspect 信息中本模块用到的字段。 */
 interface DockerContainerInfo {
@@ -33,10 +34,12 @@ let __fly_exp_0;
 
   class DockerTakeover extends Base {
     containerInfo: DockerContainerInfo;
+    clock: ClockPort;
 
-    constructor(containerInfo: DockerContainerInfo) {
+    constructor(containerInfo: DockerContainerInfo, clock: ClockPort = __fly_clock_0) {
       super(undefined);
       this.containerInfo = containerInfo;
+      this.clock = clock;
     }
 
     override async exec(ctx: InstanceDockerTakeoverTarget): Promise<void> {
@@ -44,7 +47,7 @@ let __fly_exp_0;
         return;
       }
       try {
-        await baseModule.assertInstanceStartupAllowed(ctx, __fly_clock_0.now());
+        await baseModule.assertInstanceStartupAllowed(ctx, this.clock.now());
         ctx.setLock(true);
         ctx.status(statusDefault().STATUS_STARTING);
         await this.createProcess(ctx);

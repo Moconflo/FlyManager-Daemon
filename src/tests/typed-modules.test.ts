@@ -1372,7 +1372,7 @@ describe("模块契约测试（security/files/config/core 模块）", () => {
     expect(mod.settingRequiresAdminCapability({ language: "zh" })).toBe(false);
     expect(mod.settingRequiresAdminCapability({ language: "zh", foo: 1 })).toBe(true);
     const proxy = mod.redactProxyServiceConfig(
-      { mode: "x", tunnel: { key: "k" }, pool: { provider: { key: "p" } } },
+      { mode: "pool", tunnel: { key: "k" }, pool: { provider: { key: "p" } } },
       { count: 1 }
     );
     expect(proxy.tunnel.keyConfigured).toBe(true);

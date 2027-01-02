@@ -3,6 +3,7 @@
  */
 import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import type { InstanceKillTarget } from "@flymanager/contracts/instance-targets";
+import type { ClockPort } from "@flymanager/contracts/types";
 
 import __fly_dep_0 from "../../shared/sleep-format-time.js";
 import __fly_dep_1 from "../lifecycle/instance-status.js";
@@ -23,13 +24,15 @@ let __fly_exp_0;
   }
 
   class KillCommand extends BaseCommand {
-    constructor() {
+    clock: ClockPort;
+    constructor(clock: ClockPort = __fly_clock_0) {
       super("KillCommand");
+      this.clock = clock;
     }
 
     override async exec(value: InstanceKillTarget): Promise<void> {
       if (value.status() !== STATUS.STATUS_STOP) {
-        const remaining = value.startTimestamp + 6000 - __fly_clock_0.now();
+        const remaining = value.startTimestamp + 6000 - this.clock.now();
         if (value.startTimestamp && remaining > 0) {
           await sleepModule.sleep(remaining);
         }

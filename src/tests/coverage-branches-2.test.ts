@@ -382,7 +382,7 @@ describe("覆盖率补充：docker-proxy-service 基础与状态", () => {
     expect(service.currentMode()).toBe("disabled");
     ps.mode = "pool";
     expect(service.currentMode()).toBe("pool");
-    ps.mode = "";
+    ps.mode = "" as unknown as typeof ps.mode;
     expect(service.currentMode()).toBe("disabled");
 
     ps.mode = "tunnel";

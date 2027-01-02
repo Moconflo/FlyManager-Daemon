@@ -4,6 +4,7 @@
 import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import type { InstanceBaseStatic } from "@flymanager/contracts/types";
 import type { InstanceRestartTarget } from "@flymanager/contracts/instance-targets";
+import type { ClockPort } from "@flymanager/contracts/types";
 
 import __fly_dep_0 from "../../shared/app-error.js";
 import __fly_dep_1 from "../../platform/i18next-translate.js";
@@ -48,8 +49,10 @@ let __fly_exp_3;
   __fly_exp_2 = RESTART_START_DELAY_MS;
 
   class RestartCommand extends BaseCommand {
-    constructor() {
+    clock: ClockPort;
+    constructor(clock: ClockPort = __fly_clock_0) {
       super("GeneralRestartCommand");
+      this.clock = clock;
     }
 
     override async exec(value: InstanceRestartTarget): Promise<void> {
@@ -71,7 +74,7 @@ let __fly_exp_3;
     }
 
     waitForStopAndStart(value: InstanceRestartTarget, startCount: number): void {
-      const deadline = __fly_clock_0.now() + RESTART_WAIT_TIMEOUT_MS;
+      const deadline = this.clock.now() + RESTART_WAIT_TIMEOUT_MS;
       const fail = (err: unknown): void => {
         const error = err instanceof Error ? err : new Error(String(err));
         value.setLock(false);
@@ -90,7 +93,7 @@ let __fly_exp_3;
       const attempt = async (): Promise<void> => {
         try {
           if (!assertRestartable(value, startCount)) {
-            if (__fly_clock_0.now() >= deadline) {
+            if (this.clock.now() >= deadline) {
               throw new AppError(
                 "RESTART_POLL_INTERVAL_ERROR",
                 "Restart timed out while waiting for the instance to stop"
@@ -105,7 +108,7 @@ let __fly_exp_3;
             timer.unref?.();
           });
           if (!assertRestartable(value, startCount)) {
-            if (__fly_clock_0.now() >= deadline) {
+            if (this.clock.now() >= deadline) {
               throw new AppError(
                 "RESTART_POLL_INTERVAL_ERROR",
                 "Restart timed out while waiting for the instance to stop"

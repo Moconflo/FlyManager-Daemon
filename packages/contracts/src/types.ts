@@ -454,6 +454,9 @@ export interface ProxyRecord {
   lastUsedAt?: number | undefined;
 }
 
+/** 结果风格契约：成功值与错误值由可辨识的 ok 字段区分。 */
+export type Result<T, E> = { ok: true; value: T } | { ok: false; error: E };
+
 /** 时钟端口：业务模块通过它读取当前时间。 */
 export interface ClockPort {
   now(): number;

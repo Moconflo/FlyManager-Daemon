@@ -24,7 +24,7 @@
     "contracts/brand-types.d.ts": "cbab5ff8936513aa15d89013d7cef8d7df39fecedb86052d82ef50049d99f1b4",
     "contracts/error-codes.d.ts": "9fa6c1421d748acc1bc3de55787ff88bfd3cc570dd938732c269250bce284423",
     "contracts/instance-targets.d.ts": "718b8059c35cefa1bd59fa027d1ba9d88a1757ff2f6fe523f32c1b96592e7dc7",
-    "contracts/types.d.ts": "095333485fcef4551509cbcd166fad9135986e8454e6d798e594b247ccf3c362",
+    "contracts/types.d.ts": "0c8ac9939f771a665bb25427a471abb592ae954e31abe9ef90bea66ad853a66c",
     "files/archive/archive-codec.d.ts": "3bf97d7d1d001d04edb13ef0f738e4b30fe52ccfc9555794a2ebe05ea17651a7",
     "files/archive/archive-security.d.ts": "3326e008d40addc27a27b192283fa59930b4b20a95a5d81d4c73612c4974f3ae",
     "files/archive/is-zip-format.d.ts": "966be4f7e9c99d4bb02b40bb90ff51f0f3485a536ef711c06ee2fd04584ca83f",

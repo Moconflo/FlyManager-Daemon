@@ -6,6 +6,7 @@ import __fly_ext_1 from "iconv-lite";
 import type { ChildProcess, SpawnOptions } from "node:child_process";
 
 import type { InstanceUpdateTarget } from "@flymanager/contracts/instance-targets";
+import type { ProcessPort } from "@flymanager/contracts/types";
 
 interface IconvLike {
   decode(buffer: Buffer, encoding: string): string;
@@ -43,7 +44,6 @@ let __fly_exp_0;
 {
   const AppError = __fly_dep_0.AppError;
 
-  const childProcess = __fly_process_0;
   const iconv = __fly_ext_1 as unknown as IconvLike;
   const utils = __fly_dep_2;
   const commandModule = __fly_dep_3;
@@ -62,10 +62,12 @@ let __fly_exp_0;
     containerWrapper: DockerContainerSetup | undefined;
     pid: number | undefined;
     process: ChildProcessWithPipes | undefined;
+    processPort: ProcessPort;
 
-    constructor(value: InstanceUpdateTarget) {
+    constructor(value: InstanceUpdateTarget, processPort: ProcessPort = __fly_process_0) {
       super();
       this.instance = value;
+      this.processPort = processPort;
     }
 
     override async onStart(): Promise<void> {
@@ -119,7 +121,7 @@ let __fly_exp_0;
       }
       const command = argv[0]!;
       const args = argv.slice(1);
-      const runAsUserParams = await utils3.getRunAsUserParams(this.instance);
+      const runAsUserParams = await utils3.getRunAsUserParams(this.instance, this.processPort);
       const spawnOptions: SpawnOptions = {
         ...runAsUserParams,
         cwd: this.instance.absoluteCwdPath(),
@@ -127,7 +129,7 @@ let __fly_exp_0;
         windowsHide: true,
         env: this.instance.generateEnv(),
       };
-      const child = childProcess.spawn(command, args, spawnOptions);
+      const child = this.processPort.spawn(command, args, spawnOptions);
       if (!child || !child.pid || !hasPipes(child)) {
         throw new AppError("UPDATE_ACTION_ERROR", i18n.$t("TXT_CODE_general_update.updateFailed"));
       }

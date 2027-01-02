@@ -34,7 +34,7 @@ let __fly_exp_0;
 
   class DockerTakeover extends Base {
     containerInfo: DockerContainerInfo;
-    clock: ClockPort;
+    override clock: ClockPort;
 
     constructor(containerInfo: DockerContainerInfo, clock: ClockPort = __fly_clock_0) {
       super(undefined);

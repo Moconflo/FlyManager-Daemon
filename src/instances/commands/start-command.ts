@@ -1,4 +1,5 @@
 import __fly_process_0 from "@flymanager/runtime-ports/process";
+import __fly_clock_0 from "@flymanager/runtime-ports/clock";
 import __fly_ext_1 from "events";
 import __fly_ext_2 from "../../platform/file-system.js";
 import __fly_ext_3 from "os";
@@ -7,7 +8,7 @@ import __fly_ext_3 from "os";
  */
 import type { ChildProcess } from "node:child_process";
 import type { InstanceStartTarget } from "@flymanager/contracts/instance-targets";
-import type { ProcessPort } from "@flymanager/contracts/types";
+import type { ClockPort, ProcessPort } from "@flymanager/contracts/types";
 import type { FsExtraModule } from "../../module-shapes.js";
 import type { SpawnOptions } from "node:child_process";
 
@@ -38,7 +39,7 @@ let __fly_exp_0;
   const log = __fly_dep_2;
   const commandModule = __fly_dep_3;
   const baseModule = __fly_dep_4;
-  const Base = baseModule.default as new () => object;
+  const Base = baseModule.default as new (clock?: ClockPort) => object;
   const utils2 = __fly_dep_5;
   const logSanitize = __fly_dep_6;
 
@@ -114,8 +115,8 @@ let __fly_exp_0;
   class StartCommand extends Base {
     processPort: ProcessPort;
 
-    constructor(processPort: ProcessPort = __fly_process_0) {
-      super();
+    constructor(processPort: ProcessPort = __fly_process_0, clock: ClockPort = __fly_clock_0) {
+      super(clock);
       this.processPort = processPort;
     }
     async createProcess(value: InstanceStartTarget, source = ""): Promise<void> {

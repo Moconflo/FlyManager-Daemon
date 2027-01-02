@@ -9,7 +9,7 @@ import __fly_ext_5 from "readline";
 import type { ChildProcess } from "node:child_process";
 import type * as NodeFsType from "node:fs";
 import type { InstancePtyTarget } from "@flymanager/contracts/instance-targets";
-import type { ProcessPort } from "@flymanager/contracts/types";
+import type { ClockPort, ProcessPort, RandomPort } from "@flymanager/contracts/types";
 import type { FsExtraModule } from "../../module-shapes.js";
 
 /** `shared/get-linux-system` 在本模块用到的面。 */
@@ -68,8 +68,15 @@ let __fly_exp_1;
     expectedUid: unknown;
     pipeInitialization: Promise<unknown>;
     pipeClient: ReturnType<typeof NodeFsType.createWriteStream> | undefined;
+    clock: ClockPort;
 
-    constructor(process2: ChildProcess, pid: number, pipeName: string, expectedUid: unknown) {
+    constructor(
+      process2: ChildProcess,
+      pid: number,
+      pipeName: string,
+      expectedUid: unknown,
+      clock: ClockPort = __fly_clock_0
+    ) {
       let stdout;
       let stderr;
       super();
@@ -77,6 +84,7 @@ let __fly_exp_1;
       this.pid = pid;
       this.pipeName = pipeName;
       this.expectedUid = expectedUid;
+      this.clock = clock;
       if ((stdout = process2.stdout) !== null && stdout !== undefined) {
         stdout.on("data", (payload: Buffer) => this.emit("data", payload));
       }
@@ -135,12 +143,12 @@ let __fly_exp_1;
       }
     }
     async openNamedPipe(value5: string | number): Promise<number> {
-      const text = __fly_clock_0.now() + 3000;
+      const text = this.clock.now() + 3000;
       while (true) {
         try {
           return await fsExtra.open(this.pipeName, value5);
         } catch (err2) {
-          if (!["ENOENT", "ENXIO", "EBUSY"].includes(String(rawErrorCode(err2))) || __fly_clock_0.now() >= text) {
+          if (!["ENOENT", "ENXIO", "EBUSY"].includes(String(rawErrorCode(err2))) || this.clock.now() >= text) {
             throw err2;
           }
           await new Promise<void>((resolved: () => void) => setTimeout(resolved, 25));
@@ -245,10 +253,18 @@ let __fly_exp_1;
   __fly_exp_0 = GoPtyProcessAdapter;
   class Utils2 extends startupErrorAssertModule.default {
     processPort: ProcessPort;
+    override clock: ClockPort;
+    random: RandomPort;
 
-    constructor(processPort: ProcessPort = __fly_process_0) {
-      super("Utils2PtyProcess");
+    constructor(
+      processPort: ProcessPort = __fly_process_0,
+      clock: ClockPort = __fly_clock_0,
+      random: RandomPort = __fly_random_0
+    ) {
+      super(clock);
       this.processPort = processPort;
+      this.clock = clock;
+      this.random = random;
     }
     readPtySubProcessConfig(child: ChildProcess): Promise<{ pid: number }> {
       return new Promise((resolve2) => {
@@ -319,7 +335,13 @@ let __fly_exp_1;
         throw new Utils((0, i18n.$t)("TXT_CODE_pty_start.instanceStartErr"));
       }
       const ptySubProcessConfig = await this.readPtySubProcessConfig(spawnPty);
-      const GoPtyProcessAdapter2 = new GoPtyProcessAdapter(spawnPty, ptySubProcessConfig.pid, pipeName3, stat2.uid);
+      const GoPtyProcessAdapter2 = new GoPtyProcessAdapter(
+        spawnPty,
+        ptySubProcessConfig.pid,
+        pipeName3,
+        stat2.uid,
+        this.clock
+      );
       if (spawnPty.exitCode !== null || GoPtyProcessAdapter2.pid == null || GoPtyProcessAdapter2.pid === 0) {
         value17.println(
           "ERROR",
@@ -382,7 +404,7 @@ let __fly_exp_1;
     }
     createPipeName(stat3: RunAsUserParams) {
       let getuid;
-      const v4 = __fly_random_0.uuid();
+      const v4 = this.random.uuid();
       if (os.platform() === "win32") {
         return "\\\\.\\pipe\\flymanager-" + v4;
       }

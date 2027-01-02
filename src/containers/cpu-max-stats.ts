@@ -2,7 +2,7 @@
  * 容器资源统计采样（CPU/内存/网络）（containers 模块）。
  */
 import __fly_clock_0 from "@flymanager/runtime-ports/clock";
-import type { InstanceRuntime } from "@flymanager/contracts/types";
+import type { ClockPort, InstanceRuntime } from "@flymanager/contracts/types";
 import type { InstanceStatsTarget } from "@flymanager/contracts/instance-targets";
 
 const MAX_DOCKER_STATS_SAMPLE_SERIES = 16;
@@ -78,11 +78,16 @@ let __fly_exp_6;
 
   class DockerStatsRateSampler {
     samples = new Map<string, DockerRateSample>();
+    clock: ClockPort;
+
+    constructor(clock: ClockPort = __fly_clock_0) {
+      this.clock = clock;
+    }
 
     sample(
       key: string,
       counters: Record<string, number | undefined>,
-      timestamp: number = __fly_clock_0.now()
+      timestamp: number = this.clock.now()
     ): Record<string, number> {
       const rates: Record<string, number> = {};
       const previous = this.samples.get(key);
@@ -185,10 +190,16 @@ let __fly_exp_6;
     status = 0;
     name = "DockerStats";
     task: ReturnType<typeof setInterval> | null = null;
-    rateSampler = new DockerStatsRateSampler();
+    rateSampler: DockerStatsRateSampler;
+    clock: ClockPort;
     zeroNetSince: number | null = null;
     updating = false;
     generation = 0;
+
+    constructor(clock: ClockPort = __fly_clock_0) {
+      this.clock = clock;
+      this.rateSampler = new DockerStatsRateSampler(clock);
+    }
 
     collectNetworkRates(networks: DockerNetworks | undefined): {
       rxBytes?: number | undefined;
@@ -222,12 +233,7 @@ let __fly_exp_6;
         } catch {
           // best-effort: 统计采集失败不阻断
         }
-        const idleResult = idle.accumulateIdleMs(
-          network.rxBytes,
-          network.txBytes,
-          this.zeroNetSince,
-          __fly_clock_0.now()
-        );
+        const idleResult = idle.accumulateIdleMs(network.rxBytes, network.txBytes, this.zeroNetSince, this.clock.now());
         this.zeroNetSince = idleResult.zeroSince;
         ctx.info = { ...ctx.info, ...buildDockerStatsSnapshot(stats, network, idleResult.idleNetMs) };
       } catch {

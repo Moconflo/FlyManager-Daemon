@@ -2,6 +2,7 @@
  * 实例启动隔离与启动流程（instances 模块）。
  */
 import __fly_clock_0 from "@flymanager/runtime-ports/clock";
+import type { ClockPort } from "@flymanager/contracts/types";
 import type { InstanceBaseStatic } from "@flymanager/contracts/types";
 import type { InstanceStartCommandTarget, InstanceStartupPolicyTarget } from "@flymanager/contracts/instance-targets";
 
@@ -68,6 +69,13 @@ let __fly_exp_2;
   __fly_exp_1 = assertInstanceStartupAllowed;
 
   class StartCommand extends BaseCommand {
+    clock: ClockPort;
+
+    constructor(clock: ClockPort = __fly_clock_0) {
+      super("StartCommand");
+      this.clock = clock;
+    }
+
     async waitBeforeCreateProcess(): Promise<void> {
       return new Promise<void>((resolve) => {
         setTimeout(resolve, 2000);
@@ -111,7 +119,7 @@ let __fly_exp_2;
       value.setLock(true);
       value.status(statusDefault().STATUS_STARTING);
       value.startCount += 1;
-      value.startTimestamp = __fly_clock_0.now();
+      value.startTimestamp = this.clock.now();
     }
 
     async assertStartIsAllowed(value: InstanceStartCommandTarget): Promise<void> {

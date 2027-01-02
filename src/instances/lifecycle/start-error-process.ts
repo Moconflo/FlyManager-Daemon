@@ -1,4 +1,5 @@
 import __fly_process_0 from "@flymanager/runtime-ports/process";
+import type { ProcessPort } from "@flymanager/contracts/types";
 import __fly_ext_1 from "events";
 import __fly_ext_2 from "iconv-lite";
 import __fly_ext_3 from "os";
@@ -36,7 +37,6 @@ let __fly_exp_2;
 {
   const AppError = __fly_dep_0.AppError;
 
-  const childProcess = __fly_process_0;
   const EventEmitter = __fly_ext_1;
   const iconv = __fly_ext_2 as unknown as IconvLike;
   const os = __fly_ext_3 as unknown as OsLike;
@@ -57,16 +57,21 @@ let __fly_exp_2;
     return String(numeric);
   }
 
-  function killProcess(pid: unknown, processRef: KillableProcess, signal?: string): boolean {
+  function killProcess(
+    pid: unknown,
+    processRef: KillableProcess,
+    signal?: string,
+    processPort: ProcessPort = __fly_process_0
+  ): boolean {
     try {
       const safePid = validatePid(pid);
       const platform = os.platform();
       if (platform === "win32") {
-        childProcess.execFileSync("taskkill", ["/PID", safePid, "/T", "/F"]);
+        processPort.execFileSync("taskkill", ["/PID", safePid, "/T", "/F"]);
         return true;
       }
       if (platform === "linux") {
-        childProcess.execFileSync("kill", ["-s", "9", safePid]);
+        processPort.execFileSync("kill", ["-s", "9", safePid]);
         return true;
       }
       return fallbackKill(processRef, signal);
@@ -76,6 +81,7 @@ let __fly_exp_2;
   }
 
   class ProcessWrapper extends EventEmitter {
+    processPort: ProcessPort;
     file: string;
     args: string[];
     cwd: string;
@@ -86,7 +92,15 @@ let __fly_exp_2;
     process: ChildProcess | undefined;
     pid: number | undefined;
 
-    constructor(file: string, args: string[], cwd: string, timeout = 0, code = "utf-8", option: SpawnOptions = {}) {
+    constructor(
+      file: string,
+      args: string[],
+      cwd: string,
+      timeout = 0,
+      code = "utf-8",
+      option: SpawnOptions = {},
+      processPort: ProcessPort = __fly_process_0
+    ) {
       super();
       this.file = file;
       this.args = args;
@@ -94,6 +108,7 @@ let __fly_exp_2;
       this.timeout = timeout;
       this.code = code;
       this.option = option;
+      this.processPort = processPort;
     }
 
     setErrMsg(errMsg: ProcessErrMsg): void {
@@ -147,7 +162,7 @@ let __fly_exp_2;
 
     kill(): void {
       if (this.process?.pid) {
-        killProcess(this.process.pid, this.process);
+        killProcess(this.process.pid, this.process, undefined, this.processPort);
       }
     }
 
@@ -160,7 +175,7 @@ let __fly_exp_2;
     }
 
     spawnProcess(): ChildProcess {
-      return childProcess.spawn(this.file, this.args, {
+      return this.processPort.spawn(this.file, this.args, {
         stdio: "pipe",
         windowsHide: true,
         cwd: path.normalize(this.cwd),
@@ -180,7 +195,7 @@ let __fly_exp_2;
       if (!this.timeout) return undefined;
       return setTimeout(() => {
         if (child.pid && child.exitCode === null) {
-          killProcess(child.pid, child);
+          killProcess(child.pid, child, undefined, this.processPort);
           safeReject(new Error(this.errMsg.timeoutErr));
           return;
         }

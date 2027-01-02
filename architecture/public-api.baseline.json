@@ -84,7 +84,7 @@
     "instances/lifecycle/preset-command-manager.d.ts": "08e387e7e1b3ca9dc51db7700e23c1aa886aa4a4b480f2d2058c3714a39717b5",
     "instances/lifecycle/register-apply-modules.d.ts": "b857f404ec100a1ff7b5c472131cb824222daf92f2ab8c40dc1d4d12e40ff0e5",
     "instances/lifecycle/restart-protection.d.ts": "2ecaafa1e63afd22efd192b9f503b6b8e0fd2422b15f6a6b51c8f666f977a72b",
-    "instances/lifecycle/start-error-process.d.ts": "3a1ebcc861a98f98383475458e8a3f6f5e7a5059ab98e715ec2ad87eecf23897",
+    "instances/lifecycle/start-error-process.d.ts": "24d2487226a69798b468eed013ec03afabf32b9ff91f44bede3cc04978865e00",
     "instances/lifecycle/startup-error-assert.d.ts": "22494b7fcabe92a16e33df02c0a8efdc8c66f5bb65cf71f564c402e6cb4dfaa4",
     "instances/output/max-stream-listener.d.ts": "06732c57b4264cbe5cdacf1f344bbf2911289d343ce0f56e1b9a7f2a4a068656",
     "instances/output/output-log-store.d.ts": "98a85f31e48089251efb8270477a97cd9be4a7eed96684b35915b0f8a56cb9f8",

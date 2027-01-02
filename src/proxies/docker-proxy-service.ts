@@ -1,4 +1,5 @@
 import __fly_clock_0 from "@flymanager/runtime-ports/clock";
+import __fly_assert_never_0 from "../shared/assert-never.js";
 import type { ClockPort, HttpClientPort } from "@flymanager/contracts/types";
 import type { InstanceConfig } from "@flymanager/contracts/types";
 import type { ProxyId } from "@flymanager/contracts/brand-types";
@@ -215,8 +216,15 @@ let __fly_exp_6;
       return this.globalConfiguration.config.proxyService?.mode || "disabled";
     }
     configuredPoolState() {
-      if (this.currentMode() === "tunnel") {
-        return "ok";
+      const mode = this.currentMode();
+      switch (mode) {
+        case "tunnel":
+          return "ok";
+        case "disabled":
+        case "pool":
+          break;
+        default:
+          return __fly_assert_never_0.assertNever(mode);
       }
       const statsSnapshot = this.globalConfiguration.config.proxyService?.stats;
       const poolStateValue = String(

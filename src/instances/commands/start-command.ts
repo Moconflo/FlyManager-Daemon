@@ -49,10 +49,13 @@ let __fly_exp_0;
     expectedUid: number | undefined;
     pid: number | undefined;
 
-    constructor(process: ChildProcess, expectedUid?: number) {
+    processPort: ProcessPort;
+
+    constructor(process: ChildProcess, expectedUid?: number, processPort: ProcessPort = __fly_process_0) {
       super();
       this.process = process;
       this.expectedUid = expectedUid;
+      this.processPort = processPort;
       this.pid = process.pid;
       process.stdout?.on("data", (payload: Buffer) => this.emit("data", payload));
       process.stderr?.on("data", (payload: Buffer) => this.emit("data", payload));
@@ -70,7 +73,7 @@ let __fly_exp_0;
       if (!this.reportedProcessBelongsToInstance()) {
         return false;
       }
-      return utils.killProcess(this.pid, this.process, signal);
+      return utils.killProcess(this.pid, this.process, signal, this.processPort);
     }
 
     reportedProcessBelongsToInstance(): boolean {
@@ -135,7 +138,7 @@ let __fly_exp_0;
         );
         throw new StartError(i18n.$t("TXT_CODE_general_start.startErr"));
       }
-      const wrapper = new ProcessWrapper(child, runAs.uid);
+      const wrapper = new ProcessWrapper(child, runAs.uid, this.processPort);
       value.started(wrapper);
       log.default.info(
         i18n.$t("TXT_CODE_general_start.startSuccess", {
